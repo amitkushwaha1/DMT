@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900" role="img" aria-label="Futuristic AI interface helmet illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#061530"/>
+      <stop offset="0.55" stop-color="#0a1f44"/>
+      <stop offset="1" stop-color="#123a7a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="62%" cy="32%" r="55%">
+      <stop offset="0" stop-color="#5b93ff" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#1f6bff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1f6bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c8aa3"/>
+      <stop offset="0.55" stop-color="#3d4b63"/>
+      <stop offset="1" stop-color="#182338"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fd0ff" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#2f7bff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6c4cf1" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5b93ff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#9dbdff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#5b93ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="900" fill="url(#bg)"/>
+  <rect width="800" height="900" fill="url(#glow)"/>
+
+  <!-- stars -->
+  <g fill="#cfe0ff">
+    <circle cx="96" cy="128" r="1.6" opacity=".7"/>
+    <circle cx="180" cy="84" r="1" opacity=".5"/>
+    <circle cx="700" cy="160" r="1.8" opacity=".6"/>
+    <circle cx="640" cy="90" r="1" opacity=".4"/>
+    <circle cx="120" cy="640" r="1.2" opacity=".5"/>
+    <circle cx="720" cy="700" r="1.5" opacity=".4"/>
+    <circle cx="60" cy="420" r="1" opacity=".4"/>
+    <circle cx="760" cy="420" r="1.2" opacity=".5"/>
+  </g>
+
+  <!-- halo -->
+  <circle cx="430" cy="380" r="260" fill="#1f6bff" opacity="0.12" filter="url(#soft)"/>
+  <ellipse cx="430" cy="360" rx="300" ry="300" fill="none" stroke="url(#ring)" stroke-width="1.5"/>
+  <ellipse cx="430" cy="360" rx="250" ry="250" fill="none" stroke="#5b93ff" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 9"/>
+
+  <!-- shoulders -->
+  <path d="M130 900c20-170 120-250 300-250s280 80 300 250Z" fill="#0c1a30"/>
+  <path d="M130 900c20-170 120-250 300-250s280 80 300 250Z" fill="url(#glow)" opacity=".35"/>
+
+  <!-- neck -->
+  <path d="M360 560c10 60 30 90 70 100 40-10 60-40 70-100l-40-30h-70Z" fill="#22304a"/>
+
+  <!-- head profile facing left -->
+  <path d="M470 180c70 0 120 55 120 130 0 40-8 70-20 95 14 18 22 40 22 62 0 28-12 46-30 58-4 40-22 70-52 92-34 26-80 38-128 38-40 0-74-8-100-24-42-26-66-68-66-118 0-34 10-64 28-88-10-18-14-38-14-58 0-50 30-86 76-86 22 0 40 8 54 22 16-74 52-123 110-123Z" fill="url(#skin)"/>
+
+  <!-- ear -->
+  <path d="M520 380c22 0 36 16 36 38s-14 38-36 38c-14 0-24-10-24-26v-24c0-16 10-26 24-26Z" fill="#2b3a54"/>
+
+  <!-- hair / helmet rim -->
+  <path d="M430 176c56-10 120 18 156 74 24 38 30 78 22 112-22-52-58-84-104-96-46-12-90-2-126 26 10-52 26-100 52-116Z" fill="#111d31"/>
+
+  <!-- helmet dome -->
+  <path d="M286 330c-4-126 66-210 172-210 104 0 174 80 174 206 0 44-10 84-28 118" fill="none" stroke="#8fb6ff" stroke-width="3" stroke-opacity="0.9"/>
+  <path d="M300 344c-2-110 60-186 156-186 94 0 158 72 158 186" fill="none" stroke="#2f7bff" stroke-width="10" stroke-opacity="0.16"/>
+
+  <!-- visor -->
+  <path d="M300 330c60-30 160-34 232-4 10 4 14 14 12 26-6 40-30 74-64 94-40 24-92 22-126-4-30-22-46-56-40-94 2-10 6-16 14-18Z" fill="url(#visor)" opacity="0.92"/>
+  <path d="M300 330c60-30 160-34 232-4" fill="none" stroke="#e7f0ff" stroke-width="2" stroke-opacity="0.65"/>
+  <!-- visor grid -->
+  <g stroke="#dbeaff" stroke-opacity="0.28" stroke-width="1">
+    <path d="M318 346h210M314 372h222M318 398h212M330 424h190"/>
+    <path d="M360 318v130M410 314v140M460 314v132M510 320v120"/>
+  </g>
+  <!-- visor scan line -->
+  <rect x="296" y="356" width="240" height="3" fill="#9fe3ff" opacity="0.75"/>
+
+  <!-- HUD arcs -->
+  <path d="M250 400a150 150 0 0 1 40-120" fill="none" stroke="#7fb0ff" stroke-width="2" opacity="0.5"/>
+  <path d="M590 520a190 190 0 0 0 40-150" fill="none" stroke="#6c4cf1" stroke-width="2" opacity="0.45" stroke-dasharray="6 10"/>
+
+  <!-- nodes -->
+  <g fill="#9fe3ff">
+    <circle cx="256" cy="292" r="3"/>
+    <circle cx="616" cy="356" r="2.5"/>
+    <circle cx="588" cy="250" r="2"/>
+    <circle cx="282" cy="520" r="2"/>
+  </g>
+  <g stroke="#5b93ff" stroke-opacity="0.35" stroke-width="1">
+    <path d="M256 292 320 330"/>
+    <path d="M616 356 552 372"/>
+    <path d="M588 250 540 300"/>
+  </g>
+
+  <!-- bottom fade -->
+  <rect y="760" width="800" height="140" fill="url(#bg)" opacity="0.7"/>
+</svg>

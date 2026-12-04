@@ -1,0 +1,325 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Accordion } from "@/components/site/Accordion";
+import { ContactForm } from "@/components/site/ContactForm";
+import { Icon } from "@/components/Icon";
+
+export const metadata: Metadata = {
+  title: "AI visibility audit",
+  description:
+    "See how ChatGPT, Gemini, Perplexity and Google AI describe your brand — who they cite, what they get wrong, and what to fix first. Delivered in five working days.",
+  alternates: { canonical: "/ai-audit" },
+};
+
+const reportItems = [
+  "20 buying prompts run across 4 AI engines",
+  "Mention, citation and sentiment for your brand",
+  "The exact sources models preferred over you",
+  "Competitor share of voice, prompt by prompt",
+  "Factual errors and where they came from",
+  "A prioritised 30-day fix list",
+];
+
+const deliverables = [
+  {
+    icon: "search" as const,
+    title: "Prompt set built for your category",
+    body: "We interview your sales team and mine search data to find the 20 questions buyers actually ask an assistant — not generic keywords.",
+  },
+  {
+    icon: "chart" as const,
+    title: "Answer-level scorecard",
+    body: "Every prompt, every engine: were you mentioned, were you cited, which URL was used and how favourable was the framing.",
+  },
+  {
+    icon: "link" as const,
+    title: "Citation gap analysis",
+    body: "The listicles, review sites and publications models quoted. We show which ones you are missing from and how hard each is to enter.",
+  },
+  {
+    icon: "shield" as const,
+    title: "Fact accuracy review",
+    body: "Where models describe your product, pricing or positioning incorrectly — and the source they learned it from.",
+  },
+  {
+    icon: "code" as const,
+    title: "Technical AI-readiness check",
+    body: "Crawler access, robots rules, schema, llms.txt and content structure — the plumbing that decides whether you can be retrieved.",
+  },
+  {
+    icon: "bolt" as const,
+    title: "30-day action plan",
+    body: "Six to eight specific fixes ranked by effort and likely impact, with owners and a way to re-test each one.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Is the audit really free?",
+    a: "The full audit is complimentary for brands with an active SEO or paid programme of $2,000+ per month, or for qualified agency partners. Otherwise it is a fixed $499, credited in full against your first month if you engage us.",
+  },
+  {
+    q: "How long does it take?",
+    a: "Five working days from access and the kickoff call. Express delivery in 48 hours is available for an additional fee.",
+  },
+  {
+    q: "Do we need to give you access?",
+    a: "No analytics access is required for the AI portion — we work from public answers. If you want the technical crawl included, Search Console access helps but is optional.",
+  },
+  {
+    q: "Can you guarantee we will be cited afterwards?",
+    a: "No, and we will not pretend otherwise. Models are probabilistic and change often. We improve the inputs that correlate with citation and re-test the same prompt set monthly so progress is visible.",
+  },
+];
+
+export default function AiAuditPage() {
+  return (
+    <>
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-navy-900 pt-12 text-white md:pt-16">
+        <div className="hairline-grid absolute inset-0 opacity-80" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -right-32 -top-24 h-[520px] w-[520px] rounded-full bg-blue-500/25 blur-[130px]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-32 left-1/4 h-[360px] w-[360px] rounded-full bg-violet-500/15 blur-[110px]"
+          aria-hidden="true"
+        />
+
+        <div className="shell relative grid gap-12 pb-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:pb-20">
+          <div className="reveal">
+            <span className="eyebrow eyebrow-light">AI visibility audit</span>
+            <h1 className="display mt-5 max-w-[640px]">
+              What does AI say
+              <br />
+              <span className="text-blue-400">about your brand?</span>
+            </h1>
+            <p className="mt-5 max-w-[520px] text-[1rem] leading-relaxed text-steel-300">
+              We run 20 real buying prompts across ChatGPT, Gemini, Perplexity and Google AI — then
+              show you who gets cited, what is said about you, and the six fixes that would change
+              it.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="#request" className="btn btn-primary">
+                Request the audit
+                <Icon name="arrow-right" size={16} />
+              </Link>
+              <Link href="/geo-aeo-services" className="btn btn-ghost-dark">
+                How the service works
+              </Link>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-[0.78rem] text-steel-300">
+              {["5 working days", "No access needed", "$499 or free for qualified brands"].map((t) => (
+                <span key={t} className="flex items-center gap-2">
+                  <Icon name="check" size={14} className="text-blue-400" />
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="reveal" data-delay="100">
+            <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <p className="font-mono text-[0.6rem] tracking-[0.14em] text-steel-400 uppercase">
+                  Inside the report
+                </p>
+                <span className="chip border-white/20 bg-white/5 text-steel-300">PDF + sheet</span>
+              </div>
+              <ul className="mt-4 space-y-3">
+                {reportItems.map((r) => (
+                  <li key={r} className="flex items-start gap-2.5 text-[0.83rem] text-steel-300">
+                    <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-400" />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex items-center gap-3 rounded border border-white/10 bg-navy-950/40 p-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-blue-500 text-white">
+                  <Icon name="sparkles" size={16} />
+                </span>
+                <p className="text-[0.75rem] leading-snug text-steel-300">
+                  12-page report plus the raw prompt log, so your team can verify every answer.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* DELIVERABLES */}
+      <section className="shell py-16 md:py-20">
+        <div className="reveal max-w-2xl">
+          <span className="eyebrow">What you get</span>
+          <h2 className="h2 mt-4 text-navy-900">A diagnosis, not a dashboard</h2>
+          <p className="lead mt-4">
+            Most AI-visibility tools give you a score. Scores do not tell you what to publish on
+            Monday. This does.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {deliverables.map((d, i) => (
+            <div key={d.title} className="reveal bg-white p-6 md:p-7" data-delay={i * 40}>
+              <span className="flex h-9 w-9 items-center justify-center border border-gold-500/30 bg-transparent text-navy-900">
+                <Icon name={d.icon} size={17} />
+              </span>
+              <h3 className="mt-4 text-[0.98rem] font-semibold tracking-tight text-navy-900">
+                {d.title}
+              </h3>
+              <p className="mt-2 text-[0.84rem] leading-relaxed text-muted">{d.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="border-y border-line bg-navy-900 py-16 text-white md:py-20">
+        <div className="shell">
+          <div className="reveal grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-end">
+            <div>
+              <span className="eyebrow eyebrow-light">How it runs</span>
+              <h2 className="h2 mt-4">Five days, start to report</h2>
+            </div>
+            <p className="text-[0.92rem] leading-relaxed text-steel-300">
+              You do not need to install anything or give us your analytics. We work from public
+              answers, then separate the AI findings from the technical ones.
+            </p>
+          </div>
+
+          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                no: "01",
+                title: "Kickoff & prompts",
+                body: "A 30-minute call with sales or marketing to capture the questions buyers actually ask. We finalise the 20-prompt set together.",
+              },
+              {
+                no: "02",
+                title: "Run & record",
+                body: "Each prompt is run across four engines, logged with screenshots, cited URLs and timestamp. We repeat runs to smooth model variance.",
+              },
+              {
+                no: "03",
+                title: "Report & walkthrough",
+                body: "A 12-page report, the raw log and a 45-minute walkthrough. You leave with a ranked fix list, not a vague score.",
+              },
+            ].map((s) => (
+              <li key={s.no} className="reveal border-t border-white/15 pt-5">
+                <span className="font-mono text-[0.7rem] text-blue-400">{s.no}</span>
+                <h3 className="mt-2 text-[1.02rem] font-semibold">{s.title}</h3>
+                <p className="mt-2 text-[0.85rem] leading-relaxed text-steel-300">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* FIT */}
+      <section className="shell py-16 md:py-20">
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="reveal rounded-lg border border-line bg-white p-7">
+            <span className="flex h-10 w-10 items-center justify-center rounded bg-emerald-50 text-emerald-600">
+              <Icon name="check" size={19} />
+            </span>
+            <h3 className="h3 mt-4 text-navy-900">Worth doing if</h3>
+            <ul className="mt-4 space-y-2.5">
+              {[
+                "Your buyers are technical and research in AI tools",
+                "Competitors appear in answers where you do not",
+                "You already invest in SEO and content",
+                "You sell a considered purchase, not an impulse buy",
+              ].map((i) => (
+                <li key={i} className="flex items-start gap-2.5 text-[0.86rem] text-[#33425c]">
+                  <Icon name="check" size={14} className="mt-0.5 shrink-0 text-emerald-600" />
+                  {i}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="reveal rounded-lg border border-line bg-cloud-100 p-7" data-delay="60">
+            <span className="flex h-10 w-10 items-center justify-center rounded bg-white text-muted">
+              <Icon name="minus" size={19} />
+            </span>
+            <h3 className="h3 mt-4 text-navy-900">Probably skip it if</h3>
+            <ul className="mt-4 space-y-2.5">
+              {[
+                "Your site is not indexed or is technically broken",
+                "You have no content for models to cite",
+                "You need leads this week — run paid instead",
+                "Your category has no meaningful AI search volume yet",
+              ].map((i) => (
+                <li key={i} className="flex items-start gap-2.5 text-[0.86rem] text-muted">
+                  <Icon name="minus" size={14} className="mt-0.5 shrink-0 text-muted" />
+                  {i}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* REQUEST FORM */}
+      <section id="request" className="scroll-mt-24 border-y border-line bg-cloud-100 py-16 md:py-20">
+        <div className="shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+          <div className="reveal">
+            <span className="eyebrow">Request</span>
+            <h2 className="h2 mt-4 text-navy-900">Get your baseline</h2>
+            <p className="lead mt-4">
+              Tell us the category and the competitors you care about. We will confirm fit, scope
+              and timing within one business day.
+            </p>
+
+            <div className="mt-7 space-y-4 rounded-lg border border-line bg-white p-5">
+              <div className="flex items-baseline justify-between gap-4">
+                <p className="text-[0.88rem] font-semibold text-navy-900">Standalone audit</p>
+                <p className="font-mono text-[0.9rem] text-navy-900">$499</p>
+              </div>
+              <p className="text-[0.78rem] leading-relaxed text-muted">
+                Credited in full against your first month if you engage us within 60 days.
+              </p>
+              <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4">
+                <p className="text-[0.88rem] font-semibold text-navy-900">Complimentary</p>
+                <p className="font-mono text-[0.9rem] text-blue-600">Qualified brands</p>
+              </div>
+              <p className="text-[0.78rem] leading-relaxed text-muted">
+                For active SEO or paid programmes above $2,000/month, and agency partners.
+              </p>
+            </div>
+
+            <p className="mt-5 text-[0.78rem] text-muted">
+              Prefer email?{" "}
+              <a className="text-blue-600 underline" href="/contact">
+                the contact form
+              </a>
+            </p>
+          </div>
+
+          <div className="reveal" data-delay="80">
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="shell py-16 md:py-20">
+        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+          <div className="reveal">
+            <span className="eyebrow">FAQ</span>
+            <h2 className="h2 mt-4 text-navy-900">Before you ask</h2>
+            <p className="lead mt-4">
+              Want the prompt template we use? Ask and we will send it — no audit required.
+            </p>
+          </div>
+          <div className="reveal" data-delay="60">
+            <Accordion items={faqs} />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

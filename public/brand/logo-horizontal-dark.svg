@@ -1,0 +1,17 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" width="420" height="140" role="img" aria-label="Digimark Technologies, reversed">
+  <rect width="420" height="140" fill="#0A1F44"/>
+
+  <g transform="translate(6 22)">
+    <path fill="#FFFFFF" fill-rule="evenodd"
+          d="M4 6H22A42 42 0 0 1 22 90H4Z
+             M22 24A24 24 0 0 1 22 72Z"/>
+    <path fill="#7FA8FF" d="M63.4 6.6L58.9 20.4L49.6 11.1Z"/>
+  </g>
+
+  <g font-family="Segoe UI, Inter, Helvetica Neue, Arial, sans-serif">
+    <text x="98" y="86" font-size="50" font-weight="800" letter-spacing=".4"
+          textLength="262" lengthAdjust="spacing" fill="#FFFFFF">DIGIMARK</text>
+    <text x="98" y="107" font-size="11" font-weight="700"
+          textLength="262" lengthAdjust="spacing" fill="#7FA8FF">TECHNOLOGIES</text>
+  </g>
+</svg>
