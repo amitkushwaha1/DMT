@@ -50,6 +50,9 @@ export const metadata: Metadata = {
     images: ["/images/og-cover.png"],
   },
   robots: { index: !PREVIEW_MODE, follow: !PREVIEW_MODE },
+  verification: {
+    google: "VWscuvI5wkJvy9PtvAyfghezbU4t3Tr_HOdp1tFVHq8",
+  },
   alternates: { canonical: "/" },
 };
 
