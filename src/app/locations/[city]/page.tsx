@@ -282,7 +282,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
           <div className="reveal">
             <div className="mt-1 flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-3.5 py-1.5 text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-blue-700 shadow-[var(--shadow-soft)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
                 {area.city} · {area.region}
               </span>
               <span className="text-[0.74rem] font-medium text-muted">{area.timezone} coverage</span>

@@ -44,10 +44,7 @@ export function AiPlatformsSection() {
       <div className="shell relative grid gap-12 lg:grid-cols-[1fr_1.02fr] lg:items-center lg:gap-16">
         {/* left */}
         <div className="reveal">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#FFF3E4] px-3 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-[#B07215]">
-            <Icon name="sparkles" size={12} />
-            AI search visibility
-          </span>
+          <span className="eyebrow">AI search visibility</span>
           <h2 className="h2 mt-4 text-ink">
             Built to be the answer,
             <br />
@@ -74,7 +71,7 @@ export function AiPlatformsSection() {
           </div>
 
           <div className="mt-8">
-            <p className="font-mono text-[0.62rem] font-semibold tracking-[0.16em] text-blue-600 uppercase">
+            <p className="label-mark font-mono text-[0.62rem] font-semibold tracking-[0.16em] text-blue-600 uppercase">
               How we get you cited
             </p>
             <ol className="mt-4 space-y-4">
@@ -124,7 +121,7 @@ export function AiPlatformsSection() {
                     share of voice, cited sources and prompt-level mentions, reviewed every month.
                   </p>
                 </div>
-                <span className="shrink-0 self-start rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-emerald-700">
+                <span className="shrink-0 self-start rounded-full border border-blue-200 bg-blue-50 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-blue-700">
                   7 platforms tracked
                 </span>
               </div>

@@ -32,7 +32,7 @@ export function AiSeoCard() {
           <div>
             <p className="text-[0.84rem] font-semibold text-navy-900">AI SEO visibility</p>
             <p className="flex items-center gap-1 text-[0.54rem] text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
               Live model
             </p>
           </div>
