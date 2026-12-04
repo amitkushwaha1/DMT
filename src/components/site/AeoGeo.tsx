@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { Eyebrow } from "@/components/site/Eyebrow";
 import { AiSeoCard } from "@/components/site/AiSeoCard";
 
 const reasons = [
@@ -36,10 +37,7 @@ export function AeoGeo() {
       <div className="shell grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
         {/* copy */}
         <div className="reveal">
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3.5 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-blue-700">
-            <Icon name="shield" size={12} />
-            Why Digimark
-          </span>
+          <Eyebrow>Accountability</Eyebrow>
 
           <h2 className="h2 mt-5 text-navy-900">
             The agency you can{" "}
