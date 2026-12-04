@@ -18,21 +18,8 @@ const widths: Record<number, string> = {
   5: "max-w-[1180px]",
 };
 
-const accentTile: Record<string, string> = {
-  blue: "bg-blue-50 text-blue-600",
-  violet: "bg-violet-50 text-violet-600",
-  teal: "bg-teal-50 text-teal-600",
-  cyan: "bg-cyan-50 text-cyan-600",
-  amber: "bg-amber-50 text-amber-600",
-};
-
-const accentText: Record<string, string> = {
-  blue: "text-blue-600",
-  violet: "text-violet-600",
-  teal: "text-teal-600",
-  cyan: "text-cyan-600",
-  amber: "text-amber-600",
-};
+const accentTile =
+  "bg-blue-50 text-blue-600";
 
 export function MegaMenu({
   section,
@@ -59,17 +46,13 @@ export function MegaMenu({
           >
             <div className="flex items-center gap-2">
               <span
-                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
-                  accentTile[cat.accent ?? "blue"] ?? accentTile.blue
-                }`}
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${accentTile}`}
               >
                 <Icon name={cat.icon} size={14} />
               </span>
-              <p className="bg-gradient-to-r from-blue-600 via-violet-500 to-cyan-500 bg-clip-text text-[0.8rem] font-bold leading-tight text-transparent">
-                {cat.name}
-              </p>
+              <p className="text-[0.8rem] font-bold leading-tight text-navy-900">{cat.name}</p>
             </div>
-            <div className="mt-2 h-px w-full bg-gradient-to-r from-blue-200 via-violet-200 to-transparent" />
+            <div className="mt-2 h-px w-full bg-gradient-to-r from-blue-200 via-line to-transparent" />
 
             <ul className="mt-2">
               {cat.links.map((link) => (
@@ -102,17 +85,11 @@ export function MegaMenu({
         <div className="flex flex-col rounded-xl border border-line bg-[linear-gradient(180deg,#f7faff_0%,#ffffff_70%)] p-4">
           <div className="flex items-center justify-between gap-2">
             <span
-              className={`flex h-8 w-8 items-center justify-center rounded-lg border border-line shadow-[var(--shadow-soft)] ${
-                accentTile[data.promo.accent] ?? accentTile.blue
-              }`}
+              className={`flex h-8 w-8 items-center justify-center rounded-lg border border-line shadow-[var(--shadow-soft)] ${accentTile}`}
             >
               <Icon name={data.promo.icon} size={15} />
             </span>
-            <span
-              className={`font-mono text-[0.55rem] font-semibold uppercase tracking-[0.14em] ${
-                accentText[data.promo.accent] ?? accentText.blue
-              }`}
-            >
+            <span className="font-mono text-[0.55rem] font-semibold uppercase tracking-[0.14em] text-blue-600">
               {data.promo.tag}
             </span>
           </div>
