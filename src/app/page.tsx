@@ -507,7 +507,8 @@ export default function HomePage() {
       </section>
 
       {/* ---------------- INDUSTRIES ---------------- */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="relative overflow-hidden bg-white py-16 md:py-24">
+        <Sparkles variant="section" />
         <div className="shell">
           <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
@@ -551,7 +552,8 @@ export default function HomePage() {
       <Recognition />
 
       {/* ---------------- FAQ ---------------- */}
-      <section className="bg-cloud-50 py-16 md:py-24">
+      <section className="relative overflow-hidden bg-cloud-50 py-16 md:py-24">
+        <Sparkles variant="section" />
         <div className="shell">
           <div className="reveal mx-auto max-w-2xl text-center">
             <span className="eyebrow">FAQ</span>

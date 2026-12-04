@@ -77,7 +77,7 @@ export function Header() {
     closeTimer.current = window.setTimeout(() => {
       setOpen(null);
       closeTimer.current = null;
-    }, 140);
+    }, 90);
   };
 
   const cancelClose = () => {
@@ -274,11 +274,17 @@ export function Header() {
           </div>
 
           {open === "Pricing" ? (
-            <div className="absolute inset-x-2 top-full z-50 mt-1 flex justify-center sm:inset-x-4">
+            <div
+              className="absolute inset-x-2 top-full z-50 mt-1 flex justify-center sm:inset-x-4"
+              onMouseLeave={scheduleClose}
+            >
               <PricingMenu onNavigate={() => setOpen(null)} />
             </div>
           ) : open && megaKey[open] ? (
-            <div className="absolute inset-x-2 top-full z-50 mt-1 flex justify-center sm:inset-x-4">
+            <div
+              className="absolute inset-x-2 top-full z-50 mt-1 flex justify-center sm:inset-x-4"
+              onMouseLeave={scheduleClose}
+            >
               <MegaMenu section={megaKey[open]} onNavigate={() => setOpen(null)} />
             </div>
           ) : null}
