@@ -87,7 +87,7 @@ export default function HomePage() {
         <Starfield />
         <div className="hairline-grid-light absolute inset-0 opacity-70" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-blue-200/50 blur-[120px]"
+          className="pointer-events-none absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-gold-100/80 blur-[120px]"
           aria-hidden="true"
         />
         <div
@@ -95,7 +95,7 @@ export default function HomePage() {
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-cyan-200/40 blur-[120px]"
+          className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-rose-200/40 blur-[120px]"
           aria-hidden="true"
         />
 
