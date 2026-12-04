@@ -25,7 +25,7 @@ const card = {
     tools: {},
   },
   instructions:
-    "Call tools/list to see the available read-only tools. Use get_pricing for exact plan prices, get_services for the service catalogue, get_locations for cities served, and get_contact for sales contact details.",
+    "Call tools/list to see the available read-only tools. Use get_pricing for exact plan prices, get_services for the service catalogue, get_locations for cities served, and get_company for sales contact details.",
   tools: "dynamic",
 };
 

@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
-import { servicePath } from "@/lib/paths";
+import { pricingPath, servicePath } from "@/lib/paths";
 import { planPages } from "@/lib/planPages";
 import { areaPages } from "@/lib/areas";
 import { industryPages } from "@/lib/industryPages";
@@ -52,7 +52,7 @@ const tools = [
 
 const pricing = Object.values(planPages).map((page) => ({
   vertical: page.heroTitle.replace(/ Pricing$/, ""),
-  url: `${site.url}/pricing/${page.slug}`,
+  url: `${site.url}${pricingPath(page.slug)}`,
   plans: page.plans.map((plan) => ({
     name: plan.name,
     price: plan.price,
@@ -156,7 +156,7 @@ export async function POST(request: Request) {
           version: "1.0.0",
         },
         instructions:
-          "Read-only tools for Digimark Technologies. Use get_pricing for exact plan prices and get_contact details via get_company.",
+          "Read-only tools for Digimark Technologies. Use get_pricing for exact plan prices and get_company for contact details.",
       });
     case "notifications/initialized":
       return new Response(null, { status: 202, headers: corsHeaders() });
