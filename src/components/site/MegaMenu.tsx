@@ -18,6 +18,22 @@ const widths: Record<number, string> = {
   5: "max-w-[1180px]",
 };
 
+const accentTile: Record<string, string> = {
+  blue: "bg-blue-50 text-blue-600",
+  violet: "bg-violet-50 text-violet-600",
+  teal: "bg-teal-50 text-teal-600",
+  cyan: "bg-cyan-50 text-cyan-600",
+  amber: "bg-amber-50 text-amber-600",
+};
+
+const accentText: Record<string, string> = {
+  blue: "text-blue-600",
+  violet: "text-violet-600",
+  teal: "text-teal-600",
+  cyan: "text-cyan-600",
+  amber: "text-amber-600",
+};
+
 export function MegaMenu({
   section,
   onNavigate,
@@ -35,14 +51,18 @@ export function MegaMenu({
     <div
       className={`mega-panel w-full overflow-hidden rounded-2xl border border-line bg-white shadow-[0_40px_90px_-40px_rgba(10,31,68,0.55)] ${width}`}
     >
-      <div className={`grid items-start gap-3 p-3 ${cols}`}>
+      <div className={`grid gap-3 p-3 ${cols}`}>
         {data.categories.map((cat) => (
           <div
             key={cat.name}
             className="rounded-xl border border-line bg-white p-3.5 transition-colors hover:border-blue-200"
           >
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+              <span
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                  accentTile[cat.accent ?? "blue"] ?? accentTile.blue
+                }`}
+              >
                 <Icon name={cat.icon} size={14} />
               </span>
               <p className="text-[0.78rem] font-semibold leading-tight text-navy-900">{cat.name}</p>
@@ -54,13 +74,18 @@ export function MegaMenu({
                   <Link
                     href={link.href}
                     onClick={onNavigate}
-                    className="group flex items-center justify-between gap-2 rounded-md px-1.5 py-[5px] text-[0.755rem] leading-snug text-[#33425c] transition-colors hover:bg-cloud-50 hover:text-blue-600"
+                    className="group flex items-center gap-1.5 rounded-md px-1.5 py-[5px] text-[0.755rem] leading-snug text-[#33425c] transition-colors hover:bg-cloud-50 hover:text-blue-600"
                   >
-                    <span>{link.label}</span>
+                    <Icon
+                      name="chevron-right"
+                      size={9}
+                      className="shrink-0 text-line transition-all group-hover:translate-x-0.5 group-hover:text-blue-500"
+                    />
+                    <span className="transition-colors group-hover:font-semibold">{link.label}</span>
                     <Icon
                       name="arrow-up-right"
                       size={11}
-                      className="shrink-0 text-line opacity-0 transition-opacity group-hover:text-blue-500 group-hover:opacity-100"
+                      className="ml-auto shrink-0 text-line opacity-0 transition-opacity group-hover:text-blue-500 group-hover:opacity-100"
                     />
                   </Link>
                 </li>
@@ -72,10 +97,18 @@ export function MegaMenu({
         {/* promo */}
         <div className="flex flex-col rounded-xl border border-line bg-[linear-gradient(180deg,#f7faff_0%,#ffffff_70%)] p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-blue-600 shadow-[var(--shadow-soft)]">
+            <span
+              className={`flex h-8 w-8 items-center justify-center rounded-lg border border-line shadow-[var(--shadow-soft)] ${
+                accentTile[data.promo.accent] ?? accentTile.blue
+              }`}
+            >
               <Icon name={data.promo.icon} size={15} />
             </span>
-            <span className="font-mono text-[0.55rem] font-semibold uppercase tracking-[0.14em] text-blue-600">
+            <span
+              className={`font-mono text-[0.55rem] font-semibold uppercase tracking-[0.14em] ${
+                accentText[data.promo.accent] ?? accentText.blue
+              }`}
+            >
               {data.promo.tag}
             </span>
           </div>

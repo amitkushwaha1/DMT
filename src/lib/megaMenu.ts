@@ -6,6 +6,7 @@ export type MegaCategory = {
   name: string;
   icon: "target" | "search" | "sparkles" | "code" | "chart" | "building" | "users" | "book" | "star" | "compass" | "pen" | "bolt";
   links: MegaLink[];
+  accent?: "blue" | "violet" | "teal" | "cyan" | "amber";
 };
 
 export type MegaSection = {
@@ -13,6 +14,7 @@ export type MegaSection = {
   promo: {
     tag: string;
     icon: "target" | "search" | "sparkles" | "code" | "chart" | "building" | "users" | "book" | "star" | "compass" | "pen" | "bolt";
+    accent: "blue" | "violet" | "teal" | "cyan" | "amber";
     title: string;
     body: string;
     facts: string[];
@@ -47,6 +49,7 @@ export const megaSections: Record<string, MegaSection> = {
       {
         name: "AI Search Optimization",
         icon: "sparkles",
+      accent: "blue",
         links: [
           { label: "AI SEO", href: servicePath("ai-search-optimisation") },
           { label: "AEO Services", href: servicePath("ai-search-optimisation") },
@@ -74,6 +77,7 @@ export const megaSections: Record<string, MegaSection> = {
     promo: {
       tag: "Full programme",
       icon: "sparkles",
+      accent: "blue",
       title: "Search, AI and paid media under one strategy",
       body: "One senior team, one roadmap, one report - measured on pipeline rather than clicks.",
       facts: ["15 connected services", "One senior pod"],
@@ -86,6 +90,7 @@ export const megaSections: Record<string, MegaSection> = {
       {
         name: "Company",
         icon: "building",
+      accent: "violet",
         links: [
           { label: "About Us", href: "/about-us" },
           { label: "Careers", href: "/careers" },
@@ -98,6 +103,7 @@ export const megaSections: Record<string, MegaSection> = {
     promo: {
       tag: "Since day one",
       icon: "building",
+      accent: "violet",
       title: "An independent practice, built on evidence",
       body: "We publish how we work, what we charge and where our limits are - before you ask.",
       facts: ["Independent, not a network", "Remote-first delivery"],
@@ -110,6 +116,7 @@ export const megaSections: Record<string, MegaSection> = {
       {
         name: "Resell our services",
         icon: "users",
+      accent: "teal",
         links: [
           { label: "White Label SEO", href: whiteLabelPath("seo") },
           { label: "White Label PPC", href: whiteLabelPath("ppc") },
@@ -138,6 +145,7 @@ export const megaSections: Record<string, MegaSection> = {
     promo: {
       tag: "Partner programme",
       icon: "users",
+      accent: "teal",
       title: "Deliver under your brand, with our team behind it",
       body: "White-label delivery, your logo on the report, and a senior pod that never contacts your client directly.",
       facts: ["Your brand on every report", "NDA by default"],
@@ -150,6 +158,7 @@ export const megaSections: Record<string, MegaSection> = {
       {
         name: "AI search & visibility",
         icon: "sparkles",
+      accent: "blue",
         links: [
           { label: "GEO & AEO Services", href: "/geo-aeo-services" },
           { label: "AI Marketing", href: "/ai-marketing" },
@@ -159,6 +168,7 @@ export const megaSections: Record<string, MegaSection> = {
       {
         name: "Automation",
         icon: "bolt",
+      accent: "cyan",
         links: [
           { label: "AI Receptionist", href: "/ai-receptionist" },
           { label: "Analytics & GA4", href: "/analytics-services" },
@@ -177,6 +187,7 @@ export const megaSections: Record<string, MegaSection> = {
     promo: {
       tag: "AI-first",
       icon: "bolt",
+      accent: "cyan",
       title: "Be the source AI answers cite",
       body: "Entity work, answer-ready content and crawler access - tracked across six engines every month.",
       facts: ["6 engines tracked", "Monthly re-testing"],
@@ -189,6 +200,7 @@ export const megaSections: Record<string, MegaSection> = {
       {
         name: "Our work",
         icon: "star",
+      accent: "amber",
         links: [
           { label: "Case Studies", href: "/case-studies" },
           { label: "Locations", href: "/locations" },
@@ -200,6 +212,7 @@ export const megaSections: Record<string, MegaSection> = {
     promo: {
       tag: "How we measure",
       icon: "star",
+      accent: "amber",
       title: "Work described by method, not adjectives",
       body: "Every engagement is documented by what we changed, what moved and what we would do differently.",
       facts: ["Baselines before claims", "Documented reviews"],

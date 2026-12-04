@@ -84,6 +84,18 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-cloud-50">
         <Starfield />
         <div className="hairline-grid-light absolute inset-0 opacity-70" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-blue-200/50 blur-[120px]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute right-1/4 top-24 h-[320px] w-[320px] rounded-full bg-violet-200/45 blur-[120px]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-cyan-200/40 blur-[120px]"
+          aria-hidden="true"
+        />
 
         <div className="shell relative grid items-center gap-12 pb-14 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-20 lg:pt-16">
           <div className="reveal">
@@ -166,7 +178,7 @@ export default function HomePage() {
                   <Counter
                     value={s.value}
                     suffix={s.suffix}
-                    className="font-display text-[2rem] font-bold leading-none tracking-[-0.02em] text-navy-900 sm:text-[2.4rem]"
+                    className="font-display bg-gradient-to-r from-blue-600 via-violet-500 to-cyan-500 bg-clip-text text-[2rem] font-bold leading-none tracking-[-0.02em] text-transparent sm:text-[2.4rem]"
                   />
                   <span className="text-[0.85rem] font-medium text-muted">{s.label}</span>
                 </div>
@@ -264,7 +276,16 @@ export default function HomePage() {
                 className="reveal group flex flex-col rounded-2xl border border-line bg-white p-5 transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-[var(--shadow-lift)]"
                 data-delay={i * 30}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-500 group-hover:text-white">
+                <span
+                  className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors group-hover:text-white ${
+                    [
+                      "bg-blue-50 text-blue-600 group-hover:bg-blue-500",
+                      "bg-violet-50 text-violet-600 group-hover:bg-violet-500",
+                      "bg-cyan-50 text-cyan-600 group-hover:bg-cyan-500",
+                      "bg-amber-50 text-amber-600 group-hover:bg-amber-500",
+                    ][i % 4]
+                  }`}
+                >
                   <Icon name={s.icon as never} size={19} />
                 </span>
                 <h3 className="mt-4 text-[0.98rem] font-semibold leading-snug tracking-tight text-navy-900 group-hover:text-blue-600">
