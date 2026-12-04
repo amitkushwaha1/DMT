@@ -100,7 +100,7 @@ export function AiPlatformsSection() {
         <div className="reveal relative" data-delay="80">
           <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-3 shadow-[0_30px_70px_-45px_rgba(10,31,68,0.45)]">
             <div
-              className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(31,107,255,0.14),transparent_70%)] blur-2xl"
+              className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(109,70,232,0.14),transparent_70%)] blur-2xl"
               aria-hidden="true"
             />
             <div

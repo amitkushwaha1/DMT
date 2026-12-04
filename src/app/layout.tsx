@@ -58,14 +58,16 @@ export const metadata: Metadata = {
 
 const orgSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": ["Organization", "ProfessionalService"],
   "@id": `${site.url}/#organization`,
   name: site.name,
   legalName: site.legalName,
   url: site.url,
   description: site.description,
   email: site.email,
-  telephone: site.phoneIN.replace(/[^\d+]/g, ""),
+  telephone: site.phoneUS.replace(/[^\d+]/g, ""),
+  // External profiles that confirm this entity. Add social/directory URLs here.
+  sameAs: [site.url, ...site.profiles],
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",

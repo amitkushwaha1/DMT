@@ -103,7 +103,7 @@ export default function HomePage() {
 
         <div className="shell relative grid items-center gap-12 pb-14 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-20 lg:pt-16">
           <div className="reveal">
-            <span className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-3.5 py-1.5 text-[0.76rem] font-medium text-white shadow-[0_10px_24px_-14px_rgba(31,107,255,0.9)]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-3.5 py-1.5 text-[0.76rem] font-medium text-white shadow-[0_10px_24px_-14px_rgba(109,70,232,0.9)]">
               <Icon name="sparkles" size={14} />
               AI-Powered
             </span>

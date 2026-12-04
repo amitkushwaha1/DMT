@@ -24,6 +24,12 @@ export const site = {
   address: { line1: "", line2: "", country: "" },
   hours: "",
   founded: 0,
+
+  /**
+   * Public profiles for the same entity (LinkedIn, Instagram, Clutch, Google
+   * Business Profile, etc). Only add URLs that actually resolve.
+   */
+  profiles: [] as string[],
 };
 
 export const nav = [

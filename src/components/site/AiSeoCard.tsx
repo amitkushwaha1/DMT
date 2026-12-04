@@ -26,7 +26,7 @@ export function AiSeoCard() {
       {/* header */}
       <div className="relative flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-500 text-white shadow-[0_8px_18px_-10px_rgba(31,107,255,0.9)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-500 text-white shadow-[0_8px_18px_-10px_rgba(109,70,232,0.9)]">
             <Icon name="sparkles" size={14} />
           </span>
           <div>
@@ -84,7 +84,7 @@ export function AiSeoCard() {
             </linearGradient>
             <linearGradient id="lineBlue" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stopColor="#60a5fa" />
-              <stop offset="1" stopColor="#1f6bff" />
+              <stop offset="1" stopColor="#6d46e8" />
             </linearGradient>
             <linearGradient id="lineViolet" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stopColor="#c4b5fd" />
@@ -118,7 +118,7 @@ export function AiSeoCard() {
             strokeLinecap="round"
           />
 
-          <circle cx="320" cy="18" r="3.2" fill="#1f6bff" />
+          <circle cx="320" cy="18" r="3.2" fill="#6d46e8" />
           <circle cx="320" cy="10" r="7" fill="#7c3aed" opacity="0.2" />
           <circle cx="320" cy="10" r="3.2" fill="#7c3aed" />
         </svg>

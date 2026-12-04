@@ -1,8 +1,8 @@
 const palettes = {
-  blue: "#1f6bff",
-  violet: "#6c4cf1",
-  cyan: "#06b6d4",
-  amber: "#f59e0b",
+  blue: "#6d46e8",
+  violet: "#a78bfa",
+  cyan: "#e0577a",
+  amber: "#e8a33d",
 };
 
 type Star = {
@@ -25,10 +25,12 @@ const layouts: Record<string, Star[]> = {
     { top: "40%", right: "2%", size: 8, color: "blue", opacity: 0.4, delay: "-4s" },
   ],
   section: [
-    { top: "14%", left: "2%", size: 12, color: "violet", opacity: 0.4, delay: "-1s" },
-    { top: "70%", left: "5%", size: 8, color: "cyan", opacity: 0.35, delay: "-3.4s" },
-    { top: "22%", right: "3%", size: 14, color: "blue", opacity: 0.35, delay: "-2.2s" },
-    { bottom: "20%", right: "6%", size: 9, color: "amber", opacity: 0.35, delay: "-4.6s" },
+    { top: "14%", left: "2%", size: 12, color: "violet", opacity: 0.45, delay: "-1s" },
+    { top: "70%", left: "5%", size: 8, color: "cyan", opacity: 0.4, delay: "-3.4s" },
+    { top: "22%", right: "3%", size: 14, color: "blue", opacity: 0.4, delay: "-2.2s" },
+    { bottom: "20%", right: "6%", size: 9, color: "amber", opacity: 0.4, delay: "-4.6s" },
+    { top: "46%", left: "7%", size: 7, color: "amber", opacity: 0.35, delay: "-5.4s" },
+    { bottom: "10%", right: "14%", size: 7, color: "violet", opacity: 0.35, delay: "-2.8s" },
   ],
   cta: [
     { top: "20%", left: "8%", size: 14, color: "cyan", opacity: 0.45, delay: "-1.2s" },

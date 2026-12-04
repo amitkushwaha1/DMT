@@ -98,7 +98,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                 key={plan.name}
                 className={`reveal relative flex flex-col rounded-2xl border p-6 ${
                   plan.featured
-                    ? "border-blue-300 bg-white shadow-[0_30px_60px_-40px_rgba(31,107,255,0.55)] ring-1 ring-blue-200"
+                    ? "border-blue-300 bg-white shadow-[0_30px_60px_-40px_rgba(109,70,232,0.55)] ring-1 ring-blue-200"
                     : "border-line bg-white"
                 }`}
                 data-delay={i * 40}
