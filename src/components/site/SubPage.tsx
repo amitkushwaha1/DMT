@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import Link from "next/link";
 import Image from "next/image";
 import { PageHero } from "@/components/site/PageHero";
@@ -82,7 +83,7 @@ export function SubPage({
         <section className="bg-white py-14 md:py-20">
           <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div className="reveal">
-              <span className="eyebrow">Overview</span>
+              <Eyebrow>Overview</Eyebrow>
               <h2 className="h2 mt-4 text-navy-900">What this actually involves</h2>
             </div>
             <div className="reveal prose-dg max-w-none" data-delay="60">
@@ -119,7 +120,7 @@ export function SubPage({
         <section className="border-y border-line bg-cloud-100 py-14 md:py-20">
           <div className="shell">
             <div className="reveal max-w-2xl">
-              <span className="eyebrow">{featuresHeading?.eyebrow ?? "Scope"}</span>
+              <Eyebrow>{featuresHeading?.eyebrow ?? "Scope"}</Eyebrow>
               <h2 className="h2 mt-4 text-navy-900">
                 {featuresHeading?.title ?? "What is included."}
               </h2>
@@ -151,7 +152,7 @@ export function SubPage({
         <section className="bg-white py-14 md:py-20">
           <div className="shell">
             <div className="reveal max-w-2xl">
-              <span className="eyebrow">{stepsHeading?.eyebrow ?? "Process"}</span>
+              <Eyebrow>{stepsHeading?.eyebrow ?? "Process"}</Eyebrow>
               <h2 className="h2 mt-4 text-navy-900">
                 {stepsHeading?.title ?? "How it runs."}
               </h2>
@@ -198,7 +199,7 @@ export function SubPage({
         <section className="border-t border-line bg-cloud-100 py-14 md:py-20">
           <div className="shell grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
             <div className="reveal">
-              <span className="eyebrow">FAQ</span>
+              <Eyebrow>FAQ</Eyebrow>
               <h2 className="h2 mt-4 text-navy-900">Questions, answered</h2>
               <p className="lead mt-4">
                 Not covered here?{" "}

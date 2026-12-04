@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -86,7 +87,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
       <section id="plans" className="scroll-mt-28 bg-white py-14 md:py-20">
         <div className="shell">
           <div className="reveal mx-auto max-w-2xl text-center">
-            <span className="eyebrow">Plans</span>
+            <Eyebrow>Plans</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">{page.plansHeading}</h2>
             <p className="lead mt-4">{page.plansIntro}</p>
           </div>
@@ -164,7 +165,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
         <section className="border-y border-line bg-cloud-100 py-14 md:py-20">
           <div className="shell">
             <div className="reveal max-w-2xl">
-              <span className="eyebrow">Compare</span>
+              <Eyebrow>Compare</Eyebrow>
               <h2 className="h2 mt-4 text-navy-900">{cmp.title}</h2>
               {cmp.lead && <p className="lead mt-4">{cmp.lead}</p>}
             </div>
@@ -285,7 +286,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
         <section className="border-t border-line bg-cloud-100 py-14 md:py-20">
           <div className="shell grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
             <div className="reveal">
-              <span className="eyebrow">FAQ</span>
+              <Eyebrow>FAQ</Eyebrow>
               <h2 className="h2 mt-4 text-navy-900">Common questions</h2>
               <p className="lead mt-4">
                 Something not covered?{" "}

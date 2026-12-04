@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Accordion } from "@/components/site/Accordion";
@@ -89,7 +90,7 @@ export default function AiAuditPage() {
 
         <div className="shell relative grid gap-12 pb-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:pb-20">
           <div className="reveal">
-            <span className="eyebrow eyebrow-light">AI visibility audit</span>
+            <Eyebrow light>AI visibility audit</Eyebrow>
             <h1 className="display mt-5 max-w-[640px]">
               What does AI say
               <br />
@@ -153,7 +154,7 @@ export default function AiAuditPage() {
       {/* DELIVERABLES */}
       <section className="shell py-16 md:py-20">
         <div className="reveal max-w-2xl">
-          <span className="eyebrow">What you get</span>
+          <Eyebrow>What you get</Eyebrow>
           <h2 className="h2 mt-4 text-navy-900">A diagnosis, not a dashboard</h2>
           <p className="lead mt-4">
             Most AI-visibility tools give you a score. Scores do not tell you what to publish on
@@ -181,7 +182,7 @@ export default function AiAuditPage() {
         <div className="shell">
           <div className="reveal grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-end">
             <div>
-              <span className="eyebrow eyebrow-light">How it runs</span>
+              <Eyebrow light>How it runs</Eyebrow>
               <h2 className="h2 mt-4">Five days, start to report</h2>
             </div>
             <p className="text-[0.92rem] leading-relaxed text-steel-300">
@@ -267,7 +268,7 @@ export default function AiAuditPage() {
       <section id="request" className="scroll-mt-24 border-y border-line bg-cloud-100 py-16 md:py-20">
         <div className="shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <div className="reveal">
-            <span className="eyebrow">Request</span>
+            <Eyebrow>Request</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">Get your baseline</h2>
             <p className="lead mt-4">
               Tell us the category and the competitors you care about. We will confirm fit, scope
@@ -309,7 +310,7 @@ export default function AiAuditPage() {
       <section className="shell py-16 md:py-20">
         <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">FAQ</span>
+            <Eyebrow>FAQ</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">Before you ask</h2>
             <p className="lead mt-4">
               Want the prompt template we use? Ask and we will send it — no audit required.

@@ -945,19 +945,6 @@ main img {
 }
 
 
-/* Eyebrow marker — same object before every section label */
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: 0.52em;
-  height: 0.52em;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%231f6bff' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-}
-
-
 /* Inline label marker (custom labels that are not .eyebrow pills) */
 .label-mark::before {
   content: "";

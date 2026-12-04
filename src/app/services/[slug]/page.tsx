@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -97,7 +98,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         />
         <div className="shell relative grid gap-10 py-10 md:py-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14">
           <div className="reveal">
-            <span className="eyebrow">{service.category}</span>
+            <Eyebrow>{service.category}</Eyebrow>
             <h1 className="display-sm mt-5 max-w-[760px] text-navy-900">{service.hero}</h1>
             <p className="lead mt-5 max-w-[620px]">{service.intro}</p>
 
@@ -155,7 +156,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         <div className="shell">
           <div className="rounded-2xl border border-line bg-cloud-50 p-6 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="eyebrow">Key takeaways</span>
+              <Eyebrow>Key takeaways</Eyebrow>
               <p className="text-[0.72rem] text-muted">
                 Reviewed by a senior specialist · Updated {CONTENT_UPDATED}
               </p>
@@ -181,7 +182,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       {/* DELIVERABLES */}
       <section id="deliverables" className="shell py-16 md:py-20">
         <div className="reveal max-w-2xl">
-          <span className="eyebrow">Scope</span>
+          <Eyebrow>Scope</Eyebrow>
           <h2 className="h2 mt-4 text-navy-900">What actually gets done</h2>
           <p className="lead mt-4">
             No vague line items. Each workstream below has a deliverable, an owner and a review
@@ -212,7 +213,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         <div className="shell">
           <div className="reveal flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="eyebrow">Delivery</span>
+              <Eyebrow>Delivery</Eyebrow>
               <h2 className="h2 mt-4 text-navy-900">How the first 90 days run</h2>
             </div>
             <p className="max-w-sm text-[0.85rem] leading-relaxed text-muted">
@@ -244,7 +245,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       <section className="shell py-16 md:py-20">
         <div className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">Works with</span>
+            <Eyebrow>Works with</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">Pairs well with</h2>
             <p className="lead mt-4">
               Most clients combine this service with one or two others. Here is where the overlap is
@@ -294,7 +295,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       <section className="border-t border-line bg-cloud-100 py-16 md:py-20">
         <div className="shell grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">FAQ</span>
+            <Eyebrow>FAQ</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">{service.name}, answered</h2>
             <p className="lead mt-4">
               Not covered?{" "}

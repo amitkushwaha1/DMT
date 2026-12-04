@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/site/ContactForm";
@@ -18,7 +19,7 @@ export default function ContactPage() {
         <div className="hairline-grid-light absolute inset-0" aria-hidden="true" />
         <div className="shell relative grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div className="reveal">
-            <span className="eyebrow">Contact</span>
+            <Eyebrow>Contact</Eyebrow>
             <h1 className="display mt-5 max-w-[760px] text-navy-900">Tell us your growth target</h1>
             <p className="lead mt-5 max-w-xl">
               Describe the goal, the constraint and the current setup. We will reply with an honest

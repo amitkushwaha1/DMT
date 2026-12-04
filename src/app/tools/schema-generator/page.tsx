@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
@@ -66,7 +67,7 @@ export default function SchemaGeneratorPage() {
       <section className="border-y border-line bg-cloud-100 py-16 md:py-20">
         <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <span className="eyebrow">Why it matters</span>
+            <Eyebrow>Why it matters</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">The machine-readable version of your story</h2>
             <p className="lead mt-4">
               Schema does not rank a page by itself. It stops engines and assistants guessing — and
@@ -95,7 +96,7 @@ export default function SchemaGeneratorPage() {
       <section className="shell py-16 md:py-20">
         <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
-            <span className="eyebrow">FAQ</span>
+            <Eyebrow>FAQ</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">Before you paste it</h2>
             <p className="lead mt-4">
               Want us to audit your whole structured-data layer?{" "}

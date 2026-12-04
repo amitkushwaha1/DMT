@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -385,7 +386,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
         <div className="shell">
           <div className="grid gap-10 lg:grid-cols-[0.86fr_1.14fr] lg:gap-16">
             <div className="reveal lg:sticky lg:top-28 lg:self-start">
-              <span className="eyebrow">The market</span>
+              <Eyebrow>The market</Eyebrow>
               <h2 className="h2 mt-4 text-navy-900">
                 What decides whether you get found in {area.city}
               </h2>
@@ -451,7 +452,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
       <section className="border-y border-line bg-cloud-100 py-16 md:py-20">
         <div className="shell">
           <div className="reveal max-w-2xl">
-            <span className="eyebrow">{area.city} services</span>
+            <Eyebrow>{area.city} services</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">
               SEO, PPC and web design built for {area.city}
             </h2>
@@ -487,7 +488,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
       <section className="bg-white py-16 md:py-24">
         <div className="shell">
           <div className="reveal max-w-2xl">
-            <span className="eyebrow">How we operate</span>
+            <Eyebrow>How we operate</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">
               Four rules we do not break in {area.city}
             </h2>
@@ -521,7 +522,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
       <section className="border-y border-line bg-cloud-100 py-16 md:py-20">
         <div className="shell">
           <div className="reveal max-w-2xl">
-            <span className="eyebrow">Diagnosis</span>
+            <Eyebrow>Diagnosis</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">
               Where {area.city} search visibility actually leaks
             </h2>
@@ -566,7 +567,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
         <div className="shell">
           <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="eyebrow">What we do</span>
+              <Eyebrow>What we do</Eyebrow>
               <h2 className="h2 mt-4 text-navy-900">
                 Every service {area.city} needs, under one roof
               </h2>
@@ -619,7 +620,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
         <div className="shell">
           <div className="reveal flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="eyebrow">Industries</span>
+              <Eyebrow>Industries</Eyebrow>
               <h2 className="h2 mt-4 text-navy-900">Every sector, its own playbook</h2>
               <p className="lead mt-3">
                 We work across sectors — from local services to enterprise SaaS. These eight have
@@ -658,7 +659,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
         <div className="shell">
           <div className="reveal flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="eyebrow">How it runs</span>
+              <Eyebrow>How it runs</Eyebrow>
               <h2 className="h2 mt-4 text-navy-900">The first six months, mapped</h2>
               <p className="lead mt-4">
                 Every phase has a deliverable you keep — whether or not the engagement continues.
@@ -717,7 +718,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
       <section className="border-t border-line bg-cloud-100 py-16 md:py-20">
         <div className="shell">
           <div className="reveal max-w-2xl">
-            <span className="eyebrow">Honest comparison</span>
+            <Eyebrow>Honest comparison</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">In-house, generalist agency, or managed</h2>
             <p className="lead mt-4">
               All three can work. They fail in different places, and it is worth knowing which trade
@@ -782,7 +783,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
       <section className="border-t border-line bg-cloud-100 py-16 md:py-20">
         <div className="shell grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">FAQ</span>
+            <Eyebrow>FAQ</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">{area.city} questions, answered</h2>
             <p className="lead mt-4">
               Still unsure?{" "}

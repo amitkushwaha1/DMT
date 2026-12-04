@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
@@ -57,7 +58,7 @@ export default function ContentStatusPage() {
       <section className="bg-white py-14 md:py-18">
         <div className="shell grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="eyebrow">Removed</span>
+            <Eyebrow>Removed</Eyebrow>
             <h2 className="h2 mt-4 text-ink">Claims we took down</h2>
             <ul className="mt-5 space-y-2.5">
               {removed.map((r) => (
@@ -74,7 +75,7 @@ export default function ContentStatusPage() {
           </div>
 
           <div>
-            <span className="eyebrow">Required</span>
+            <Eyebrow>Required</Eyebrow>
             <h2 className="h2 mt-4 text-ink">Before indexing is enabled</h2>
             <ul className="mt-5 divide-y divide-line overflow-hidden rounded-2xl border border-line">
               {required.map((r) => (

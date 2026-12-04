@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
@@ -36,7 +37,7 @@ export default function AboutPage() {
       <section className="bg-white py-14 md:py-18">
         <div className="shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">The approach</span>
+            <Eyebrow>The approach</Eyebrow>
             <h2 className="h2 mt-4 text-ink">Discipline over showmanship</h2>
           </div>
           <div className="prose-dg reveal max-w-none" data-delay="60">
@@ -68,7 +69,7 @@ export default function AboutPage() {
       <section className="border-y border-line bg-cloud-100 py-14 md:py-18">
         <div className="shell">
           <div className="reveal max-w-2xl">
-            <span className="eyebrow">How we operate</span>
+            <Eyebrow>How we operate</Eyebrow>
             <h2 className="h2 mt-4 text-ink">Four principles we apply consistently</h2>
             <p className="lead mt-3">
               Principles are only credible when they carry a cost. These four shape every
@@ -90,7 +91,7 @@ export default function AboutPage() {
       <section className="bg-white py-14 md:py-18">
         <div className="shell">
           <div className="reveal max-w-2xl">
-            <span className="eyebrow">Delivery</span>
+            <Eyebrow>Delivery</Eyebrow>
             <h2 className="h2 mt-4 text-ink">The roles on every engagement</h2>
             <p className="lead mt-3">
               Role-based, not name-based. We will introduce the actual people on your kickoff call.
@@ -113,7 +114,7 @@ export default function AboutPage() {
       <section className="border-y border-line bg-cloud-100 py-14 md:py-18">
         <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <span className="eyebrow">Transparency</span>
+            <Eyebrow>Transparency</Eyebrow>
             <h2 className="h2 mt-4 text-ink">What we publish, and what we don&apos;t</h2>
           </div>
           <div className="space-y-3">

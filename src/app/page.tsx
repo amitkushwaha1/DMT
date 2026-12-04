@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CosmicOrb } from "@/components/site/CosmicOrb";
@@ -218,7 +219,7 @@ export default function HomePage() {
       <section className="border-y border-line bg-cloud-100 py-16 md:py-24">
         <div className="shell">
           <div className="reveal mx-auto max-w-3xl text-center">
-            <span className="eyebrow">Why Digimark</span>
+            <Eyebrow>Why Digimark</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">
               One team for search, AI answers and{" "}
               <span className="text-blue-600">
@@ -316,7 +317,7 @@ export default function HomePage() {
           <div className="reveal rounded-3xl border border-line bg-cloud-50 p-6 md:p-9">
             <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
               <div>
-                <span className="eyebrow">Key terms</span>
+                <Eyebrow>Key terms</Eyebrow>
                 <h2 className="mt-3 text-[1.4rem] font-semibold leading-snug tracking-tight text-navy-900">
                   SEO, AEO and GEO: what each discipline covers
                 </h2>
@@ -362,7 +363,7 @@ export default function HomePage() {
       <section id="process" className="border-y border-line bg-cloud-100 py-16 md:py-24">
         <div className="shell">
           <div className="reveal mx-auto max-w-2xl text-center">
-            <span className="eyebrow">How we work</span>
+            <Eyebrow>How we work</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">A growth loop, not a launch</h2>
             <p className="lead mt-4">
               Six stages, a named owner and a review every thirty days. The programme gets sharper
@@ -394,7 +395,7 @@ export default function HomePage() {
       <section className="border-b border-line bg-white py-16 md:py-24">
         <div className="shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">Reporting</span>
+            <Eyebrow>Reporting</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">What you receive every month</h2>
             <p className="lead mt-4">
               A concise written review, a supporting data appendix and a scheduled call. Decisions
@@ -449,7 +450,7 @@ export default function HomePage() {
       <section className="border-y border-line bg-cloud-100 py-16 md:py-24">
         <div className="shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">USA coverage</span>
+            <Eyebrow>USA coverage</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">
               A US digital marketing team that works on your clock
             </h2>
@@ -556,7 +557,7 @@ export default function HomePage() {
         <Sparkles variant="section" />
         <div className="shell">
           <div className="reveal mx-auto max-w-2xl text-center">
-            <span className="eyebrow">FAQ</span>
+            <Eyebrow>FAQ</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">AI SEO and digital marketing FAQs</h2>
             <p className="lead mx-auto mt-4 max-w-xl">
               Still unsure? Contact us and we will confirm whether your requirements fit our engagement model.

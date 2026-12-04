@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductView } from "@/components/site/ProductView";
@@ -42,7 +43,7 @@ export default function GeoAeoPage() {
       <section className="border-t border-line bg-cloud-100 py-14 md:py-20">
         <div className="shell">
           <div className="reveal max-w-2xl">
-            <span className="eyebrow">Measurement</span>
+            <Eyebrow>Measurement</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">How we measure AI visibility</h2>
             <p className="lead mt-3">
               You cannot manage what you never sample. Every programme runs the same prompt set
@@ -84,7 +85,7 @@ export default function GeoAeoPage() {
       <section className="bg-white py-14 md:py-18">
         <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">Limits</span>
+            <Eyebrow>Limits</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">What we will not promise</h2>
           </div>
           <div className="reveal prose-dg max-w-none" data-delay="60">

@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -154,7 +155,7 @@ export default function BlogPage() {
       <section className="border-t border-line bg-white py-14 md:py-18">
         <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">Editorial standards</span>
+            <Eyebrow>Editorial standards</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">Who writes this, and how it is checked</h2>
           </div>
           <div className="prose-dg reveal max-w-none" data-delay="60">

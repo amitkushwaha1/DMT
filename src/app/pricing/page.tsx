@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
@@ -43,7 +44,7 @@ export default function PricingPage() {
       <section className="bg-cloud-50 pb-4 pt-14 md:pt-18">
         <div className="shell">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="eyebrow">Retainers</span>
+            <Eyebrow>Retainers</Eyebrow>
             <h2 className="h2 mt-4 text-ink">Three engagement models</h2>
             <p className="lead mx-auto mt-3 max-w-xl">
               Every plan includes a named strategist, a live dashboard and the same reporting
@@ -114,7 +115,7 @@ export default function PricingPage() {
         <div className="shell">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="eyebrow">Compare</span>
+              <Eyebrow>Compare</Eyebrow>
               <h2 className="h2 mt-3 text-ink">What changes between plans</h2>
             </div>
             <p className="max-w-sm text-[0.84rem] text-muted">
@@ -138,7 +139,7 @@ export default function PricingPage() {
       <section className="border-y border-line bg-cloud-100 py-14 md:py-18">
         <div className="shell">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="eyebrow">By service</span>
+            <Eyebrow>By service</Eyebrow>
             <h2 className="h2 mt-4 text-ink">Pricing for a single channel</h2>
             <p className="lead mx-auto mt-3 max-w-xl">
               Not ready for a full programme? Each channel has its own page with tiers, inclusions
@@ -178,7 +179,7 @@ export default function PricingPage() {
       <section className="bg-cloud-50 py-14 md:py-18">
         <div className="shell">
           <div className="max-w-2xl">
-            <span className="eyebrow">Project work</span>
+            <Eyebrow>Project work</Eyebrow>
             <h2 className="h2 mt-4 text-ink">Start with a defined outcome</h2>
             <p className="lead mt-3">
               Fixed-price engagements, credited against your first month if you move to a retainer
@@ -207,7 +208,7 @@ export default function PricingPage() {
       <section className="border-y border-line bg-cloud-100 py-14 md:py-18">
         <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="eyebrow">The terms</span>
+            <Eyebrow>The terms</Eyebrow>
             <h2 className="h2 mt-4 text-ink">What you can hold us to</h2>
             <div className="mt-7 space-y-3">
               {pricingGuarantees.map((g) => (
@@ -225,7 +226,7 @@ export default function PricingPage() {
           </div>
 
           <div>
-            <span className="eyebrow">How billing works</span>
+            <Eyebrow>How billing works</Eyebrow>
             <h2 className="h2 mt-4 text-ink">From call to invoice</h2>
             <ol className="mt-7 space-y-0">
               {pricingProcess.map((s, i) => (
@@ -256,7 +257,7 @@ export default function PricingPage() {
       <section className="bg-cloud-50 py-14 md:py-18">
         <div className="shell grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
-            <span className="eyebrow">FAQ</span>
+            <Eyebrow>FAQ</Eyebrow>
             <h2 className="h2 mt-4 text-ink">The commercial details</h2>
             <p className="lead mt-3">
               Want the full scope document? Ask and we will send the template before any call.

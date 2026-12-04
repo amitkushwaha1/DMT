@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -210,7 +211,7 @@ export default function ServicesPage() {
       <section className="border-y border-line bg-cloud-100 py-16 md:py-20">
         <div className="shell">
           <div className="reveal max-w-2xl">
-            <span className="eyebrow">Engagement shapes</span>
+            <Eyebrow>Engagement shapes</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">Four engagement models</h2>
             <p className="lead mt-4">
               Scope is agreed in writing before kickoff. No open-ended hours, no surprise change
@@ -244,7 +245,7 @@ export default function ServicesPage() {
       <section className="shell py-16 md:py-20">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">Tooling</span>
+            <Eyebrow>Tooling</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">Platforms we use daily</h2>
             <p className="lead mt-4">
               We are platform-agnostic but fluent in the stack your team already uses. Tool licences
@@ -268,7 +269,7 @@ export default function ServicesPage() {
       <section className="border-t border-line bg-white py-16 md:py-20">
         <div className="shell grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">Working together</span>
+            <Eyebrow>Working together</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">Practical questions</h2>
             <p className="lead mt-4">
               Anything else? Email{" "}

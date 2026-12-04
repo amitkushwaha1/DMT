@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
@@ -59,7 +60,7 @@ export default function CareersPage() {
       <section className="bg-white py-14 md:py-18">
         <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <span className="eyebrow">Disciplines</span>
+            <Eyebrow>Disciplines</Eyebrow>
             <h2 className="h2 mt-4 text-ink">What we hire for</h2>
             <p className="lead mt-3">
               These are the roles that make up a delivery pod. When a seat opens, it is posted here
@@ -83,7 +84,7 @@ export default function CareersPage() {
       <section className="border-y border-line bg-cloud-100 py-14 md:py-18">
         <div className="shell grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="eyebrow">How we hire</span>
+            <Eyebrow>How we hire</Eyebrow>
             <h2 className="h2 mt-4 text-ink">Four steps, no unpaid work</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">

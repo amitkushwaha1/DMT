@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
@@ -38,7 +39,7 @@ export default function LocationsPage() {
       <section className="shell py-14 md:py-20">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <span className="eyebrow">Service areas</span>
+            <Eyebrow>Service areas</Eyebrow>
             <h2 className="h2 mt-3 text-navy-900">Where we work</h2>
           </div>
           <p className="hidden max-w-sm text-[0.85rem] text-muted sm:block">
@@ -81,7 +82,7 @@ export default function LocationsPage() {
       <section className="border-y border-line bg-cloud-100 py-14 md:py-20">
         <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="eyebrow">Local search</span>
+            <Eyebrow>Local search</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">
               One template, many markets, no duplicate pages
             </h2>

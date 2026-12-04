@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 
@@ -30,7 +31,7 @@ export function CtaBand({
         />
 
         <div className="relative mx-auto max-w-3xl">
-          <span className="eyebrow">{eyebrow}</span>
+          <Eyebrow>{eyebrow}</Eyebrow>
 
           <h2 className="h2 mt-4 text-navy-900">{title}</h2>
 

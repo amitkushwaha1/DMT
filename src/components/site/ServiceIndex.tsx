@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/components/site/Eyebrow";
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
@@ -14,7 +15,7 @@ export function ServiceIndex() {
     <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
       {/* Left: intro + live preview */}
       <div className="lg:sticky lg:top-32 lg:self-start">
-        <span className="eyebrow">Capabilities</span>
+        <Eyebrow>Capabilities</Eyebrow>
         <h2 className="h2 mt-5 text-navy-900">
           Twelve disciplines.
           <br />

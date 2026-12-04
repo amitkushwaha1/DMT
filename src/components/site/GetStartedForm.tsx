@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import { Icon } from "@/components/Icon";
 import { site } from "@/lib/site";
 import { Starfield } from "@/components/site/Starfield";
@@ -24,7 +25,7 @@ export function GetStartedForm() {
 
       <div className="shell relative grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
         <div className="reveal">
-          <span className="eyebrow">Free audit</span>
+          <Eyebrow>Free audit</Eyebrow>
 
           <h2 className="h2 mt-4 max-w-[520px] text-navy-900">
             Get a clear read on your search and AI visibility

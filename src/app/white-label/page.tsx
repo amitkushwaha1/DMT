@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -108,7 +109,7 @@ export default function WhiteLabelPage() {
 
       <section className="shell py-16 md:py-20">
         <div className="reveal max-w-2xl">
-          <span className="eyebrow">Why partners stay</span>
+          <Eyebrow>Why partners stay</Eyebrow>
           <h2 className="h2 mt-4 text-navy-900">Capacity, without the hiring cycle</h2>
           <p className="lead mt-4">
             Winning the account is the easy part. Staffing it profitably, at the quality you
@@ -135,7 +136,7 @@ export default function WhiteLabelPage() {
         <div className="shell">
           <div className="reveal grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
             <div>
-              <span className="eyebrow eyebrow-light">How it works</span>
+              <Eyebrow light>How it works</Eyebrow>
               <h2 className="h2 mt-4">Brief to delivery, mapped upfront</h2>
             </div>
             <p className="text-[0.92rem] leading-relaxed text-steel-300">
@@ -174,7 +175,7 @@ export default function WhiteLabelPage() {
 
       <section id="pods" className="shell scroll-mt-24 py-16 md:py-20">
         <div className="reveal max-w-2xl">
-          <span className="eyebrow">Pods</span>
+          <Eyebrow>Pods</Eyebrow>
           <h2 className="h2 mt-4 text-navy-900">Simple monthly pods</h2>
           <p className="lead mt-4">
             Fixed scope, fixed price, resell at your own rate. Volume pricing available from three
@@ -217,7 +218,7 @@ export default function WhiteLabelPage() {
       <section className="border-y border-line bg-white py-16 md:py-20">
         <div className="shell">
           <div className="reveal max-w-2xl">
-            <span className="eyebrow">Resellable services</span>
+            <Eyebrow>Resellable services</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">Everything we do, under your label</h2>
             <p className="lead mt-3 max-w-2xl">
               Nine dedicated partner pages, each with scope, delivery model and partner pricing.
@@ -253,7 +254,7 @@ export default function WhiteLabelPage() {
       <section className="shell py-16 md:py-20">
         <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">Partner FAQ</span>
+            <Eyebrow>Partner FAQ</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">The things partners ask first</h2>
             <p className="lead mt-4">
               We can sign your NDA, or ours — whichever moves faster.

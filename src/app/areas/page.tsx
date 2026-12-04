@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
@@ -65,7 +66,7 @@ export default function AreasPage() {
       <section className="bg-white py-14 md:py-18">
         <div className="shell">
           <div className="max-w-2xl">
-            <span className="eyebrow">Coverage</span>
+            <Eyebrow>Coverage</Eyebrow>
             <h2 className="h2 mt-4 text-ink">Where we work</h2>
             <p className="lead mt-3">
               Remote delivery, scheduled around your day. No office claims until an address is
@@ -103,7 +104,7 @@ export default function AreasPage() {
       <section className="border-y border-line bg-cloud-100 py-14 md:py-18">
         <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <span className="eyebrow">Local work</span>
+            <Eyebrow>Local work</Eyebrow>
             <h2 className="h2 mt-4 text-ink">What a market programme includes</h2>
             <p className="lead mt-3">
               The same discipline everywhere: research first, then architecture, content and
@@ -134,7 +135,7 @@ export default function AreasPage() {
       <section className="bg-white py-14 md:py-18">
         <div className="shell grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
-            <span className="eyebrow">FAQ</span>
+            <Eyebrow>FAQ</Eyebrow>
             <h2 className="h2 mt-4 text-ink">Coverage questions</h2>
             <p className="lead mt-3">
               Need a specific market?{" "}

@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import { site } from "@/lib/site";
@@ -119,7 +120,7 @@ export default function PrivacyPolicyPage() {
       <section className="relative overflow-hidden border-b border-line bg-cloud-100">
         <div className="hairline-grid-light absolute inset-0" aria-hidden="true" />
         <div className="shell relative py-12 md:py-16">
-          <span className="eyebrow">Legal</span>
+          <Eyebrow>Legal</Eyebrow>
           <h1 className="display-sm mt-4 max-w-2xl text-navy-900">Privacy policy &amp; terms</h1>
           <p className="mt-4 text-[0.82rem] text-muted">
             Effective 1 November 2026 · Last reviewed 1 November 2026

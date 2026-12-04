@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import Image from "next/image";
 
 type Cert = { name: string; logo: string; line: string; type?: "badge" | "logo"; blend?: boolean };
@@ -75,7 +76,7 @@ export function Recognition() {
     <section className="bg-white py-16 md:py-24">
       <div className="shell">
         <div className="reveal mx-auto max-w-2xl text-center">
-          <span className="eyebrow">Recognition</span>
+          <Eyebrow>Recognition</Eyebrow>
           <h2 className="h2 mt-4 text-ink">Platforms, tools &amp; certifications</h2>
           <p className="lead mx-auto mt-3 max-w-xl">
             The partner, review and certification badges behind the work.

@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -48,7 +49,7 @@ export function PageHero({
       <div className="shell relative py-10 md:py-14">
         <div className="grid gap-8 lg:grid-cols-[1.22fr_0.78fr] lg:items-end lg:gap-16">
           <div>
-            <span className="eyebrow">{eyebrow}</span>
+            <Eyebrow>{eyebrow}</Eyebrow>
             <h1 className="display mt-5 text-navy-900">{title}</h1>
             {meta && (
               <p className="mt-6 font-mono text-[0.56rem] tracking-[0.14em] text-muted uppercase">
@@ -90,7 +91,7 @@ export function SectionHeading({
     <div
       className={`${align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${className}`}
     >
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2 className="h2 mt-4 text-navy-900">{title}</h2>
       {lead && <p className="lead mt-4">{lead}</p>}
       {link && (

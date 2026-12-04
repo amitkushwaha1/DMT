@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,7 +50,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
       <section className="bg-white py-14 md:py-20">
         <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="reveal">
-            <span className="eyebrow">The problem</span>
+            <Eyebrow>The problem</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">Where {page.name.toLowerCase()} search breaks</h2>
             <p className="lead mt-4">
               Three issues show up in almost every audit we run in this sector.
@@ -76,7 +77,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
       <section className="border-y border-line bg-cloud-100 py-14 md:py-20">
         <div className="shell">
           <div className="reveal max-w-2xl">
-            <span className="eyebrow">The playbook</span>
+            <Eyebrow>The playbook</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">How we approach it</h2>
             <p className="lead mt-4">
               A sequence we have run repeatedly in {page.name.toLowerCase()}, adapted to each
@@ -109,7 +110,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
       <section className="bg-white py-14 md:py-20">
         <div className="shell grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
-            <span className="eyebrow">FAQ</span>
+            <Eyebrow>FAQ</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">{page.name} questions</h2>
             <p className="lead mt-4">
               Want a reference in your sector?{" "}

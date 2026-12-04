@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/Eyebrow";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
@@ -44,7 +45,7 @@ export function AiPlatformsSection() {
       <div className="shell relative grid gap-12 lg:grid-cols-[1fr_1.02fr] lg:items-center lg:gap-16">
         {/* left */}
         <div className="reveal">
-          <span className="eyebrow">AI search visibility</span>
+          <Eyebrow>AI search visibility</Eyebrow>
           <h2 className="h2 mt-4 text-ink">
             Built to be the answer,
             <br />
