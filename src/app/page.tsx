@@ -8,6 +8,7 @@ import { Accordion } from "@/components/site/Accordion";
 import { Counter } from "@/components/site/Counter";
 import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Starfield } from "@/components/site/Starfield";
+import { Sparkles } from "@/components/site/Sparkles";
 import { LazyMount } from "@/components/site/LazyMount";
 
 
@@ -96,6 +97,8 @@ export default function HomePage() {
           className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-cyan-200/40 blur-[120px]"
           aria-hidden="true"
         />
+
+        <Sparkles variant="hero" />
 
         <div className="shell relative grid items-center gap-12 pb-14 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-20 lg:pt-16">
           <div className="reveal">
@@ -249,7 +252,8 @@ export default function HomePage() {
       </section>
 
       {/* ---------------- SERVICES ---------------- */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="relative overflow-hidden bg-white py-16 md:py-24">
+        <Sparkles variant="section" />
         <div className="shell">
           <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading

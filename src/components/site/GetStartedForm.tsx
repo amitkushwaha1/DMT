@@ -1,6 +1,7 @@
 import { Icon } from "@/components/Icon";
 import { site } from "@/lib/site";
 import { Starfield } from "@/components/site/Starfield";
+import { Sparkles } from "@/components/site/Sparkles";
 import { LazyMount } from "@/components/site/LazyMount";
 import { AuditFormCard } from "@/components/site/AuditFormCard";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
@@ -18,6 +19,7 @@ export function GetStartedForm() {
   return (
     <section id="get-started" className="relative overflow-hidden border-y border-line bg-cloud-100 py-16 md:py-24">
       <Starfield />
+      <Sparkles variant="cta" />
       <div className="hairline-grid-light absolute inset-0 opacity-70" aria-hidden="true" />
 
       <div className="shell relative grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">

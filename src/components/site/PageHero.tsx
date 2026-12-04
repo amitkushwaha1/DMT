@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/site/JsonLd";
+import { Sparkles } from "@/components/site/Sparkles";
 import { site } from "@/lib/site";
 
 export function PageHero({
@@ -38,6 +39,7 @@ export function PageHero({
     <>
       <section className="relative overflow-hidden border-b border-line bg-cloud-100">
       <div className="hairline-grid-light absolute inset-0" aria-hidden="true" />
+      <Sparkles variant="section" />
       <div
         className="pointer-events-none absolute -right-32 -top-40 h-[460px] w-[460px] rounded-full bg-gold-500/[0.07] blur-[100px]"
         aria-hidden="true"
