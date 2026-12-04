@@ -1,6 +1,70 @@
-import type { NextConfig } from "next";
-import { areaPages } from "./src/lib/areas";
-import { hireFlat, pricingFlat, serviceFlat, whiteLabelFlat } from "./src/lib/paths";
+/** @type {import('next').NextConfig} */
+
+const serviceFlat = {
+  "seo-services": "/search-engine-optimization-services",
+  "ai-search-optimisation": "/geo-aeo-services",
+  "local-seo": "/local-seo-services",
+  "ecommerce-seo": "/ecommerce-seo-services",
+  "enterprise-seo": "/enterprise-seo-services",
+  "ppc-services": "/ppc-services",
+  "social-media-marketing": "/social-media-marketing-services",
+  "content-marketing": "/content-marketing-services",
+  "link-building": "/link-building-services",
+  "conversion-optimisation": "/conversion-optimization-services",
+  "web-design-development": "/web-development-services",
+  "analytics-and-ga4": "/analytics-services",
+  "email-marketing": "/email-marketing-services",
+  "mobile-marketing": "/mobile-marketing-services",
+  "digital-marketing": "/digital-marketing-services",
+};
+
+const whiteLabelFlat = {
+  seo: "/white-label-seo-services",
+  ppc: "/white-label-ppc-services",
+  "social-media": "/white-label-social-media",
+  "digital-marketing": "/white-label-digital-marketing",
+  "link-building": "/white-label-link-building",
+  "guest-posts": "/white-label-guest-post-services",
+  "web-development": "/white-label-website-development",
+  "virtual-assistant": "/white-label-virtual-assistant",
+  "ai-services": "/white-label-ai-services",
+};
+
+const pricingFlat = {
+  seo: "/seo-pricing",
+  ppc: "/ppc-pricing",
+  "social-media": "/social-media-pricing",
+  "web-development": "/web-development-pricing",
+  "mobile-app": "/mobile-app-pricing",
+};
+
+const hireFlat = {
+  "seo-expert": "/hire-seo-expert",
+  "ppc-expert": "/hire-ppc-expert",
+};
+
+const citySlugs = [
+  "austin",
+  "boston",
+  "charlotte",
+  "chicago",
+  "columbus",
+  "dallas",
+  "denver",
+  "houston",
+  "indianapolis",
+  "jacksonville",
+  "los-angeles",
+  "miami",
+  "new-york",
+  "philadelphia",
+  "phoenix",
+  "san-antonio",
+  "san-diego",
+  "san-francisco",
+  "seattle",
+  "toronto",
+];
 
 const serviceRewrites = Object.entries(serviceFlat)
   .filter(([slug]) => slug !== "ai-search-optimisation")
@@ -21,18 +85,19 @@ const hireRewrites = Object.entries(hireFlat).map(([slug, path]) => ({
   destination: `/hire/${slug}`,
 }));
 
-const cityRedirects = areaPages.map((a) => ({
-  source: `/${a.slug}-seo-company`,
-  destination: `/${a.slug}-digital-marketing-agency`,
+const cityRedirects = citySlugs.map((slug) => ({
+  source: `/${slug}-seo-company`,
+  destination: `/${slug}-digital-marketing-agency`,
   permanent: true,
 }));
 
-const cityRewrites = areaPages.map((a) => ({
-  source: `/${a.slug}-digital-marketing-agency`,
-  destination: `/locations/${a.slug}`,
+const cityRewrites = citySlugs.map((slug) => ({
+  source: `/${slug}-digital-marketing-agency`,
+  destination: `/locations/${slug}`,
 }));
 
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
@@ -40,7 +105,6 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 2678400,
   },
   turbopack: {
-    root: process.cwd(),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
