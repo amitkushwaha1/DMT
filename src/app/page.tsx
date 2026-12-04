@@ -181,7 +181,7 @@ export default function HomePage() {
                   <Counter
                     value={s.value}
                     suffix={s.suffix}
-                    className="font-display bg-gradient-to-r from-blue-600 via-violet-500 to-cyan-500 bg-clip-text text-[2rem] font-bold leading-none tracking-[-0.02em] text-transparent sm:text-[2.4rem]"
+                    className="font-display text-[2rem] font-bold leading-none tracking-[-0.02em] text-blue-600 sm:text-[2.4rem]"
                   />
                   <span className="text-[0.85rem] font-medium text-muted">{s.label}</span>
                 </div>
@@ -221,7 +221,7 @@ export default function HomePage() {
             <span className="eyebrow">Why Digimark</span>
             <h2 className="h2 mt-4 text-navy-900">
               One team for search, AI answers and{" "}
-              <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">
+              <span className="text-blue-600">
                 revenue
               </span>
             </h2>

@@ -290,7 +290,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
 
             <h1 className="font-hero mt-4 max-w-[620px] text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.03em] text-navy-900">
               Digital marketing in{" "}
-              <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">
+              <span className="text-blue-600">
                 {area.city}
               </span>{" "}
               that turns searches into booked work

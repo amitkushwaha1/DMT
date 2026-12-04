@@ -43,7 +43,7 @@ export function AeoGeo() {
 
           <h2 className="h2 mt-5 text-navy-900">
             The agency you can{" "}
-            <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">
+            <span className="text-blue-600">
               hold to account
             </span>
           </h2>
