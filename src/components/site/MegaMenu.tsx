@@ -69,28 +69,18 @@ export function MegaMenu({
             </div>
 
             <ul className="mt-2.5">
-              {cat.links.map((link, index) => (
-                <li
-                  key={`${cat.name}-${link.label}`}
-                  className={index === 0 ? "mb-1.5 border-b border-line pb-1.5" : ""}
-                >
+              {cat.links.map((link) => (
+                <li key={`${cat.name}-${link.label}`}>
                   <Link
                     href={link.href}
                     onClick={onNavigate}
-                    className="group flex items-center gap-1.5 rounded-md px-1.5 py-[5px] text-[0.755rem] leading-snug text-[#33425c] transition-colors hover:bg-cloud-50 hover:text-blue-600"
+                    className="group flex items-center justify-between gap-2 rounded-md px-1.5 py-[5px] text-[0.755rem] leading-snug text-[#33425c] transition-colors hover:bg-cloud-50 hover:text-blue-600"
                   >
-                    <Icon
-                      name="chevron-right"
-                      size={10}
-                      strokeWidth={2.8}
-                      className="shrink-0 text-blue-500 transition-transform group-hover:translate-x-0.5"
-                    />
-                    <span className="transition-colors group-hover:font-semibold">{link.label}</span>
+                    <span>{link.label}</span>
                     <Icon
                       name="arrow-up-right"
                       size={11}
-                      strokeWidth={2.2}
-                      className="ml-auto shrink-0 text-line opacity-0 transition-opacity group-hover:text-blue-500 group-hover:opacity-100"
+                      className="shrink-0 text-line opacity-0 transition-opacity group-hover:text-blue-500 group-hover:opacity-100"
                     />
                   </Link>
                 </li>
