@@ -70,42 +70,38 @@ export function MegaMenu({
         ))}
 
         {/* promo */}
-        <div className="relative overflow-hidden rounded-xl bg-[#071733] p-4 text-white">
-          <div className="hairline-grid absolute inset-0 opacity-40" aria-hidden="true" />
-          <div
-            className="pointer-events-none absolute -right-10 -top-12 h-32 w-32 rounded-full bg-blue-500/30 blur-[50px]"
-            aria-hidden="true"
-          />
-
-          <div className="relative">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2 py-1 text-[0.58rem] font-semibold uppercase tracking-[0.12em] text-blue-200">
-              <span className="h-1 w-1 rounded-full bg-emerald-400" />
+        <div className="flex flex-col rounded-xl border border-line bg-[linear-gradient(180deg,#f7faff_0%,#ffffff_70%)] p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-blue-600 shadow-[var(--shadow-soft)]">
+              <Icon name={data.promo.icon} size={15} />
+            </span>
+            <span className="font-mono text-[0.55rem] font-semibold uppercase tracking-[0.14em] text-blue-600">
               {data.promo.tag}
             </span>
-
-            <p className="mt-3 text-[1rem] font-semibold leading-tight">{data.promo.title}</p>
-            <p className="mt-2 text-[0.72rem] leading-relaxed text-blue-100/75">{data.promo.body}</p>
-
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {data.promo.chips.map((t) => (
-                <span
-                  key={t}
-                  className="rounded border border-white/15 bg-white/[0.07] px-1.5 py-0.5 text-[0.6rem] font-medium text-blue-100"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-
-            <Link
-              href={data.promo.cta.href}
-              onClick={onNavigate}
-              className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-md bg-white px-3 text-[0.72rem] font-semibold text-navy-900 transition-colors hover:bg-blue-50"
-            >
-              {data.promo.cta.label}
-              <Icon name="arrow-right" size={12} />
-            </Link>
           </div>
+
+          <p className="mt-3 text-[0.92rem] font-semibold leading-snug text-navy-900">
+            {data.promo.title}
+          </p>
+          <p className="mt-1.5 text-[0.73rem] leading-relaxed text-muted">{data.promo.body}</p>
+
+          <ul className="mt-3 space-y-1.5">
+            {data.promo.facts.map((fact) => (
+              <li key={fact} className="flex items-start gap-2 text-[0.7rem] text-[#33425c]">
+                <Icon name="check" size={11} className="mt-[3px] shrink-0 text-blue-500" />
+                {fact}
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            href={data.promo.cta.href}
+            onClick={onNavigate}
+            className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[0.75rem] font-semibold text-blue-600 transition-colors hover:text-navy-900"
+          >
+            {data.promo.cta.label}
+            <Icon name="arrow-right" size={12} />
+          </Link>
         </div>
       </div>
 

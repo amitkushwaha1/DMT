@@ -12,9 +12,10 @@ export type MegaSection = {
   categories: MegaCategory[];
   promo: {
     tag: string;
+    icon: "target" | "search" | "sparkles" | "code" | "chart" | "building" | "users" | "book" | "star" | "compass" | "pen" | "bolt";
     title: string;
     body: string;
-    chips: string[];
+    facts: string[];
     cta: { label: string; href: string };
   };
 };
@@ -72,9 +73,10 @@ export const megaSections: Record<string, MegaSection> = {
     ],
     promo: {
       tag: "Full programme",
+      icon: "sparkles",
       title: "Search, AI and paid media under one strategy",
-      body: "One senior team, one roadmap, one report — measured on pipeline rather than clicks.",
-      chips: ["SEO", "AEO", "GEO", "PPC"],
+      body: "One senior team, one roadmap, one report - measured on pipeline rather than clicks.",
+      facts: ["15 connected services", "One senior pod"],
       cta: { label: "Explore Our Services", href: "/services" },
     },
   },
@@ -95,9 +97,10 @@ export const megaSections: Record<string, MegaSection> = {
     ],
     promo: {
       tag: "Since day one",
+      icon: "building",
       title: "An independent practice, built on evidence",
-      body: "We publish how we work, what we charge and where our limits are — before you ask.",
-      chips: ["Remote-first", "20 markets", "Senior team"],
+      body: "We publish how we work, what we charge and where our limits are - before you ask.",
+      facts: ["Independent, not a network", "Remote-first delivery"],
       cta: { label: "Meet Digimark", href: "/about-us" },
     },
   },
@@ -134,9 +137,10 @@ export const megaSections: Record<string, MegaSection> = {
     ],
     promo: {
       tag: "Partner programme",
+      icon: "users",
       title: "Deliver under your brand, with our team behind it",
       body: "White-label delivery, your logo on the report, and a senior pod that never contacts your client directly.",
-      chips: ["Your brand", "NDA", "Monthly reporting"],
+      facts: ["Your brand on every report", "NDA by default"],
       cta: { label: "See the programme", href: "/white-label" },
     },
   },
@@ -172,9 +176,10 @@ export const megaSections: Record<string, MegaSection> = {
     ],
     promo: {
       tag: "AI-first",
+      icon: "bolt",
       title: "Be the source AI answers cite",
-      body: "Entity work, answer-ready content and crawler access — tracked across six engines every month.",
-      chips: ["ChatGPT", "Gemini", "Perplexity"],
+      body: "Entity work, answer-ready content and crawler access - tracked across six engines every month.",
+      facts: ["6 engines tracked", "Monthly re-testing"],
       cta: { label: "Explore AI services", href: "/geo-aeo-services" },
     },
   },
@@ -194,9 +199,10 @@ export const megaSections: Record<string, MegaSection> = {
     ],
     promo: {
       tag: "How we measure",
+      icon: "star",
       title: "Work described by method, not adjectives",
       body: "Every engagement is documented by what we changed, what moved and what we would do differently.",
-      chips: ["Baselines", "Attribution", "Reviews"],
+      facts: ["Baselines before claims", "Documented reviews"],
       cta: { label: "See how we work", href: "/case-studies" },
     },
   },
