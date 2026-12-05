@@ -5,6 +5,7 @@ import Image from "next/image";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageTrust } from "@/components/site/PageTrust";
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
 import { AiHeroVisual, type HeroScene } from "@/components/site/AiHeroVisual";
@@ -36,7 +37,7 @@ export function SubPage({
   lead,
   crumbs,
   meta,
-  primary = { label: "Book a strategy call", href: "/contact" },
+  primary = { label: "Request a proposal", href: "/contact" },
   facts,
   intro,
   features,
@@ -224,7 +225,7 @@ export function SubPage({
                 <Link href="/contact" className="text-blue-600 underline">
                   Ask directly
                 </Link>{" "}
-                — no discovery call needed.
+                — no discovery process needed.
               </p>
             </div>
             <div className="reveal" data-delay="60">
@@ -241,9 +242,10 @@ export function SubPage({
       <CtaBand
         title={cta?.title}
         body={cta?.body}
-        primary={cta?.primary ?? { label: "Book a strategy call", href: "/contact" }}
+        primary={cta?.primary ?? { label: "Request a proposal", href: "/contact" }}
         secondary={{ label: "All services", href: "/services" }}
       />
+      <GetStartedForm />
     </>
   );
 }

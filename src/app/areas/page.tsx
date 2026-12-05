@@ -1,3 +1,4 @@
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -26,7 +27,7 @@ const regions = [
 const faqs = [
   {
     q: "Do you have offices in these countries?",
-    a: "Not yet. Delivery is remote-first, with calls scheduled in your working hours, and office addresses will be published when they are confirmed. You can reach us directly by email or phone in the meantime.",
+    a: "Not yet. Delivery is remote-first, with communication over email and shared documents in your working hours, and office addresses will be published when they are confirmed. You can reach us directly by email or phone in the meantime.",
   },
   {
     q: "Why are city pages limited?",
@@ -34,7 +35,7 @@ const faqs = [
   },
   {
     q: "Can you work in our timezone?",
-    a: "Yes. Calls are scheduled in your working hours, and the delivery team overlaps with at least four hours of your day for India, the UK, the US, Canada, the UAE and Australia.",
+    a: "Yes. Communication happens over email and shared documents in your working hours, and the delivery team overlaps with at least four hours of your day for India, the UK, the US, Canada, the UAE and Australia.",
   },
   {
     q: "When will local pages be added?",
@@ -155,6 +156,7 @@ export default function AreasPage() {
         primary={{ label: "Ask about your market", href: "/contact" }}
         secondary={{ label: "See pricing", href: "/pricing" }}
       />
+      <GetStartedForm />
     </>
   );
 }

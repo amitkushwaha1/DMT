@@ -22,7 +22,7 @@ export const process = [
   {
     no: "05",
     title: "Measure",
-    body: "Rankings, non-brand clicks, citations and pipeline in one dashboard, reviewed in a 30-minute monthly call.",
+    body: "Rankings, non-brand clicks, citations and pipeline in one dashboard, reviewed in a 30-minute monthly written review.",
   },
   {
     no: "06",
@@ -399,7 +399,7 @@ export const homeFaqs = [
 export const whiteLabelPoints = [
   {
     title: "Your brand, our delivery",
-    body: "Every report, dashboard and deliverable carries your logo. We join client calls as your team — or stay entirely behind the scenes.",
+    body: "Every report, dashboard and deliverable carries your logo. We be client-facing as your team — or stay entirely behind the scenes.",
   },
   {
     title: "48-hour turnaround on briefs",

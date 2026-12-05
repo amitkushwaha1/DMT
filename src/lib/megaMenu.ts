@@ -107,7 +107,7 @@ export const megaSections: Record<string, MegaSection> = {
       title: "An independent practice, built on evidence",
       body: "We publish how we work, what we charge and where our limits are - before you ask.",
       facts: ["Independent, not a network", "Remote-first delivery"],
-      cta: { label: "Meet Digimark", href: "/about-us" },
+      cta: { label: "About Digimark", href: "/about-us" },
     },
   },
 

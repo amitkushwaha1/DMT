@@ -62,7 +62,7 @@ const faqs = [
   },
   {
     q: "How long does it take?",
-    a: "Five working days from access and the kickoff call. Express delivery in 48 hours is available for an additional fee.",
+    a: "Five working days from access and the kickoff. Express delivery in 48 hours is available for an additional fee.",
   },
   {
     q: "Do we need to give you access?",
@@ -196,7 +196,7 @@ export default function AiAuditPage() {
               {
                 no: "01",
                 title: "Kickoff & prompts",
-                body: "A 30-minute call with sales or marketing to capture the questions buyers actually ask. We finalise the 20-prompt set together.",
+                body: "A written review with sales or marketing to capture the questions buyers actually ask. We finalise the 20-prompt set together.",
               },
               {
                 no: "02",
@@ -205,8 +205,8 @@ export default function AiAuditPage() {
               },
               {
                 no: "03",
-                title: "Report & walkthrough",
-                body: "A 12-page report, the raw log and a 45-minute walkthrough. You leave with a ranked fix list, not a vague score.",
+                title: "Report & fix list",
+                body: "A 12-page report, the raw log and a a prioritised fix list. You leave with a ranked fix list, not a vague score.",
               },
             ].map((s) => (
               <li key={s.no} className="reveal border-t border-white/15 pt-5">

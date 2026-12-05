@@ -1,3 +1,4 @@
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -93,7 +94,7 @@ export default function AboutPage() {
             <Eyebrow>Delivery</Eyebrow>
             <h2 className="h2 mt-4 text-ink">The roles on every engagement</h2>
             <p className="lead mt-3">
-              Role-based, not name-based. We will introduce the actual people on your kickoff call.
+              Role-based, not name-based. We will introduce the actual people on your kickoff.
             </p>
           </div>
           <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -144,6 +145,7 @@ export default function AboutPage() {
         primary={{ label: "Start a conversation", href: "/contact" }}
         secondary={{ label: "Read our insights", href: "/blog" }}
       />
+      <GetStartedForm />
     </>
   );
 }

@@ -85,7 +85,7 @@ export default function ContactPage() {
                 {[
                   "We review the details you send.",
                   "A strategist replies within one business day.",
-                  "If there is a fit, we propose a 30-minute call.",
+                  "If there is a fit, we propose a written review.",
                 ].map((s, i) => (
                   <li key={s} className="flex gap-3 text-[0.82rem] leading-relaxed text-[#33425c]">
                     <span className="font-mono text-[0.66rem] text-blue-600">0{i + 1}</span>
@@ -117,7 +117,7 @@ export default function ContactPage() {
             <div className="rounded-2xl border border-line bg-white p-5">
               <p className="text-[0.84rem] font-semibold text-ink">Prefer to read first?</p>
               <p className="mt-1 text-[0.8rem] leading-relaxed text-muted">
-                Pricing is published, so you do not need a call to see the tiers.
+                Pricing is published, so you do not need to contact us to see the tiers.
               </p>
               <Link href="/pricing" className="link-arrow mt-3">
                 See pricing

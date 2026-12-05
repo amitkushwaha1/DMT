@@ -1,3 +1,4 @@
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -183,6 +184,7 @@ export default function BlogPage() {
         primary={{ label: "Ask a strategist", href: "/contact" }}
         secondary={{ label: "See our services", href: "/services" }}
       />
+      <GetStartedForm />
     </>
   );
 }

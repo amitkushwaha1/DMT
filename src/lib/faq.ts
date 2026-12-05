@@ -7,11 +7,11 @@ export type Faq = { q: string; a: string };
 export function usDeliveryFaq(service: string): Faq {
   return {
     q: `Do you provide ${service} in the USA?`,
-    a: `Yes. Digimark provides ${service} to businesses across the United States from our US office, supported by our senior delivery team. You get a named strategist, a written scope and reporting you can defend. Calls are scheduled in your time zone, and execution is remote-first where that suits your team.`,
+    a: `Yes. Digimark provides ${service} to businesses across the United States from our US office, supported by our senior delivery team. You get a named strategist, a written scope and reporting you can defend. Communication happens over email and shared documents in your time zone, and execution is remote-first where that suits your team.`,
   };
 }
 
 export const usOfficeFaq: Faq = {
   q: "Do you have a US office?",
-  a: "Yes. Digimark has a US office alongside our distributed delivery team. Strategy, execution and reporting are handled by the same named senior pod, and calls are scheduled in your local time zone. We work with clients across the United States and Canada.",
+  a: "Yes. Digimark has a US office alongside our distributed delivery team. Strategy, execution and reporting are handled by the same named senior pod, and communication happens over email and shared documents in your local time zone. We work with clients across the United States and Canada.",
 };

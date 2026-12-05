@@ -1,3 +1,4 @@
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -40,7 +41,7 @@ const pods = [
 const faqs = [
   {
     q: "Will you contact my clients directly?",
-    a: "Never. Every engagement is covered by a non-solicitation clause. You own the relationship, the contract and the data. We can join calls as your team or stay entirely invisible.",
+    a: "Never. Every engagement is covered by a non-solicitation clause. You own the relationship, the contract and the data. We can be client-facing as your team or stay entirely invisible.",
   },
   {
     q: "How do you handle reporting under our brand?",
@@ -135,7 +136,7 @@ export default function WhiteLabelPage() {
               <h2 className="h2 mt-4">Brief to delivery, mapped upfront</h2>
             </div>
             <p className="text-[0.92rem] leading-relaxed text-steel-300">
-              No procurement maze. A scoping call, a fixed proposal inside 48 hours, and a pod
+              No procurement maze. A scoping brief, a fixed proposal inside 48 hours, and a pod
               assigned with named specialists before the first invoice.
             </p>
           </div>
@@ -145,7 +146,7 @@ export default function WhiteLabelPage() {
               {
                 no: "01",
                 title: "Send the brief",
-                body: "Share the client context, scope and timeline. A short call is enough if the brief is still forming.",
+                body: "Share the client context, scope and timeline. A short brief is enough if the brief is still forming.",
               },
               {
                 no: "02",
@@ -267,6 +268,7 @@ export default function WhiteLabelPage() {
         primary={{ label: "Talk partnership", href: "/contact" }}
         secondary={{ label: "See our capabilities", href: "/services" }}
       />
+      <GetStartedForm />
     </>
   );
 }

@@ -27,7 +27,7 @@ const kb: { test: RegExp; answer: Answer }[] = [
   {
     test: /\b(hi|hello|hey|namaste)\b/i,
     answer: {
-      text: "Hello! Good to meet you. I can help with pricing, services, timelines or booking a free audit.",
+      text: "Hello! I can help with pricing, services, timelines or booking a free audit.",
       options: ["Pricing", "Services", "AI SEO", "Free audit"],
     },
   },
@@ -252,7 +252,7 @@ const kb: { test: RegExp; answer: Answer }[] = [
   {
     test: /\b(job|career|hiring|work for you)\b/i,
     answer: {
-      text: "We're always glad to meet good strategists, editors and engineers.",
+      text: "We're always glad to hear from good strategists, editors and engineers.",
       link: { label: "See open roles", href: "/careers" },
     },
   },
@@ -329,13 +329,13 @@ export function ChatWidget() {
       });
       if (!res.ok) throw new Error("failed");
       botSay({
-        text: `Thank you, ${data.name}. Your details are with the team — a strategist will call you within one business day.`,
+        text: `Thank you, ${data.name}. Your details are with the team — a strategist will reply by email within one business day.`,
         link: { label: "Prefer the full audit form?", href: "/#get-started" },
         options: ["Pricing", "Services"],
       });
     } catch {
       botSay({
-        text: "I couldn't send that just now. Please call +1 (202) 101 2930 or +91 9220235718 and we'll pick it up today.",
+        text: "I couldn't send that just now. Please email info@digimarktechnologies.com and we'll pick it up today.",
         link: { label: "Open the contact page", href: "/contact" },
       });
     }
@@ -354,7 +354,7 @@ export function ChatWidget() {
 
     if (step === "name") {
       if (text.length < 2) {
-        botSay({ text: "Could you share your name so the team knows who to call?" });
+        botSay({ text: "Could you share your name so the team knows who to contact?" });
         return;
       }
       setLead({ step: "phone", data: { ...lead.data, name: text } });
@@ -405,7 +405,7 @@ export function ChatWidget() {
     if (HUMAN.test(clean)) {
       setLead({ step: "name", data: {} });
       botSay({
-        text: "Happy to connect you with a strategist. I'll take three quick details so they can call you back — starting with your name.",
+        text: "Happy to connect you with a strategist. I'll take three quick details so they can reply by email — starting with your name.",
       });
       return;
     }

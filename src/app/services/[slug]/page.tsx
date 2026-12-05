@@ -1,3 +1,4 @@
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -351,7 +352,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               <Link href="/contact" className="text-blue-600 underline">
                 Ask directly
               </Link>{" "}
-              and we will answer without a discovery call.
+              and we will answer without a discovery process.
             </p>
           </div>
           <div className="reveal" data-delay="60">
@@ -373,6 +374,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       />
       <JsonLd data={serviceSchema} />
       <JsonLd data={breadcrumbSchema} />
+      <GetStartedForm />
     </>
   );
 }

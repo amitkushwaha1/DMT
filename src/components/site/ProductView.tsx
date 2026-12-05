@@ -31,7 +31,7 @@ export function ProductView({
       lead={product.lead}
       crumbs={[{ label: product.eyebrow }]}
       meta={product.meta}
-      primary={{ label: "Book a walkthrough", href: "/contact" }}
+      primary={{ label: "Request product details", href: "/contact" }}
       facts={product.facts}
       intro={product.intro}
       features={product.features}
@@ -60,7 +60,7 @@ export function ProductView({
       cta={{
         title: "See it working on your own numbers.",
         body: "We will map the current setup, show you where leads or citations are being lost, and scope the fix.",
-        primary: { label: "Book a walkthrough", href: "/contact" },
+        primary: { label: "Request product details", href: "/contact" },
       }}
     >
       {children}

@@ -1,3 +1,4 @@
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import { Fragment } from "react";
@@ -93,7 +94,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
             <Icon name="arrow-right" size={15} />
           </Link>
           <Link href="/contact" className="btn btn-outline">
-            Talk to sales
+            Request pricing
           </Link>
         </div>
       </PageHero>
@@ -321,7 +322,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
               <p className="lead mt-4">
                 Something not covered?{" "}
                 <Link href="/contact" className="text-blue-600 underline">
-                  Talk to the team
+                  Request details
                 </Link>
                 .
               </p>
@@ -343,11 +344,12 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
       <CtaBand
         title="Not sure which plan fits?"
         body="Tell us the goal and the constraint. We will recommend the smallest plan that gets you there — or say if none of them do."
-        primary={{ label: "Talk to a strategist", href: "/contact" }}
+        primary={{ label: "Request a proposal", href: "/contact" }}
         secondary={{ label: "See all pricing", href: "/pricing" }}
       />
 
       <JsonLd data={schema} />
+      <GetStartedForm />
     </>
   );
 }

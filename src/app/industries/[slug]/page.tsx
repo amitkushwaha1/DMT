@@ -1,3 +1,4 @@
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -118,7 +119,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
               <Link href="/contact" className="text-blue-600 underline">
                 Ask us
               </Link>{" "}
-              and we will arrange a call.
+              and we will send a scoping note.
             </p>
           </div>
           <Accordion items={[...page.faqs, usDeliveryFaq(`${page.name} marketing`)]} />
@@ -131,6 +132,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
         primary={{ label: "Request a sector audit", href: "/contact" }}
         secondary={{ label: "All industries", href: "/industries" }}
       />
+      <GetStartedForm />
     </>
   );
 }

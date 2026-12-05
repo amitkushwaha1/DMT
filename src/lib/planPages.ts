@@ -181,7 +181,7 @@ export const planPages: Record<string, PlanPage> = {
           title: "Reporting & Support",
           rows: [
             { label: "Monthly reporting" },
-            { label: "Strategy calls" },
+            { label: "Strategy reviews" },
             { label: "Priority support" },
           ],
         },
@@ -190,7 +190,7 @@ export const planPages: Record<string, PlanPage> = {
     enterprise: {
       title: "Need a Custom Enterprise Plan?",
       body: "Large websites and agencies get custom pricing with dedicated resources, white-label options, and priority support.",
-      cta: "Talk to Our Team",
+      cta: "Request pricing",
     },
   },
 
@@ -309,7 +309,7 @@ export const planPages: Record<string, PlanPage> = {
     enterprise: {
       title: "Need a Custom PPC Strategy?",
       body: "Enterprise brands with larger budgets get tailored pricing, dedicated teams, and priority support.",
-      cta: "Talk to Our Team",
+      cta: "Request pricing",
     },
   },
 
@@ -387,7 +387,7 @@ export const planPages: Record<string, PlanPage> = {
             { label: "Graphic Design (Static & Carousel)" },
             {
               label: "Performance Reporting & Insights",
-              values: ["Monthly", "Monthly", "Monthly", "Bi-Weekly + Strategy Call"],
+              values: ["Monthly", "Monthly", "Monthly", "Bi-weekly written review"],
             },
             {
               label: "Social Profile Optimization",
@@ -419,7 +419,7 @@ export const planPages: Record<string, PlanPage> = {
     enterprise: {
       title: "Need a Custom Social Strategy?",
       body: "Enterprise brands and multi-location businesses get tailored social packages with dedicated creative teams.",
-      cta: "Talk to Our Team",
+      cta: "Request pricing",
     },
   },
 
@@ -513,7 +513,7 @@ export const planPages: Record<string, PlanPage> = {
     enterprise: {
       title: "Need something larger?",
       body: "Multi-site builds, migrations and platform work are scoped individually with a dedicated engineer and launch plan.",
-      cta: "Talk to Sales",
+      cta: "Request pricing",
     },
     faqs: [
       {
@@ -615,7 +615,7 @@ export const planPages: Record<string, PlanPage> = {
     enterprise: {
       title: "Need a custom build?",
       body: "Enterprise apps, integrations and long-term product teams are scoped individually with a dedicated delivery lead.",
-      cta: "Talk to Sales",
+      cta: "Request pricing",
     },
     faqs: [
       {

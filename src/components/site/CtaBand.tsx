@@ -6,10 +6,10 @@ import { Sparkles } from "@/components/site/Sparkles";
 export function CtaBand({
   eyebrow = "Next step",
   title = "Find out what is actually holding your growth back.",
-  body = "A 30-minute call, a straight read on your search and AI visibility, and a written plan whether or not you work with us.",
-  primary = { label: "Book a free strategy call", href: "/contact" },
+  body = "A clear read on your search and AI visibility, plus a plan you keep whether or not you work with us.",
+  primary = { label: "Request a free audit", href: "/contact" },
   secondary = { label: "See our work", href: "/case-studies" },
-  points = ["30-minute call", "Written plan you keep", "No lock-in"],
+  points = ["Written scope", "Plan you keep", "No lock-in"],
 }: {
   eyebrow?: string;
   title?: string;

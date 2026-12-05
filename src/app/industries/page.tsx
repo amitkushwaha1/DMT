@@ -1,3 +1,4 @@
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
@@ -147,9 +148,10 @@ export default function IndustriesPage() {
       <CtaBand
         title="Every category has its own rules. We plan around them"
         body="Tell us the sector and the constraint. We will come back with a category-specific read on where the demand is and what it would take to own it."
-        primary={{ label: "Book a category call", href: "/contact" }}
+        primary={{ label: "Request a category plan", href: "/contact" }}
         secondary={{ label: "See our work", href: "/case-studies" }}
       />
+      <GetStartedForm />
     </>
   );
 }

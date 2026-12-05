@@ -159,7 +159,7 @@ export const products: ProductPage[] = [
     lead: "One workspace that tracks rankings, AI citations, content production and pipeline, so search stops being a black box.",
     meta: "Visibility · Citations · Content · Pipeline",
     intro: [
-      "Most reporting problems are actually data problems. Rankings live in one tool, citations in a spreadsheet, leads in a CRM and content in a project board. Nobody can answer a simple question without a meeting.",
+      "Most reporting problems are actually data problems. Rankings live in one tool, citations in a spreadsheet, leads in a CRM and content in a project board. Nobody can answer a simple question without a manual review.",
       "Signal is our internal operating system, exposed to clients. It pulls search visibility, AI answer tracking, content status and CRM pipeline into one view, with a weekly digest and a monthly written review attached.",
     ],
     features: [

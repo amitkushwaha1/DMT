@@ -58,7 +58,7 @@ export const industryPages: IndustryPage[] = [
     ],
     approach: [
       { title: "Commercial cluster map", body: "Alternatives, comparisons, integrations and use cases mapped to buying stages." },
-      { title: "Sales-page rebuild", body: "The six pages reps send most often get rewritten from call transcripts." },
+      { title: "Sales-page rebuild", body: "The six pages reps send most often get rewritten from sales conversations." },
       { title: "Product-led content", body: "Templates, calculators and integration pages that earn links and demos." },
       { title: "CRM reconciliation", body: "Offline conversion imports so platforms optimise for closed revenue." },
     ],

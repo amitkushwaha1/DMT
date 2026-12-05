@@ -134,7 +134,7 @@ export default function HomePage() {
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link href="/contact" className="btn btn-primary">
-                Book a free strategy call
+                Request a free audit
                 <Icon name="arrow-right" size={16} />
               </Link>
               <Link href="/geo-aeo-services" className="btn btn-outline">
@@ -399,7 +399,7 @@ export default function HomePage() {
             <Eyebrow>Reporting</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">What you receive every month</h2>
             <p className="lead mt-4">
-              A concise written review, a supporting data appendix and a scheduled call. Decisions
+              A concise written review, a supporting data appendix and a written review. Decisions
               are documented, so progress is verifiable rather than assumed.
             </p>
             <Link href="/pricing" className="link-arrow mt-6">
@@ -456,7 +456,7 @@ export default function HomePage() {
               A US digital marketing team that works on your clock
             </h2>
             <p className="lead mt-4">
-              One team, US call hours and reporting built around the markets you actually sell in —
+              One team, US working hours and reporting built around the markets you actually sell in —
               from a single metro to all fifty states.
             </p>
             <Link href="/contact" className="link-arrow mt-6">
@@ -484,7 +484,7 @@ export default function HomePage() {
               {
                 icon: "clock" as const,
                 t: "Hours that actually overlap",
-                b: "Calls in EST, CST, MST or PST, with at least four hours of daily overlap with your working day.",
+                b: "Coverage across EST, CST, MST and PST working hours, with at least four hours of daily overlap with your working day.",
               },
               {
                 icon: "shield" as const,

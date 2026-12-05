@@ -280,7 +280,7 @@ export const channelPricing: PricingPageData[] = [
           "6 custom stories / week",
           "6 videos / week",
           "Influencer collaboration",
-          "Bi-weekly reporting + strategy call",
+          "Bi-weekly reporting + strategy review",
         ],
       },
     ],

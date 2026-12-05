@@ -130,7 +130,7 @@ const webmcpScript = `
       { name: "get_company", description: "Return Digimark's company profile, contact email and phone numbers, and the contact page URL." },
       { name: "get_locations", description: "List the cities Digimark serves with region and the matching city landing page." },
       { name: "get_industries", description: "List the industries Digimark has dedicated search and AI-answer playbooks for." },
-      { name: "open_contact_page", description: "Navigate the user to the Digimark contact page so they can book a strategy call or send a project brief." }
+      { name: "open_contact_page", description: "Navigate the user to the Digimark contact page so they can request a proposal or send a project brief." }
     ];
     var pending = tools.map(function (tool) {
       var execute = tool.name === "open_contact_page"

@@ -31,7 +31,7 @@ export const whiteLabelPages: WhiteLabelPage[] = [
       { value: "0", label: "Client poaching" },
     ],
     faqs: [
-      { q: "Will you speak to our clients?", a: "Only if you want us to. We can join calls as your delivery team, or stay entirely behind the scenes with you presenting." },
+      { q: "Will you speak to our clients?", a: "Only if you want us to. We can be client-facing as your delivery team, or stay entirely behind the scenes with you presenting." },
       { q: "How do you handle quality control?", a: "Every deliverable passes a second reviewer before it reaches you. Technical work is checked against the live site, not just the crawl." },
       { q: "What is the minimum commitment?", a: "A 90-day initial term, then monthly. Most partners start with one account and add pods as they win more work." },
     ],
@@ -205,7 +205,7 @@ export const whiteLabelPages: WhiteLabelPage[] = [
       { title: "Content publishing", body: "CMS uploads, formatting, internal links and image optimisation." },
       { title: "Reporting support", body: "Dashboard refreshes, data pulls and first-draft commentary." },
       { title: "Research tasks", body: "Competitor tracking, prospect lists and SERP snapshots." },
-      { title: "Admin and coordination", body: "Meeting notes, task hygiene and client portal updates." },
+      { title: "Admin and coordination", body: "Project notes, task hygiene and client portal updates." },
     ],
     facts: [
       { value: "1 seat", label: "Dedicated assistant" },

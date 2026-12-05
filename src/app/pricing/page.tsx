@@ -1,3 +1,4 @@
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -127,7 +128,7 @@ export default function PricingPage() {
                   href="/contact"
                   className={`btn mt-6 w-full ${p.featured ? "btn-primary" : "btn-outline"}`}
                 >
-                  {p.price === "Custom" ? "Talk to us" : "Start here"}
+                  {p.price === "Custom" ? "Contact us" : "Start here"}
                   <Icon name="arrow-right" size={14} />
                 </Link>
               </div>
@@ -256,7 +257,7 @@ export default function PricingPage() {
 
           <div>
             <Eyebrow>How billing works</Eyebrow>
-            <h2 className="h2 mt-4 text-ink">From call to invoice</h2>
+            <h2 className="h2 mt-4 text-ink">From brief to invoice</h2>
             <ol className="mt-7 space-y-0">
               {pricingProcess.map((s, i) => (
                 <li key={s.title} className="relative border-l border-line pb-6 pl-6 last:pb-0">
@@ -289,7 +290,7 @@ export default function PricingPage() {
             <Eyebrow>FAQ</Eyebrow>
             <h2 className="h2 mt-4 text-ink">The commercial details</h2>
             <p className="lead mt-3">
-              Want the full scope document? Ask and we will send the template before any call.
+              Want the full scope document? Ask and we will send the template before you commit.
             </p>
             <Link href="/contact" className="link-arrow mt-5">
               Ask a question
@@ -305,6 +306,7 @@ export default function PricingPage() {
         primary={{ label: "Get a proposal", href: "/contact" }}
         secondary={{ label: "See what we do", href: "/services" }}
       />
+      <GetStartedForm />
     </>
   );
 }

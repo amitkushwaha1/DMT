@@ -1,3 +1,4 @@
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -213,7 +214,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
     },
     {
       q: `Do you have an office in ${area.city}?`,
-      a: `We do not run a local office in ${area.city}. Our US office and senior delivery team support the market remotely, with calls scheduled in ${area.timezone} working hours and at least four hours of overlap with your day.`,
+      a: `We do not run a local office in ${area.city}. Our US office and senior delivery team support the market remotely, with communication over email and shared documents in ${area.timezone} working hours and at least four hours of overlap with your day.`,
     },
     {
       q: `How long before we see results in ${area.city}?`,
@@ -301,7 +302,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link href="/contact" className="btn btn-primary">
-                Book a local strategy call
+                Request a local plan
                 <Icon name="arrow-right" size={15} />
               </Link>
               <Link href="/pricing" className="btn btn-outline">
@@ -666,7 +667,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
               </p>
             </div>
             <p className="max-w-[280px] text-[0.8rem] leading-relaxed text-muted">
-              Calls scheduled in {area.timezone} working hours, with four hours of daily overlap.
+              Communication over email and shared documents in {area.timezone} working hours, with four hours of daily overlap.
             </p>
           </div>
 
@@ -829,6 +830,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
+      <GetStartedForm />
     </>
   );
 }

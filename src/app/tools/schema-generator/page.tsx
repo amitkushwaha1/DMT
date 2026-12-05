@@ -112,7 +112,7 @@ export default function SchemaGeneratorPage() {
       <CtaBand
         title="Schema is the easy part. The hard part is being worth citing"
         body="We audit your structured data, entity consistency and AI visibility together, then fix what is actually missing."
-        primary={{ label: "Book a free review", href: "/contact" }}
+        primary={{ label: "Request a free review", href: "/contact" }}
         secondary={{ label: "AI visibility audit", href: "/ai-audit" }}
       />
     </>

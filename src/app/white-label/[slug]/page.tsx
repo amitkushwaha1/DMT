@@ -76,7 +76,7 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
         lead: "Everything ships with your logo, your tone and your account team in front of the client.",
       }}
       steps={[
-        { title: "Send the brief", body: "Share the client context, scope and timeline. A short call is enough if the brief is still forming." },
+        { title: "Send the brief", body: "Share the client context, scope and timeline. A short brief is enough if the brief is still forming." },
         { title: "Scope in 48 hours", body: "You get a delivery plan, pod structure and fixed pricing - no open-ended hours." },
         { title: "Deliver under your brand", body: "Named specialists execute, QA and report as your team." },
         { title: "Review monthly", body: "Performance and workload reviewed alongside your account plan." },
@@ -86,7 +86,7 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
       related={[
         { label: "All white label services", href: "/white-label" },
         { label: "Partner pricing", href: "/pricing" },
-        { label: "Talk to us", href: "/contact" },
+        { label: "Contact us", href: "/contact" },
       ]}
       cta={{
         title: `Add ${page.name.toLowerCase()} to your stack.`,

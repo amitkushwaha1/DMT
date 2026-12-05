@@ -18,7 +18,7 @@ export function CityView({
       lead={area.angle}
       crumbs={[{ label: base === "areas" ? "Service areas" : "Locations", href: allHref }, { label: area.city }]}
       meta={`${area.timezone} coverage · Local + remote delivery`}
-      primary={{ label: "Book a local strategy call", href: "/contact" }}
+      primary={{ label: "Request a local plan", href: "/contact" }}
       facts={[
         { value: area.timezone, label: "Working timezone" },
         { value: area.city, label: "Market focus" },
@@ -57,7 +57,7 @@ export function CityView({
       faqs={[
         {
           q: `Do you work with businesses outside ${area.city}?`,
-          a: `Yes. We cover 20 markets directly and deliver remotely in others. Calls are scheduled in ${area.timezone} working hours.`,
+          a: `Yes. We cover 20 markets directly and deliver remotely in others. Communication happens over email and shared documents in ${area.timezone} working hours.`,
         },
         {
           q: "Can you manage multiple locations in one metro?",

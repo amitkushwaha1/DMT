@@ -88,7 +88,7 @@ export default function CareersPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {[
-              ["Intro call", "20 minutes on the work, the team and the salary range."],
+              ["Application review", "20 minutes on the work, the team and the salary range."],
               ["Craft conversation", "60 minutes on decisions you have made and what you would change."],
               ["Paid exercise", "A scoped, anonymised brief, paid at our day rate."],
               ["Decision", "Written feedback within 48 hours, either way."],

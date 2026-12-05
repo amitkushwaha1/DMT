@@ -102,7 +102,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
             </li>
             <li className="flex gap-2">
               <span className="font-semibold text-blue-600">02</span>
-              You get a 30-minute call with a senior strategist, not a sales rep.
+              You get a written review with a senior strategist, not a sales rep.
             </li>
             <li className="flex gap-2">
               <span className="font-semibold text-blue-600">03</span>
@@ -147,7 +147,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           Tell us what you want to achieve
         </p>
         <p className="mt-1 text-[0.82rem] text-muted">
-          Two minutes now saves a discovery call later.
+          Two minutes now saves a discovery process later.
         </p>
       </div>
 

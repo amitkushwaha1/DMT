@@ -370,14 +370,14 @@ export function markdownForPath(rawPath: string): string | null {
   if (path === "/contact") {
     return [
       `# Contact ${site.name}`,
-      `> Book a 30-minute strategy call.`,
+      `> Request a written proposal.`,
       "",
       `- Email: ${site.email}`,
       `- US phone: ${site.phoneUS}`,
       `- India phone: ${site.phoneIN}`,
       `- Form: ${site.url}/contact`,
       "",
-      "The call covers your market, current visibility, priorities and whether we are the right team for the work.",
+      "Your brief should cover the market, current visibility, priorities and what success looks like.",
     ].join("\n");
   }
 

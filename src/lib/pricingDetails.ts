@@ -50,7 +50,7 @@ export const pricingDetails: Record<string, PricingDetail> = {
       { name: "Content sprint", price: "from $3,500", note: "Four briefed, edited and published pieces in one cycle." },
     ],
     steps: [
-      { title: "Scope call", body: "A 30-minute call on the site, the target and the constraint." },
+      { title: "Scope brief", body: "A written review on the site, the target and the constraint." },
       { title: "Written proposal", body: "Deliverables, timeline and fixed fee, sent within two business days." },
       { title: "Kickoff", body: "Access, audit and a prioritised 90-day roadmap approved before work starts." },
       { title: "Monthly review", body: "A written readout covering rankings, citations and pipeline." },
@@ -110,7 +110,7 @@ export const pricingDetails: Record<string, PricingDetail> = {
       { label: "Graphic design", values: [true, true, true, true] },
       { label: "Community management", values: ["Standard", "Standard", "Advanced", "Premium"] },
       { label: "Influencer collaboration", values: [false, false, "1 / month", "2 / month"] },
-      { label: "Reporting", values: ["Monthly", "Monthly", "Monthly", "Bi-weekly + call"] },
+      { label: "Reporting", values: ["Monthly", "Monthly", "Monthly", "Bi-weekly written review"] },
     ],
     addOns: [
       { name: "Shoot day", price: "$1,800", note: "Half-day production for 20+ assets and 4 videos." },
@@ -209,8 +209,8 @@ export const pricingGuarantees = [
 ];
 
 export const pricingProcess = [
-  { title: "Scope call", body: "30 minutes on the goal, the constraint and the current setup." },
+  { title: "Scope brief", body: "30 minutes on the goal, the constraint and the current setup." },
   { title: "Written proposal", body: "Deliverables, timeline and fixed pricing within two business days." },
   { title: "Kickoff", body: "Access, audit and an approved 90-day roadmap before execution." },
-  { title: "Monthly review", body: "A written readout, a live dashboard and a 30-minute call." },
+  { title: "Monthly review", body: "A written readout, a live dashboard and a written review." },
 ];

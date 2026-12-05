@@ -1,3 +1,4 @@
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -117,6 +118,7 @@ export default function LocationsPage() {
         primary={{ label: "Ask about your market", href: "/contact" }}
         secondary={{ label: "See our services", href: "/services" }}
       />
+      <GetStartedForm />
     </>
   );
 }

@@ -37,7 +37,7 @@ export const hirePages: HirePage[] = [
       { value: "9 yrs", label: "Average experience" },
     ],
     steps: [
-      { title: "Brief", body: "A 30-minute call on the accounts, tools and commercial targets." },
+      { title: "Brief", body: "A written review on the accounts, tools and commercial targets." },
       { title: "Match", body: "We propose a named expert with relevant sector experience within 48 hours." },
       { title: "Embed", body: "They join your workspace and standups, and audit the account in week one." },
       { title: "Review", body: "A 30-day check-in to confirm fit, scope and delivery." },
@@ -62,7 +62,7 @@ export const hirePages: HirePage[] = [
     meta: "From $2,400 / month · 5-day onboarding",
     intro: [
       "A good paid media manager pays for themselves in wasted spend removed. Our embedded experts rebuild account structure, fix tracking and run a disciplined test cycle, while reporting on pipeline rather than platform clicks.",
-      "They work inside your ad accounts and your reporting template, join your weekly calls and hand over documentation so nothing depends on one person's memory.",
+      "They work inside your ad accounts and your reporting template, work inside your weekly reporting rhythm and hand over documentation so nothing depends on one person's memory.",
     ],
     features: [
       { title: "Account architecture", body: "Campaign, ad group and audience structure aligned to margin and intent." },

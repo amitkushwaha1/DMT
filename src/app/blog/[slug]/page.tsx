@@ -1,3 +1,4 @@
+import { GetStartedForm } from "@/components/site/GetStartedForm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -161,7 +162,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                 We audit your search and AI visibility, then show you the gap.
               </p>
               <Link href="/contact" className="btn btn-primary btn-sm mt-4 w-full">
-                Book a free audit
+                Request a free audit
               </Link>
               <Link href="/ai-audit" className="mt-3 inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-blue-600">
                 Or run the AI audit
@@ -201,6 +202,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
       <JsonLd data={articleSchema} />
       <JsonLd data={breadcrumbSchema} />
+      <GetStartedForm />
     </>
   );
 }

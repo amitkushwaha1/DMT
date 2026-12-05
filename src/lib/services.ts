@@ -26,7 +26,7 @@ export const services: Service[] = [
     short: "Technical, on-page and content SEO built around buying intent — not vanity keywords.",
     hero: "Be the result people click, not the tenth blue link they scroll past.",
     intro:
-      "Most SEO programmes stall because they optimise for volume instead of revenue. We start with the money pages, fix the technical debt that suppresses them, then build topic coverage that earns authority. You get a roadmap you can defend in a board meeting, and reporting that ties rankings to pipeline.",
+      "Most SEO programmes stall because they optimise for volume instead of revenue. We start with the money pages, fix the technical debt that suppresses them, then build topic coverage that earns authority. You get a roadmap you can defend in a board review, and reporting that ties rankings to pipeline.",
     highlights: [
       { value: "3–6 mo", label: "Typical time to compounding growth" },
       { value: "92%", label: "Of audits ship a fix list in week one" },
