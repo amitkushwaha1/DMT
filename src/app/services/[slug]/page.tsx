@@ -180,7 +180,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 })),
               }}
             />
-            <dl className="mt-1 grid grid-cols-3 gap-2">
+            <dl className="mt-6 grid grid-cols-3 items-stretch gap-2.5">
               {[
                 { value: "1 strategist", label: "Named owner on your account" },
                 { value: "90 days", label: "Initial term, then monthly" },
@@ -188,12 +188,12 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               ].map((h) => (
                 <div
                   key={h.label}
-                  className="rounded-xl border border-line bg-white/85 px-2.5 py-3 text-center shadow-[var(--shadow-soft)]"
+                  className="flex min-h-[88px] flex-col items-center justify-center rounded-xl border border-line bg-white/85 px-3 py-3.5 text-center shadow-[var(--shadow-soft)]"
                 >
-                  <dt className="text-[0.92rem] font-bold leading-tight tracking-[-0.02em] text-navy-900">
+                  <dt className="text-[0.86rem] font-bold leading-tight tracking-[-0.02em] text-navy-900">
                     {h.value}
                   </dt>
-                  <dd className="mt-1 text-[0.6rem] leading-snug text-muted">{h.label}</dd>
+                  <dd className="mt-1.5 text-[0.62rem] leading-snug text-muted">{h.label}</dd>
                 </div>
               ))}
             </dl>
