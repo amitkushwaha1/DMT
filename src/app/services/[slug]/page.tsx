@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { services, servicesBySlug } from "@/lib/services";
 import { servicePath } from "@/lib/paths";
 import { CONTENT_UPDATED } from "@/lib/authors";
+import { usDeliveryFaq } from "@/lib/faq";
 import { site } from "@/lib/site";
 
 const heroScenes: Record<string, HeroScene> = {
@@ -29,6 +30,30 @@ const heroScenes: Record<string, HeroScene> = {
   "email-marketing": "inbox",
   "mobile-marketing": "mobile",
   "digital-marketing": "funnel",
+};
+
+const heroHeadings: Record<string, string> = {
+  "seo-services":
+    "SEO services that make you the result people click — not the tenth blue link they scroll past.",
+  "ai-search-optimisation":
+    "AI search & GEO for the customer who may never see a search results page.",
+  "local-seo": "Local SEO that wins the three-pack in every neighbourhood you serve.",
+  "ppc-services":
+    "Paid media & PPC that buys attention where it is cheap and measures it where it counts.",
+  "social-media-marketing":
+    "Social media marketing that makes you remembered before someone starts typing.",
+  "content-marketing": "Content marketing that earns trust before it earns rankings.",
+  "link-building":
+    "Digital PR and link building that earn authority from publishers people actually read.",
+  "web-design-development":
+    "Web design and engineering that loads fast, ranks well and makes the next step obvious.",
+  "ecommerce-seo": "Ecommerce SEO that makes the catalogue the result shoppers click — and trust.",
+  "enterprise-seo": "Enterprise SEO governance for brands with more pages than people.",
+  "conversion-optimisation": "Conversion optimisation: traffic is rented, conversion is owned.",
+  "analytics-and-ga4": "Analytics and GA4 reporting that keeps every decision honest.",
+  "email-marketing": "Email marketing: the cheapest channel you already own.",
+  "mobile-marketing": "Mobile marketing that meets customers on the device they never put down.",
+  "digital-marketing": "A digital marketing department that shares one plan.",
 };
 
 type Params = { slug: string };
@@ -65,10 +90,11 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     .map((s) => servicesBySlug[s])
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
+  const faqs = [...service.faqs, usDeliveryFaq(service.navName)];
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: service.faqs.map((f) => ({
+    mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -118,9 +144,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         <div className="shell relative grid gap-10 py-10 md:py-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14">
           <div className="reveal">
             <Eyebrow>{service.category}</Eyebrow>
-            <h1 className="display-sm mt-5 max-w-[760px] text-navy-900">
-              <span className="block text-[0.62em] font-semibold text-blue-600">{service.navName}</span>
-              {service.hero}
+            <h1 className="display-sm mt-5 max-w-[800px] text-navy-900">
+              {heroHeadings[service.slug] ?? service.hero}
             </h1>
             <p className="lead mt-5 max-w-[620px]">{service.intro}</p>
 
@@ -330,7 +355,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             </p>
           </div>
           <div className="reveal" data-delay="60">
-            <Accordion items={service.faqs} />
+            <Accordion items={faqs} />
           </div>
         </div>
       </section>

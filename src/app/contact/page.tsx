@@ -21,10 +21,7 @@ export default function ContactPage() {
           <div className="reveal">
             <Eyebrow>Contact</Eyebrow>
             <h1 className="display mt-5 max-w-[760px] text-navy-900">
-            <span className="block text-[0.58em] font-semibold text-blue-600">
-              Contact Digimark Technologies
-            </span>
-            Tell us your growth target
+            Contact Digimark Technologies about your growth target
           </h1>
             <p className="lead mt-5 max-w-xl">
               Describe the goal, the constraint and the current setup. We will reply with an honest

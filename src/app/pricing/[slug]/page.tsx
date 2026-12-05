@@ -12,6 +12,7 @@ import { Icon } from "@/components/Icon";
 import { planPages } from "@/lib/planPages";
 import { pricingPath } from "@/lib/paths";
 import { site } from "@/lib/site";
+import { usDeliveryFaq } from "@/lib/faq";
 
 type Params = { slug: string };
 
@@ -327,7 +328,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
             </div>
             <div className="reveal" data-delay="60">
               <Accordion
-                items={page.faqs.map((f) => ({
+                items={[...page.faqs, usDeliveryFaq(page.heroTitle.replace(/ Pricing$/, ""))].map((f) => ({
                   q: f.q,
                   a:
                     f.a ??

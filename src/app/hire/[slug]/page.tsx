@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SubPage } from "@/components/site/SubPage";
 import { hireBySlug, hirePages } from "@/lib/hire";
 import { hirePath } from "@/lib/paths";
+import { usOfficeFaq } from "@/lib/faq";
 
 type Params = { slug: string };
 
@@ -31,12 +32,7 @@ export default async function HirePage({ params }: { params: Promise<Params> }) 
   return (
     <SubPage
       eyebrow={page.eyebrow}
-      title={
-        <>
-          <span className="block text-[0.62em] font-semibold text-blue-600">{page.name}</span>
-          {page.title}
-        </>
-      }
+      title={`${page.name}: ${page.title}`}
       lead={page.lead}
       crumbs={[{ label: "Hire", href: "/hire-seo-expert" }, { label: page.name }]}
       meta={page.meta}
@@ -51,7 +47,7 @@ export default async function HirePage({ params }: { params: Promise<Params> }) 
       }}
       steps={page.steps}
       stepsHeading={{ eyebrow: "Onboarding", title: "From brief to embedded in a week." }}
-      faqs={page.faqs}
+      faqs={[...page.faqs, usOfficeFaq]}
       related={page.related}
       cta={{
         title: "Need the seat filled this month?",

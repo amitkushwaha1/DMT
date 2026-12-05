@@ -45,9 +45,8 @@ export default function ContentStatusPage() {
         eyebrow="Content status"
         title={
           <>
-            Content status.
-            <br />
-            What is published. What still needs <span className="text-blue-500">proof.</span>
+            Content status: what is published and what still needs{" "}
+            <span className="text-blue-500">proof.</span>
           </>
         }
         lead="This build contains only content we can publish without inventing business facts. The list below is the shortest path to removing preview mode."

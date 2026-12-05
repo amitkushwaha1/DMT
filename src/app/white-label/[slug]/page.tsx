@@ -4,6 +4,7 @@ import { SubPage } from "@/components/site/SubPage";
 import type { HeroScene } from "@/components/site/AiHeroVisual";
 import { whiteLabelBySlug, whiteLabelPages } from "@/lib/whiteLabel";
 import { whiteLabelPath } from "@/lib/paths";
+import { usDeliveryFaq } from "@/lib/faq";
 
 type Params = { slug: string };
 
@@ -44,12 +45,7 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
   return (
     <SubPage
       eyebrow="White label"
-      title={
-        <>
-          <span className="block text-[0.62em] font-semibold text-blue-600">{page.name}</span>
-          {page.title}
-        </>
-      }
+      title={`${page.name}: ${page.title}`}
       lead={page.lead}
       crumbs={[{ label: "White label", href: "/white-label" }, { label: page.name }]}
       primary={{ label: "Request partner pricing", href: "/contact" }}
@@ -86,7 +82,7 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
         { title: "Review monthly", body: "Performance and workload reviewed alongside your account plan." },
       ]}
       stepsHeading={{ eyebrow: "How it works", title: "Brief to delivery, without the procurement maze." }}
-      faqs={page.faqs}
+      faqs={[...page.faqs, usDeliveryFaq(`${page.name} delivery`)]}
       related={[
         { label: "All white label services", href: "/white-label" },
         { label: "Partner pricing", href: "/pricing" },

@@ -42,9 +42,8 @@ export default function CareersPage() {
         eyebrow="Careers"
         title={
           <>
-            Digital marketing careers.
-            <br />
-            Small team. Senior work. <span className="text-blue-500">Sane hours.</span>
+            Digital marketing careers with a small team, senior work and{" "}
+            <span className="text-blue-500">sane hours.</span>
           </>
         }
         lead="We hire when there is real work and a real seat — not to fill a bench. No roles are open at the moment, but we keep good people on file."

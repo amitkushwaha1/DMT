@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
+import { usDeliveryFaq } from "@/lib/faq";
 import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
 
@@ -48,10 +49,8 @@ export default function AreasPage() {
         eyebrow="Service areas"
         title={
           <>
-            Digital marketing service areas.
-            <br />
-            Remote-first delivery. Research-led local{" "}
-            <span className="text-blue-500">coverage.</span>
+            Digital marketing service areas delivered remote-first and research-led, with genuine
+            local <span className="text-blue-500">coverage.</span>
           </>
         }
         lead="We work with teams across six regions. We do not publish city landing pages until we have genuine local research to put on them — no doorway pages, no swapped city names."
@@ -146,7 +145,7 @@ export default function AreasPage() {
               and we will confirm whether we can staff it properly.
             </p>
           </div>
-          <Accordion items={faqs} />
+          <Accordion items={[...faqs, usDeliveryFaq("local digital marketing")]} />
         </div>
       </section>
 

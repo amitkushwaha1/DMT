@@ -8,6 +8,7 @@ import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
 import { whiteLabelPoints } from "@/lib/content";
 import { whiteLabelPages } from "@/lib/whiteLabel";
+import { usDeliveryFaq } from "@/lib/faq";
 import { whiteLabelPath } from "@/lib/paths";
 
 export const metadata: Metadata = {
@@ -64,12 +65,7 @@ export default function WhiteLabelPage() {
     <>
       <PageHero
         eyebrow="White label"
-        title={
-          <>
-            White label digital marketing.
-            <br /> Your brand in front. Our senior team behind it.
-          </>
-        }
+        title="White label digital marketing with your brand in front and our senior team behind it."
         lead="Agencies and consultants use Digimark to deliver search, content, paid media and web work without hiring a delivery team. You keep the relationship and the margin. We do the work."
         crumbs={[{ label: "White label" }]}
         visual={
@@ -260,7 +256,7 @@ export default function WhiteLabelPage() {
             </p>
           </div>
           <div className="reveal" data-delay="60">
-            <Accordion items={faqs} />
+            <Accordion items={[...faqs, usDeliveryFaq("white label digital marketing")]} />
           </div>
         </div>
       </section>

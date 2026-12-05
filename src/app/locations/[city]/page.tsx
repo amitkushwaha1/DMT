@@ -213,7 +213,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
     },
     {
       q: `Do you have an office in ${area.city}?`,
-      a: `No. Delivery is remote-first, with calls scheduled in ${area.timezone} working hours and at least four hours of overlap with your day. Office addresses are published only once they are confirmed.`,
+      a: `We do not run a local office in ${area.city}. Our US office and senior delivery team support the market remotely, with calls scheduled in ${area.timezone} working hours and at least four hours of overlap with your day.`,
     },
     {
       q: `How long before we see results in ${area.city}?`,

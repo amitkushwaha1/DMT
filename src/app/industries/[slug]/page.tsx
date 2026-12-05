@@ -7,6 +7,7 @@ import { Accordion } from "@/components/site/Accordion";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
 import { industryPageBySlug, industryPages } from "@/lib/industryPages";
+import { usDeliveryFaq } from "@/lib/faq";
 
 type Params = { slug: string };
 
@@ -36,12 +37,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
     <>
       <PageHero
         eyebrow={`Industry · ${page.name}`}
-        title={
-          <>
-            <span className="block text-[0.62em] font-semibold text-blue-600">{page.name}</span>
-            {page.title}
-          </>
-        }
+        title={`${page.name}: ${page.title}`}
         lead={page.lead}
         crumbs={[{ label: "Industries", href: "/industries" }, { label: page.name }]}
         meta="Sector playbook · Measured on pipeline"
@@ -125,7 +121,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
               and we will arrange a call.
             </p>
           </div>
-          <Accordion items={page.faqs} />
+          <Accordion items={[...page.faqs, usDeliveryFaq(`${page.name} marketing`)]} />
         </div>
       </section>
 

@@ -11,6 +11,7 @@ import { addOns, plans, pricingFaqs } from "@/lib/pricing";
 import { pricingGuarantees, pricingProcess, planComparison } from "@/lib/pricingDetails";
 import { channelPricing } from "@/lib/channelPricing";
 import { pricingPath } from "@/lib/paths";
+import { usDeliveryFaq } from "@/lib/faq";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -26,9 +27,8 @@ export default function PricingPage() {
         eyebrow="Pricing"
         title={
           <>
-            SEO, PPC and digital marketing pricing.
-            <br />
-            Clear scope. Flat fees. No <span className="text-blue-500">surprises.</span>
+            SEO, PPC and digital marketing pricing with clear scope, flat fees and no{" "}
+            <span className="text-blue-500">surprises.</span>
           </>
         }
         lead="Every engagement is quoted in writing before kickoff. No open-ended hours, no percentage of ad spend, and no line item you did not approve."
@@ -296,7 +296,7 @@ export default function PricingPage() {
               <Icon name="arrow-right" size={13} />
             </Link>
           </div>
-          <Accordion items={pricingFaqs} />
+          <Accordion items={[...pricingFaqs, usDeliveryFaq("SEO, PPC and social media")]} />
         </div>
       </section>
 

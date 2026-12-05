@@ -72,9 +72,7 @@ export default function WorkPage() {
         eyebrow="Our work"
         title={
           <>
-            Digital marketing engagements,
-            <br />
-            not <span className="text-blue-500">showreels.</span>
+            Digital marketing engagements, not <span className="text-blue-500">showreels.</span>
           </>
         }
         lead="We do not publish client names, logos or results without written permission. What we can show is exactly how an engagement is structured, what ships and how it is measured."

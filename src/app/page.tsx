@@ -17,6 +17,7 @@ import { LazyMount } from "@/components/site/LazyMount";
 import { SectionHeading } from "@/components/site/PageHero";
 import { Icon } from "@/components/Icon";
 import { homeFaqs, industries, process } from "@/lib/content";
+import { usOfficeFaq } from "@/lib/faq";
 
 import { services } from "@/lib/services";
 import { servicePath } from "@/lib/paths";
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: homeFaqs.map((f) => ({
+  mainEntity: [...homeFaqs, usOfficeFaq].map((f) => ({
     "@type": "Question",
     name: f.q,
     acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -566,7 +567,7 @@ export default function HomePage() {
 
           <div className="reveal mx-auto mt-9 max-w-3xl" data-delay="60">
             <LazyMount minHeight={420}>
-              <Accordion items={homeFaqs} />
+              <Accordion items={[...homeFaqs, usOfficeFaq]} />
             </LazyMount>
           </div>
         </div>

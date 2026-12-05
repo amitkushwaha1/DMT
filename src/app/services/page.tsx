@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
 import { serviceCategories, services } from "@/lib/services";
+import { usDeliveryFaq } from "@/lib/faq";
 import { platforms } from "@/lib/content";
 import { servicePath } from "@/lib/paths";
 
@@ -72,12 +73,7 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title={
-          <>
-            Digital marketing services.
-            <br /> Fifteen specialisms. One roadmap.
-          </>
-        }
+        title="Digital marketing services that turn fifteen specialisms into one growth roadmap."
         lead="Search, demand and build are not separate problems. We plan them together so content, technical work, paid media and web changes reinforce each other instead of competing for credit."
         crumbs={[{ label: "Services" }]}
         visual={
@@ -277,7 +273,7 @@ export default function ServicesPage() {
             </p>
           </div>
           <div className="reveal" data-delay="60">
-            <Accordion items={serviceFaqs} />
+            <Accordion items={[...serviceFaqs, usDeliveryFaq("digital marketing services")]} />
           </div>
         </div>
       </section>

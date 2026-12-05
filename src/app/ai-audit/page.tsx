@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Accordion } from "@/components/site/Accordion";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Icon } from "@/components/Icon";
+import { usDeliveryFaq } from "@/lib/faq";
 
 export const metadata: Metadata = {
   title: "AI visibility audit",
@@ -91,12 +92,8 @@ export default function AiAuditPage() {
         <div className="shell relative grid gap-12 pb-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:pb-20">
           <div className="reveal">
             <Eyebrow light>AI visibility audit</Eyebrow>
-            <h1 className="display mt-5 max-w-[640px]">
-              <span className="block text-[0.58em] font-semibold text-blue-300">
-                AI visibility audit
-              </span>
-              What does AI say
-              <br />
+            <h1 className="display mt-5 max-w-[680px]">
+              AI visibility audit: what does AI say{" "}
               <span className="text-blue-400">about your brand?</span>
             </h1>
             <p className="mt-5 max-w-[520px] text-[1rem] leading-relaxed text-steel-300">
@@ -320,7 +317,7 @@ export default function AiAuditPage() {
             </p>
           </div>
           <div className="reveal" data-delay="60">
-            <Accordion items={faqs} />
+            <Accordion items={[...faqs, usDeliveryFaq("AI visibility audits")]} />
           </div>
         </div>
       </section>

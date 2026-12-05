@@ -1,6 +1,7 @@
 import { SubPage } from "@/components/site/SubPage";
 import type { HeroScene } from "@/components/site/AiHeroVisual";
 import type { ProductPage } from "@/lib/products";
+import { usDeliveryFaq } from "@/lib/faq";
 
 const heroScenes: Record<string, HeroScene> = {
   "ai-marketing": "inbox",
@@ -9,11 +10,11 @@ const heroScenes: Record<string, HeroScene> = {
   "geo-aeo-services": "chat",
 };
 
-const heroKeywords: Record<string, string> = {
-  "ai-marketing": "AI marketing",
-  "ai-receptionist": "AI receptionist",
-  "signal-ai-system": "Signal AI system",
-  "geo-aeo-services": "GEO & AEO services",
+const heroHeadings: Record<string, string> = {
+  "ai-marketing": "AI marketing that responds while the lead is still interested.",
+  "ai-receptionist": "AI receptionist: every missed call is lost revenue.",
+  "signal-ai-system": "Signal AI system — the operating system behind every programme.",
+  "geo-aeo-services": "GEO & AEO services that make you the source the answer engine trusts.",
 };
 
 export function ProductView({
@@ -26,14 +27,7 @@ export function ProductView({
   return (
     <SubPage
       eyebrow={product.eyebrow}
-      title={
-        <>
-          <span className="block text-[0.62em] font-semibold text-blue-600">
-            {heroKeywords[product.slug] ?? product.eyebrow}
-          </span>
-          {product.title}
-        </>
-      }
+      title={heroHeadings[product.slug] ?? product.title}
       lead={product.lead}
       crumbs={[{ label: product.eyebrow }]}
       meta={product.meta}
@@ -44,7 +38,7 @@ export function ProductView({
       featuresHeading={product.featuresHeading}
       steps={product.steps}
       stepsHeading={product.stepsHeading}
-      faqs={product.faqs}
+      faqs={[...product.faqs, usDeliveryFaq(product.eyebrow)]}
       related={product.related}
       heroArt={{
         seed: product.slug,

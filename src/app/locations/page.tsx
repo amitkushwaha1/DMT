@@ -19,13 +19,7 @@ export default function LocationsPage() {
     <>
       <PageHero
         eyebrow="Locations"
-        title={
-          <>
-            Digital marketing locations.
-            <br />
-            Local knowledge. Global delivery.
-          </>
-        }
+        title="Digital marketing locations with local knowledge and global delivery."
         lead="One senior team, working across time zones. Local search is not a translated landing page — it is market-specific demand, regulation and language, handled by people who know the territory."
         crumbs={[{ label: "Locations" }]}
         meta="20 markets · 3 hubs · 4 languages"
