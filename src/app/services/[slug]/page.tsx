@@ -145,6 +145,10 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                   title: d.title,
                   detail: d.body.split(". ")[0],
                 })),
+                stats: service.highlights.slice(0, 2).map((s) => ({
+                  value: s.value,
+                  label: s.label,
+                })),
               }}
             />
             <dl className="mt-1 grid grid-cols-3 gap-2">

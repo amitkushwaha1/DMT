@@ -92,6 +92,10 @@ export default function ServicesPage() {
                 title: cat.name,
                 detail: cat.blurb,
               })),
+              stats: [
+                { value: "15", label: "Services" },
+                { value: "1", label: "Senior team" },
+              ],
             }}
           />
         }

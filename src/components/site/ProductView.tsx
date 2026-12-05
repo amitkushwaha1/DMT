@@ -43,6 +43,10 @@ export function ProductView({
             title: f.title,
             detail: f.body.split(". ")[0],
           })),
+          stats: product.facts.slice(0, 2).map((f) => ({
+            value: f.value,
+            label: f.label,
+          })),
         },
       }}
       cta={{

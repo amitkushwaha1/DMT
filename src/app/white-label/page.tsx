@@ -84,6 +84,10 @@ export default function WhiteLabelPage() {
                 title: page.name,
                 detail: page.lead,
               })),
+              stats: [
+                { value: "9", label: "White-label services" },
+                { value: "48 hrs", label: "Brief turnaround" },
+              ],
             }}
             whiteLabel
           />

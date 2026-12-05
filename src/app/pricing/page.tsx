@@ -51,6 +51,10 @@ export default function PricingPage() {
                 title: plan.name,
                 detail: `${plan.price} ${plan.cadence}`,
               })),
+              stats: [
+                { value: plans[0]?.price ?? "$2,500", label: "Starting retainer" },
+                { value: "3", label: "Engagement models" },
+              ],
             }}
           />
         }

@@ -74,6 +74,10 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                 title: plan.name,
                 detail: `${plan.price}${plan.cadence ? ` ${plan.cadence}` : ""}`,
               })),
+              stats: [
+                { value: page.plans[0]?.price ?? "$499", label: "Starting price" },
+                { value: `${page.plans.length} plans`, label: "Fixed monthly" },
+              ],
             }}
           />
         }
