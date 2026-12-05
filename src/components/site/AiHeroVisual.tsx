@@ -84,6 +84,7 @@ export function AiHeroVisual({
   seed,
   type,
   label,
+  context,
   prices,
   whiteLabel = false,
   className = "",
@@ -92,6 +93,7 @@ export function AiHeroVisual({
   type: HeroScene;
   icon?: IconName;
   label?: string;
+  context?: { title?: string; query?: string; items?: string[] };
   prices?: { name: string; price: string; cadence?: string }[];
   whiteLabel?: boolean;
   className?: string;
@@ -99,6 +101,8 @@ export function AiHeroVisual({
   const h = hash(seed);
   const p = palettes[h % palettes.length];
   const tilt = ((h >> 5) % 7) - 3;
+  const ctxTitle = context?.title ?? label ?? "";
+  const ctxItems = (context?.items ?? []).filter(Boolean);
 
   const scene = (() => {
     switch (type) {
@@ -107,7 +111,9 @@ export function AiHeroVisual({
           <div className="space-y-2.5">
             <div className={`${card} flex items-center gap-2 rounded-full px-3 py-2`}>
               <Icon name="search" size={11} style={{ color: p.a }} />
-              <span className="h-1.5 flex-1 rounded-full bg-line" />
+              <span className="flex-1 truncate text-[0.4rem] text-muted">
+                {context?.query ?? ctxTitle}
+              </span>
               <span
                 className="rounded px-1.5 py-0.5 text-[0.4rem] font-semibold"
                 style={{ background: `${p.c}22`, color: p.c }}
@@ -116,19 +122,13 @@ export function AiHeroVisual({
               </span>
             </div>
             {[0, 1, 2].map((i) => (
-              <div key={i} className={`${card} px-3 py-2.5`} style={{ opacity: 1 - i * 0.22 }}>
-                <div className="flex items-center gap-2">
-                  <span
-                    className="flex h-4 w-4 items-center justify-center rounded"
-                    style={{ background: `${p.a}18`, color: p.a }}
-                  >
-                    <Icon name="globals" size={8} />
-                  </span>
-                  <Bar w="62%" color={i === 0 ? `${p.a}55` : "#e3e1ef"} h={5} />
-                </div>
-                <div className="mt-1.5 space-y-1">
+              <div key={i} className={`${card} px-3 py-2`} style={{ opacity: 1 - i * 0.18 }}>
+                <p className="truncate text-[0.44rem] font-medium text-navy-900">
+                  {ctxItems[i] ?? `Result ${i + 1}`}
+                </p>
+                <div className="mt-1 space-y-1">
                   <Bar w="88%" color="#e3e1ef" h={4} />
-                  <Bar w="70%" color="#ecebf7" h={4} />
+                  <Bar w="64%" color="#ecebf7" h={4} />
                 </div>
               </div>
             ))}
@@ -138,11 +138,10 @@ export function AiHeroVisual({
       case "chat":
         return (
           <div className="space-y-2.5">
-            <div className="ml-auto w-[70%] rounded-2xl rounded-br-sm px-3 py-2 text-white" style={{ background: p.a }}>
-              <Bar w="80%" color="rgba(255,255,255,.55)" h={4} />
-              <div className="mt-1.5">
-                <Bar w="58%" color="rgba(255,255,255,.35)" h={4} />
-              </div>
+            <div className="ml-auto w-[78%] rounded-2xl rounded-br-sm px-3 py-2 text-white" style={{ background: p.a }}>
+              <p className="line-clamp-2 text-[0.42rem] leading-snug">
+                {context?.query ?? `${ctxTitle} — what should we cover?`}
+              </p>
             </div>
             <div className={`${card} px-3 py-2.5`}>
               <div className="flex items-center gap-1.5">
@@ -152,8 +151,8 @@ export function AiHeroVisual({
                 >
                   <Icon name="sparkles" size={8} />
                 </span>
-                <span className="text-[0.45rem] font-semibold text-navy-900">
-                  {label ?? "AI answer"}
+                <span className="truncate text-[0.45rem] font-semibold text-navy-900">
+                  {ctxTitle || "AI answer"}
                 </span>
                 <div className="ml-auto flex -space-x-1">
                   {platforms.map((src) => (
@@ -171,9 +170,9 @@ export function AiHeroVisual({
                 <Bar w="86%" color="#e3e1ef" h={4} />
                 <Bar w="64%" color={p.a} h={4} />
               </div>
-              <div className="mt-2 flex gap-1">
-                {["Cited", "Source", "Verified"].map((t) => (
-                  <span key={t} className="rounded-full border border-line px-1.5 py-0.5 text-[0.36rem] text-muted">
+              <div className="mt-2 flex flex-wrap gap-1">
+                {(ctxItems.length ? ctxItems.slice(0, 3) : ["Cited", "Source", "Verified"]).map((t) => (
+                  <span key={t} className="truncate rounded-full border border-line px-1.5 py-0.5 text-[0.34rem] text-muted">
                     {t}
                   </span>
                 ))}
@@ -202,15 +201,15 @@ export function AiHeroVisual({
                   </g>
                 ))}
               </svg>
-              <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[0.4rem] font-medium text-navy-900">
-                {label ?? "Local pack"}
+              <span className="absolute left-2 top-2 max-w-[80%] truncate rounded-full bg-white/90 px-2 py-0.5 text-[0.4rem] font-medium text-navy-900">
+                {ctxTitle || "Local pack"}
               </span>
             </div>
             <div className="space-y-1.5 border-t border-line p-2.5">
-              {["Top 3 nearby", "City pages", "Review signals"].map((t, i) => (
+              {(ctxItems.length ? ctxItems.slice(0, 3) : ["Top 3 nearby", "City pages", "Review signals"]).map((t, i) => (
                 <div key={t} className="flex items-center gap-1.5">
                   <Icon name="pin" size={8} style={{ color: i === 0 ? p.a : p.b }} />
-                  <span className="text-[0.42rem] text-muted">{t}</span>
+                  <span className="truncate text-[0.42rem] text-muted">{t}</span>
                   {i === 0 && (
                     <span className="ml-auto rounded px-1 text-[0.36rem] font-semibold" style={{ background: `${p.a}18`, color: p.a }}>
                       #1
@@ -240,7 +239,7 @@ export function AiHeroVisual({
             </div>
             <div className={`${card} px-3 py-2.5`}>
               <div className="flex items-center justify-between">
-                <span className="text-[0.45rem] font-semibold text-navy-900">{label ?? "Campaign"}</span>
+                <span className="text-[0.45rem] font-semibold text-navy-900">{ctxTitle || "Campaign"}</span>
                 <span className="rounded px-1 py-0.5 text-[0.38rem] font-semibold" style={{ background: `${p.c}22`, color: p.c }}>
                   Live
                 </span>
@@ -309,7 +308,7 @@ export function AiHeroVisual({
             <div className={`${card} px-3 py-3`}>
               <div className="flex items-center gap-1.5">
                 <Icon name="pen" size={9} style={{ color: p.a }} />
-                <span className="text-[0.42rem] font-semibold text-navy-900">{label ?? "Draft"}</span>
+                <span className="text-[0.42rem] font-semibold text-navy-900">{ctxTitle || "Draft"}</span>
               </div>
               <div className="mt-2.5 space-y-1.5">
                 <Bar w="86%" color={`${p.a}66`} h={7} />
@@ -567,7 +566,7 @@ export function AiHeroVisual({
             </div>
             <div className={`${card} px-3 py-2`}>
               <div className="flex items-center justify-between">
-                <span className="text-[0.42rem] font-semibold text-navy-900">{label ?? "Performance"}</span>
+                <span className="text-[0.42rem] font-semibold text-navy-900">{ctxTitle || "Performance"}</span>
                 <span className="text-[0.36rem] text-muted">Last 90 days</span>
               </div>
               <svg viewBox="0 0 180 54" className="mt-2 h-14 w-full" fill="none">
@@ -673,7 +672,7 @@ export function AiHeroVisual({
         return (
           <div className={`${card} p-3`}>
             <div className="flex items-center justify-between">
-              <span className="text-[0.44rem] font-semibold text-navy-900">{label ?? "Growth loop"}</span>
+              <span className="text-[0.44rem] font-semibold text-navy-900">{ctxTitle || "Growth loop"}</span>
               <span className="rounded px-1 py-0.5 text-[0.36rem] font-semibold" style={{ background: `${p.a}18`, color: p.a }}>
                 +42%
               </span>
@@ -777,7 +776,7 @@ export function AiHeroVisual({
 
   return (
     <div
-      className={`relative mx-auto h-[320px] w-full max-w-[470px] ${className}`}
+      className={`relative mx-auto h-[360px] w-full max-w-[470px] ${className}`}
       aria-hidden="true"
     >
       <div
@@ -790,6 +789,24 @@ export function AiHeroVisual({
       >
         {scene}
       </div>
+      {ctxTitle && (
+        <div className="absolute inset-x-0 bottom-0 z-30 flex flex-wrap items-center justify-center gap-1.5">
+          <span
+            className="max-w-[55%] truncate rounded-full px-2.5 py-1 text-[0.42rem] font-semibold text-white shadow-[0_10px_24px_-14px_rgba(20,19,38,0.5)]"
+            style={{ background: p.a }}
+          >
+            {ctxTitle}
+          </span>
+          {ctxItems.slice(0, 2).map((item) => (
+            <span
+              key={item}
+              className="max-w-[40%] truncate rounded-full border border-line bg-white/90 px-2 py-1 text-[0.38rem] font-medium text-muted shadow-[0_10px_24px_-16px_rgba(20,19,38,0.45)] backdrop-blur"
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

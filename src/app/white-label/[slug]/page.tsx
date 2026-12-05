@@ -54,6 +54,10 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
         seed: `wl-${page.slug}`,
         type: heroScenes[page.slug] ?? "report",
         label: page.name,
+        context: {
+          title: page.name,
+          items: page.features.slice(0, 3).map((f) => f.title),
+        },
         whiteLabel: true,
       }}
       features={page.features}

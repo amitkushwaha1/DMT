@@ -36,6 +36,10 @@ export function ProductView({
         seed: product.slug,
         type: heroScenes[product.slug] ?? "chat",
         label: product.eyebrow,
+        context: {
+          title: product.eyebrow,
+          items: product.features.slice(0, 3).map((f) => f.title),
+        },
       }}
       cta={{
         title: "See it working on your own numbers.",

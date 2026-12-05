@@ -137,6 +137,11 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               seed={service.slug}
               type={heroScenes[service.slug] ?? "serp"}
               label={service.navName}
+              context={{
+                title: service.navName,
+                query: service.navName.toLowerCase(),
+                items: service.deliverables.slice(0, 3).map((d) => d.title),
+              }}
             />
             <dl className="mt-1 grid grid-cols-3 gap-2">
               {[

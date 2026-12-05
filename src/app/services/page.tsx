@@ -80,7 +80,14 @@ export default function ServicesPage() {
         }
         lead="Search, demand and build are not separate problems. We plan them together so content, technical work, paid media and web changes reinforce each other instead of competing for credit."
         crumbs={[{ label: "Services" }]}
-        visual={<AiHeroVisual seed="services" type="funnel" label="Services" />}
+        visual={
+          <AiHeroVisual
+            seed="services"
+            type="funnel"
+            label="Services"
+            context={{ title: "Services", items: ["Search", "Demand", "Build"] }}
+          />
+        }
       >
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/contact" className="btn btn-primary">

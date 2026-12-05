@@ -44,6 +44,7 @@ export default function PricingPage() {
               price: plan.price,
               cadence: plan.cadence,
             }))}
+            context={{ title: "Pricing", items: plans.slice(0, 3).map((plan) => plan.name) }}
           />
         }
       >
