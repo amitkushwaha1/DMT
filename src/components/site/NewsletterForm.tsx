@@ -40,7 +40,14 @@ export function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={onSubscribe} className="flex w-full max-w-md gap-2">
+    <form
+      onSubmit={onSubscribe}
+      className="flex w-full max-w-md gap-2"
+      {...({
+        toolname: "newsletter_signup",
+        tooldescription: "Subscribe an email address to the Digimark newsletter.",
+      } as Record<string, string>)}
+    >
       <input
         type="email"
         required

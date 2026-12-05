@@ -132,6 +132,11 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
     <form
       onSubmit={onSubmit}
       noValidate
+      {...({
+        toolname: "request_proposal",
+        tooldescription:
+          "Send Digimark a project enquiry with name, email, phone, website and budget so the team can reply with a scoped proposal.",
+      } as Record<string, string>)}
       className={compact ? "" : "rounded-3xl border border-line bg-white p-5 shadow-[var(--shadow-soft)] sm:p-7"}
     >
       <div className="mb-5">

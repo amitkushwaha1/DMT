@@ -83,7 +83,14 @@ export function AuditFormCard() {
 
   return (
     <div className="rounded-3xl border border-line bg-white p-5 shadow-[0_40px_90px_-55px_rgba(10,31,68,0.55)] sm:p-7">
-      <form onSubmit={onSubmit} className="space-y-3.5">
+      <form
+      onSubmit={onSubmit}
+      className="space-y-3.5"
+      {...({
+        toolname: "request_audit",
+        tooldescription: "Request a free AI visibility audit for a website from Digimark Technologies.",
+      } as Record<string, string>)}
+    >
         <div className="mb-1">
           <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-blue-600">
             Request an audit

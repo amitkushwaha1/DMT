@@ -3,7 +3,8 @@ import { DM_Sans } from "next/font/google";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ScrollReveal } from "@/components/site/ScrollReveal";
-import { ChatWidget } from "@/components/site/ChatWidget";
+import { ChatWidgetLoader } from "@/components/site/ChatWidgetLoader";
+import { WebMCP } from "@/components/site/WebMCP";
 import { PREVIEW_MODE } from "@/lib/preview";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -80,6 +81,11 @@ const orgSchema = {
     url: `${site.url}/icon.svg`,
   },
   image: `${site.url}/opengraph-image`,
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "US",
+    addressRegion: "United States",
+  },
   areaServed: ["IN", "US", "GB", "AE"],
   knowsAbout: [
     "Search engine optimisation",
@@ -130,8 +136,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <ChatWidget />
+        <ChatWidgetLoader />
         <ScrollReveal />
+        <WebMCP />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
