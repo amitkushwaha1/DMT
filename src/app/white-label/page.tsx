@@ -66,8 +66,8 @@ export default function WhiteLabelPage() {
         eyebrow="White label"
         title={
           <>
-            Your brand in front.
-            <br /> Our senior team behind it.
+            White label digital marketing.
+            <br /> Your brand in front. Our senior team behind it.
           </>
         }
         lead="Agencies and consultants use Digimark to deliver search, content, paid media and web work without hiring a delivery team. You keep the relationship and the margin. We do the work."

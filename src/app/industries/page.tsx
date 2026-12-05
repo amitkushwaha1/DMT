@@ -62,8 +62,8 @@ export default function IndustriesPage() {
         eyebrow="Industry focus"
         title={
           <>
-            Sector playbooks, not
-            <br /> generic templates.
+            Industry SEO and marketing playbooks,
+            <br /> not generic templates.
           </>
         }
         lead="We work across sectors, from local services to enterprise SaaS. These eight have published playbooks — if yours is not listed, we research the category first and build the plan from that evidence."

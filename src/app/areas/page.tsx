@@ -48,9 +48,10 @@ export default function AreasPage() {
         eyebrow="Service areas"
         title={
           <>
-            Remote-first delivery.
+            Digital marketing service areas.
             <br />
-            Research-led local <span className="text-blue-500">coverage.</span>
+            Remote-first delivery. Research-led local{" "}
+            <span className="text-blue-500">coverage.</span>
           </>
         }
         lead="We work with teams across six regions. We do not publish city landing pages until we have genuine local research to put on them — no doorway pages, no swapped city names."

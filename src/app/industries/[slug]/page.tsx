@@ -36,7 +36,12 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
     <>
       <PageHero
         eyebrow={`Industry · ${page.name}`}
-        title={page.title}
+        title={
+          <>
+            <span className="block text-[0.62em] font-semibold text-blue-600">{page.name}</span>
+            {page.title}
+          </>
+        }
         lead={page.lead}
         crumbs={[{ label: "Industries", href: "/industries" }, { label: page.name }]}
         meta="Sector playbook · Measured on pipeline"

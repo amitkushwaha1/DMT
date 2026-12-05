@@ -30,8 +30,8 @@ export default function BlogPage() {
         eyebrow="Insights"
         title={
           <>
-            Notes from the work,
-            <br /> not the news cycle.
+            Digital marketing insights.
+            <br /> Notes from the work, not the news cycle.
           </>
         }
         lead="No ‘top 10 tools’ listicles. Everything here comes from an engagement, a test or a mistake we made and fixed."

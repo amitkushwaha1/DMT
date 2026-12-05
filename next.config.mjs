@@ -98,6 +98,7 @@ const cityRewrites = citySlugs.map((slug) => ({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  trailingSlash: true,
   cacheComponents: true,
   partialPrefetching: true,
   images: {
@@ -114,7 +115,7 @@ const nextConfig = {
     ];
   },
   async redirects() {
-    return [
+    const redirects = [
       { source: "/about", destination: "/about-us", permanent: true },
       { source: "/awards", destination: "/about-us", permanent: true },
       { source: "/news", destination: "/blog", permanent: true },
@@ -146,6 +147,11 @@ const nextConfig = {
         permanent: true,
       })),
     ];
+
+    return redirects.map((rule) => ({
+      ...rule,
+      destination: rule.destination.endsWith("/") ? rule.destination : `${rule.destination}/`,
+    }));
   },
   async headers() {
     return [

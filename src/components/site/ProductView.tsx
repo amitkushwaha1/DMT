@@ -9,6 +9,13 @@ const heroScenes: Record<string, HeroScene> = {
   "geo-aeo-services": "chat",
 };
 
+const heroKeywords: Record<string, string> = {
+  "ai-marketing": "AI marketing",
+  "ai-receptionist": "AI receptionist",
+  "signal-ai-system": "Signal AI system",
+  "geo-aeo-services": "GEO & AEO services",
+};
+
 export function ProductView({
   product,
   children,
@@ -19,7 +26,14 @@ export function ProductView({
   return (
     <SubPage
       eyebrow={product.eyebrow}
-      title={product.title}
+      title={
+        <>
+          <span className="block text-[0.62em] font-semibold text-blue-600">
+            {heroKeywords[product.slug] ?? product.eyebrow}
+          </span>
+          {product.title}
+        </>
+      }
       lead={product.lead}
       crumbs={[{ label: product.eyebrow }]}
       meta={product.meta}

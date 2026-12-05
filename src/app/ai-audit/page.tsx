@@ -92,6 +92,9 @@ export default function AiAuditPage() {
           <div className="reveal">
             <Eyebrow light>AI visibility audit</Eyebrow>
             <h1 className="display mt-5 max-w-[640px]">
+              <span className="block text-[0.58em] font-semibold text-blue-300">
+                AI visibility audit
+              </span>
               What does AI say
               <br />
               <span className="text-blue-400">about your brand?</span>

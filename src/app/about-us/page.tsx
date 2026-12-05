@@ -20,9 +20,10 @@ export default function AboutPage() {
         eyebrow="About Digimark"
         title={
           <>
-            A digital marketing practice built on
+            About Digimark Technologies.
             <br />
-            evidence, not <span className="text-blue-500">assertion.</span>
+            A digital marketing practice built on evidence, not{" "}
+            <span className="text-blue-500">assertion.</span>
           </>
         }
         lead="We are an independent digital marketing practice. We publish how we work, what we charge and how we research — and we do not publish client claims, team bios or awards until they can be verified."

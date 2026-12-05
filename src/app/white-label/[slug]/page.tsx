@@ -44,7 +44,12 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
   return (
     <SubPage
       eyebrow="White label"
-      title={page.title}
+      title={
+        <>
+          <span className="block text-[0.62em] font-semibold text-blue-600">{page.name}</span>
+          {page.title}
+        </>
+      }
       lead={page.lead}
       crumbs={[{ label: "White label", href: "/white-label" }, { label: page.name }]}
       primary={{ label: "Request partner pricing", href: "/contact" }}

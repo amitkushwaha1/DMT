@@ -74,8 +74,8 @@ export default function ServicesPage() {
         eyebrow="Services"
         title={
           <>
-            Fifteen services.
-            <br /> One growth roadmap.
+            Digital marketing services.
+            <br /> Fifteen specialisms. One roadmap.
           </>
         }
         lead="Search, demand and build are not separate problems. We plan them together so content, technical work, paid media and web changes reinforce each other instead of competing for credit."

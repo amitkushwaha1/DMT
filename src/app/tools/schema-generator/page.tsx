@@ -40,9 +40,9 @@ export default function SchemaGeneratorPage() {
         eyebrow="Free tool"
         title={
           <>
-            A schema block
+            Free schema generator.
             <br />
-            you can <span className="italic text-blue-600">trust.</span>
+            A schema block you can <span className="italic text-blue-600">trust.</span>
           </>
         }
         lead="Machine-readable facts are how search engines and AI models confirm who you are. Fill in four fields and take the JSON-LD with you — no email, no account, no tracking."

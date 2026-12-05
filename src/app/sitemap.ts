@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return true;
     });
 
-  return unique([
+  const entries = unique([
     ...pages.map((p) => ({
       url: `${base}${p.path}`,
       lastModified: now,
@@ -99,4 +99,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
   ]);
+
+  return entries.map((entry) => ({
+    ...entry,
+    url: entry.url.endsWith("/") ? entry.url : `${entry.url}/`,
+  }));
 }

@@ -118,7 +118,10 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         <div className="shell relative grid gap-10 py-10 md:py-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14">
           <div className="reveal">
             <Eyebrow>{service.category}</Eyebrow>
-            <h1 className="display-sm mt-5 max-w-[760px] text-navy-900">{service.hero}</h1>
+            <h1 className="display-sm mt-5 max-w-[760px] text-navy-900">
+              <span className="block text-[0.62em] font-semibold text-blue-600">{service.navName}</span>
+              {service.hero}
+            </h1>
             <p className="lead mt-5 max-w-[620px]">{service.intro}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

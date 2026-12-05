@@ -72,7 +72,7 @@ export default function WorkPage() {
         eyebrow="Our work"
         title={
           <>
-            Engagements,
+            Digital marketing engagements,
             <br />
             not <span className="text-blue-500">showreels.</span>
           </>

@@ -21,9 +21,9 @@ export default function LocationsPage() {
         eyebrow="Locations"
         title={
           <>
-            Local knowledge.
+            Digital marketing locations.
             <br />
-            Global delivery.
+            Local knowledge. Global delivery.
           </>
         }
         lead="One senior team, working across time zones. Local search is not a translated landing page — it is market-specific demand, regulation and language, handled by people who know the territory."

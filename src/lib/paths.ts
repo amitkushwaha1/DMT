@@ -59,7 +59,7 @@ export function pricingPath(slug: string): string {
 }
 
 export function locationPath(slug: string): string {
-  return `/${slug}-digital-marketing-agency`;
+  return `/${slug}-digital-marketing-agency/`;
 }
 
 export function hirePath(slug: string): string {

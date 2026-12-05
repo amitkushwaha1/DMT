@@ -26,9 +26,9 @@ export default function PricingPage() {
         eyebrow="Pricing"
         title={
           <>
-            Clear scope. Flat fees.
+            SEO, PPC and digital marketing pricing.
             <br />
-            No <span className="text-blue-500">surprises.</span>
+            Clear scope. Flat fees. No <span className="text-blue-500">surprises.</span>
           </>
         }
         lead="Every engagement is quoted in writing before kickoff. No open-ended hours, no percentage of ad spend, and no line item you did not approve."
