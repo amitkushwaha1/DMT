@@ -198,8 +198,8 @@ export function Header() {
         {/* floating navy bar */}
         <div className="relative px-2 pb-2 pt-2 sm:px-4 sm:pb-3">
           <div
-            className={`mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 rounded-lg bg-navy-900 px-3 sm:px-5 ${
-              scrolled ? "shadow-[0_18px_40px_-24px_rgba(10,31,68,0.7)]" : ""
+            className={`mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 rounded-lg bg-[linear-gradient(110deg,#200a12_0%,#3a0f20_48%,#1a0c15_100%)] px-3 ring-1 ring-white/5 sm:px-5 ${
+              scrolled ? "shadow-[0_18px_40px_-24px_rgba(190,18,60,0.55)]" : ""
             }`}
           >
             <Logo variant="dark" />

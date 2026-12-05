@@ -64,9 +64,9 @@ const platforms = ["/logos/chatgpt.svg", "/logos/gemini.svg", "/logos/perplexity
 
 const palettes = [
   { a: "#be123c", b: "#e0577a", c: "#F5A623" },
-  { a: "#9f1239", b: "#fb7185", c: "#F5A623" },
-  { a: "#e0577a", b: "#be123c", c: "#F2B45C" },
-  { a: "#be123c", b: "#F5A623", c: "#e0577a" },
+  { a: "#9a3412", b: "#F5A623", c: "#be123c" },
+  { a: "#7f1d3a", b: "#e0577a", c: "#F2B45C" },
+  { a: "#3f2430", b: "#F5A623", c: "#e0577a" },
 ];
 
 type Point = { title: string; detail?: string };
