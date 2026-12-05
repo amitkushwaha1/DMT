@@ -198,16 +198,18 @@ export function Header() {
         {/* floating navy bar */}
         <div className="relative px-2 pb-2 pt-2 sm:px-4 sm:pb-3">
           <div
-            className={`mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 rounded-lg bg-[linear-gradient(180deg,#17171d_0%,#0b0b0f_100%)] px-3 ring-1 ring-white/8 sm:px-5 ${
-              scrolled ? "shadow-[0_18px_40px_-24px_rgba(0,0,0,0.65)]" : ""
+            className={`mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 rounded-lg bg-white/95 px-3 ring-1 ring-line backdrop-blur-md sm:px-5 ${
+              scrolled
+                ? "shadow-[0_18px_40px_-24px_rgba(10,31,68,0.35)]"
+                : "shadow-[0_10px_30px_-26px_rgba(10,31,68,0.35)]"
             }`}
           >
-            <Logo variant="dark" />
+            <Logo variant="light" />
 
             <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
               <Link
                 href="/"
-                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white transition-colors hover:text-[#F5B942]"
+                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-navy-900 transition-colors hover:text-[#be123c]"
               >
                 Home
               </Link>
@@ -227,7 +229,7 @@ export function Header() {
                     onMouseEnter={() => openMenu(name)}
                     onClick={() => setOpen(isOpen ? null : name)}
                     aria-expanded={isOpen}
-                    className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white transition-colors hover:text-[#F5B942]"
+                    className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-navy-900 transition-colors hover:text-[#be123c]"
                   >
                     {name}
                     {caret(name)}
@@ -240,7 +242,7 @@ export function Header() {
                   type="button"
                   onClick={() => setOpen(open === "Pricing" ? null : "Pricing")}
                   aria-expanded={open === "Pricing"}
-                  className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white transition-colors hover:text-[#F5B942]"
+                  className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-navy-900 transition-colors hover:text-[#be123c]"
                 >
                   Pricing
                   {caret("Pricing")}
@@ -248,7 +250,7 @@ export function Header() {
               </div>
               <Link
                 href="/blog"
-                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white transition-colors hover:text-[#F5B942]"
+                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-navy-900 transition-colors hover:text-[#be123c]"
               >
                 Blogs
               </Link>
@@ -266,7 +268,7 @@ export function Header() {
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen(true)}
-                className="flex h-10 w-10 items-center justify-center rounded border border-white/25 text-white xl:hidden"
+                className="flex h-10 w-10 items-center justify-center rounded border border-line text-navy-900 xl:hidden"
               >
                 <Icon name="menu" size={20} />
               </button>
