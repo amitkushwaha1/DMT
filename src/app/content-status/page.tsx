@@ -90,11 +90,11 @@ export default function ContentStatusPage() {
       </section>
 
       <section className="border-y border-line bg-cloud-100 py-12">
-        <div className="shell rounded-2xl border border-amber-200 bg-amber-50 p-6">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-amber-800">
+        <div className="shell rounded-2xl border border-violet-200 bg-violet-100/60 p-6">
+          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-blue-700">
             Indexing is disabled
           </p>
-          <p className="mt-2 max-w-3xl text-[0.86rem] leading-relaxed text-amber-900">
+          <p className="mt-2 max-w-3xl text-[0.86rem] leading-relaxed text-navy-900">
             The preview banner and <code className="font-mono">noindex</code> stay in place until the
             owner supplies and verifies the information above. To publish, set{" "}
             <code className="font-mono">PREVIEW_MODE = false</code> in{" "}

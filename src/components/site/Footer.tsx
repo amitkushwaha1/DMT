@@ -51,16 +51,16 @@ export function Footer() {
             <div className="mt-4 space-y-1.5 text-[0.8rem] text-[#C3D0E6]">
               <a
                 href={`mailto:${site.email}`}
-                className="flex items-center gap-2 transition-colors hover:text-[#F5B942]"
+                className="flex items-center gap-2 transition-colors hover:text-[#5eead4]"
               >
-                <Icon name="mail" size={13} className="text-[#E8A33D]" />
+                <Icon name="mail" size={13} className="text-[#5eead4]" />
                 {site.email}
               </a>
               <a
                 href={`tel:${site.phoneIN.replace(/[^\d+]/g, "")}`}
-                className="flex items-center gap-2 transition-colors hover:text-[#F5B942]"
+                className="flex items-center gap-2 transition-colors hover:text-[#5eead4]"
               >
-                <Icon name="phone" size={13} className="text-[#E8A33D]" />
+                <Icon name="phone" size={13} className="text-[#5eead4]" />
                 {site.phoneIN}
               </a>
             </div>
@@ -71,7 +71,7 @@ export function Footer() {
               </p>
               <Link
                 href="/contact"
-                className="mt-3 inline-flex h-9 items-center justify-center rounded bg-[#F5A623] px-4 text-[0.76rem] font-semibold text-navy-900 transition-colors hover:bg-[#FFBE4D]"
+                className="mt-3 inline-flex h-9 items-center justify-center rounded bg-[#14b8a6] px-4 text-[0.76rem] font-semibold text-navy-900 transition-colors hover:bg-[#2dd4bf]"
               >
                 Contact us
               </Link>
@@ -88,7 +88,7 @@ export function Footer() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-[0.79rem] leading-snug text-[#C3D0E6] transition-colors hover:text-[#F5B942]"
+                    className="text-[0.79rem] leading-snug text-[#C3D0E6] transition-colors hover:text-[#5eead4]"
                   >
                     {l.label}
                   </Link>
@@ -105,7 +105,7 @@ export function Footer() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-[0.79rem] leading-snug text-[#C3D0E6] transition-colors hover:text-[#F5B942]"
+                    className="text-[0.79rem] leading-snug text-[#C3D0E6] transition-colors hover:text-[#5eead4]"
                   >
                     {l.label}
                   </Link>
@@ -115,7 +115,7 @@ export function Footer() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-[0.79rem] leading-snug text-[#C3D0E6] transition-colors hover:text-[#F5B942]"
+                    className="text-[0.79rem] leading-snug text-[#C3D0E6] transition-colors hover:text-[#5eead4]"
                   >
                     {l.label}
                   </Link>
@@ -134,7 +134,7 @@ export function Footer() {
                     <li key={a.slug}>
                       <Link
                         href={locationPath(a.slug)}
-                        className="text-[0.76rem] leading-snug text-[#C3D0E6] transition-colors hover:text-[#F5B942]"
+                        className="text-[0.76rem] leading-snug text-[#C3D0E6] transition-colors hover:text-[#5eead4]"
                       >
                         {a.city}
                       </Link>
@@ -153,7 +153,7 @@ export function Footer() {
                 <li key={ind.slug}>
                   <Link
                     href={`/industries/${ind.slug}`}
-                    className="text-[0.79rem] leading-snug text-[#C3D0E6] transition-colors hover:text-[#F5B942]"
+                    className="text-[0.79rem] leading-snug text-[#C3D0E6] transition-colors hover:text-[#5eead4]"
                   >
                     {ind.name}
                   </Link>
@@ -170,7 +170,7 @@ export function Footer() {
                 <li key={p.slug}>
                   <Link
                     href={whiteLabelPath(p.slug)}
-                    className="text-[0.79rem] leading-snug text-[#C3D0E6] transition-colors hover:text-[#F5B942]"
+                    className="text-[0.79rem] leading-snug text-[#C3D0E6] transition-colors hover:text-[#5eead4]"
                   >
                     {p.name}
                   </Link>
@@ -183,15 +183,15 @@ export function Footer() {
         {/* bottom */}
         <div className="mt-9 flex flex-col gap-5 border-t border-white/12 pt-5 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-3 text-[0.78rem] text-[#C3D0E6]">
-            <Link href="/privacy-policy" className="transition-colors hover:text-[#F5B942]">
+            <Link href="/privacy-policy" className="transition-colors hover:text-[#5eead4]">
               Privacy Policy
             </Link>
             <span className="text-white/25">|</span>
-            <Link href="/contact" className="transition-colors hover:text-[#F5B942]">
+            <Link href="/contact" className="transition-colors hover:text-[#5eead4]">
               Newsletter
             </Link>
             <span className="text-white/25">|</span>
-            <Link href="/terms-of-service" className="transition-colors hover:text-[#F5B942]">
+            <Link href="/terms-of-service" className="transition-colors hover:text-[#5eead4]">
               Terms of Service
             </Link>
           </div>
@@ -203,7 +203,7 @@ export function Footer() {
               <span
                 key={icon}
                 title={`${icon} profile pending verification`}
-                className="cursor-default text-[#E8A33D]/60 transition-colors hover:text-[#F5B942]"
+                className="cursor-default text-[#5eead4]/60 transition-colors hover:text-[#5eead4]"
               >
                 <Icon name={icon} size={17} />
               </span>

@@ -90,8 +90,8 @@ export default function AreasPage() {
             ))}
           </div>
 
-          <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-            <p className="text-[0.84rem] leading-relaxed text-amber-900">
+          <div className="mt-6 rounded-2xl border border-violet-200 bg-violet-100/60 p-5">
+            <p className="text-[0.84rem] leading-relaxed text-navy-900">
               <strong>Local pages are intentionally not published yet.</strong> The reference site
               lists over 100 city URLs. We will add a city page only after completing market
               research for that city — including demand, competitors and local proof — so the page

@@ -287,7 +287,7 @@ export default function HomePage() {
                       "bg-blue-50 text-blue-600 group-hover:bg-blue-500",
                       "bg-violet-50 text-violet-600 group-hover:bg-violet-500",
                       "bg-cyan-50 text-cyan-600 group-hover:bg-cyan-500",
-                      "bg-amber-50 text-amber-600 group-hover:bg-amber-500",
+                      "bg-violet-100 text-blue-600 group-hover:bg-blue-500",
                     ][i % 4]
                   }`}
                 >

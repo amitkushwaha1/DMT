@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { Eyebrow } from "@/components/site/Eyebrow";
+import { Sparkles } from "@/components/site/Sparkles";
 import { AiSeoCard } from "@/components/site/AiSeoCard";
 
 const reasons = [
@@ -34,6 +35,7 @@ const reasons = [
 export function AeoGeo() {
   return (
     <section className="relative overflow-hidden bg-white py-16 md:py-24">
+      <Sparkles variant="section" />
       <div className="shell grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
         {/* copy */}
         <div className="reveal">

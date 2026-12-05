@@ -1,4 +1,5 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
+import { Sparkles } from "@/components/site/Sparkles";
 import Link from "next/link";
 import Image from "next/image";
 import { PageHero } from "@/components/site/PageHero";
@@ -117,7 +118,8 @@ export function SubPage({
       )}
 
       {features && features.length > 0 && (
-        <section className="border-y border-line bg-cloud-100 py-14 md:py-20">
+        <section className="relative overflow-hidden border-y border-line bg-cloud-100 py-14 md:py-20">
+          <Sparkles variant="section" />
           <div className="shell">
             <div className="reveal max-w-2xl">
               <Eyebrow>{featuresHeading?.eyebrow ?? "Scope"}</Eyebrow>
@@ -149,7 +151,8 @@ export function SubPage({
       )}
 
       {steps && steps.length > 0 && (
-        <section className="bg-white py-14 md:py-20">
+        <section className="relative overflow-hidden bg-white py-14 md:py-20">
+          <Sparkles variant="section" />
           <div className="shell">
             <div className="reveal max-w-2xl">
               <Eyebrow>{stepsHeading?.eyebrow ?? "Process"}</Eyebrow>
@@ -196,7 +199,8 @@ export function SubPage({
       )}
 
       {faqs && faqs.length > 0 && (
-        <section className="border-t border-line bg-cloud-100 py-14 md:py-20">
+        <section className="relative overflow-hidden border-t border-line bg-cloud-100 py-14 md:py-20">
+          <Sparkles variant="section" />
           <div className="shell grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
             <div className="reveal">
               <Eyebrow>FAQ</Eyebrow>

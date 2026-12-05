@@ -1,8 +1,8 @@
 const palettes = {
-  blue: "#6d46e8",
-  violet: "#a78bfa",
-  cyan: "#e0577a",
-  amber: "#e8a33d",
+  plum: "#6d46e8",
+  lavender: "#a78bfa",
+  rose: "#e0577a",
+  teal: "#14b8a6",
 };
 
 type Star = {
@@ -18,25 +18,33 @@ type Star = {
 
 const layouts: Record<string, Star[]> = {
   hero: [
-    { top: "18%", left: "6%", size: 16, color: "blue", opacity: 0.5, delay: "0s" },
-    { top: "62%", left: "3%", size: 10, color: "violet", opacity: 0.45, delay: "-1.6s" },
-    { top: "12%", right: "30%", size: 12, color: "cyan", opacity: 0.4, delay: "-3.1s" },
-    { bottom: "18%", right: "8%", size: 14, color: "amber", opacity: 0.4, delay: "-2.3s" },
-    { top: "40%", right: "2%", size: 8, color: "blue", opacity: 0.4, delay: "-4s" },
+    { top: "18%", left: "6%", size: 16, color: "plum", opacity: 0.55, delay: "0s" },
+    { top: "62%", left: "3%", size: 10, color: "lavender", opacity: 0.5, delay: "-1.6s" },
+    { top: "12%", right: "30%", size: 12, color: "teal", opacity: 0.5, delay: "-3.1s" },
+    { bottom: "18%", right: "8%", size: 14, color: "rose", opacity: 0.5, delay: "-2.3s" },
+    { top: "40%", right: "2%", size: 8, color: "plum", opacity: 0.45, delay: "-4s" },
+    { top: "8%", left: "42%", size: 7, color: "rose", opacity: 0.45, delay: "-5.2s" },
+    { bottom: "10%", left: "18%", size: 6, color: "teal", opacity: 0.4, delay: "-3.8s" },
+    { top: "74%", right: "26%", size: 7, color: "lavender", opacity: 0.4, delay: "-6.1s" },
   ],
   section: [
-    { top: "14%", left: "2%", size: 12, color: "violet", opacity: 0.45, delay: "-1s" },
-    { top: "70%", left: "5%", size: 8, color: "cyan", opacity: 0.4, delay: "-3.4s" },
-    { top: "22%", right: "3%", size: 14, color: "blue", opacity: 0.4, delay: "-2.2s" },
-    { bottom: "20%", right: "6%", size: 9, color: "amber", opacity: 0.4, delay: "-4.6s" },
-    { top: "46%", left: "7%", size: 7, color: "amber", opacity: 0.35, delay: "-5.4s" },
-    { bottom: "10%", right: "14%", size: 7, color: "violet", opacity: 0.35, delay: "-2.8s" },
+    { top: "14%", left: "2%", size: 12, color: "lavender", opacity: 0.5, delay: "-1s" },
+    { top: "70%", left: "5%", size: 8, color: "rose", opacity: 0.45, delay: "-3.4s" },
+    { top: "22%", right: "3%", size: 14, color: "plum", opacity: 0.45, delay: "-2.2s" },
+    { bottom: "20%", right: "6%", size: 9, color: "teal", opacity: 0.45, delay: "-4.6s" },
+    { top: "46%", left: "7%", size: 7, color: "teal", opacity: 0.4, delay: "-5.4s" },
+    { bottom: "10%", right: "14%", size: 7, color: "lavender", opacity: 0.4, delay: "-2.8s" },
+    { top: "60%", right: "2%", size: 6, color: "rose", opacity: 0.4, delay: "-6.3s" },
+    { top: "8%", right: "22%", size: 6, color: "plum", opacity: 0.35, delay: "-1.9s" },
   ],
   cta: [
-    { top: "20%", left: "8%", size: 14, color: "cyan", opacity: 0.45, delay: "-1.2s" },
-    { bottom: "24%", left: "4%", size: 9, color: "violet", opacity: 0.4, delay: "-3s" },
-    { top: "18%", right: "6%", size: 11, color: "amber", opacity: 0.4, delay: "-2.4s" },
-    { bottom: "18%", right: "3%", size: 15, color: "blue", opacity: 0.4, delay: "-4.2s" },
+    { top: "20%", left: "8%", size: 14, color: "teal", opacity: 0.55, delay: "-1.2s" },
+    { bottom: "24%", left: "4%", size: 9, color: "lavender", opacity: 0.5, delay: "-3s" },
+    { top: "18%", right: "6%", size: 11, color: "rose", opacity: 0.5, delay: "-2.4s" },
+    { bottom: "18%", right: "3%", size: 15, color: "plum", opacity: 0.5, delay: "-4.2s" },
+    { top: "50%", left: "16%", size: 6, color: "plum", opacity: 0.4, delay: "-5.5s" },
+    { top: "34%", right: "20%", size: 6, color: "teal", opacity: 0.4, delay: "-3.7s" },
+    { bottom: "8%", right: "30%", size: 7, color: "lavender", opacity: 0.4, delay: "-6.4s" },
   ],
 };
 

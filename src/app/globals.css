@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette: navy, plum, amber, warm ivory */
+  /* Palette: navy, plum, teal, cool ivory */
   --color-navy-950: #061530;
   --color-navy-900: #0a1f44;
   --color-navy-800: #112a55;
   --color-navy-700: #1b3768;
 
   --color-cloud-50: #ffffff;
-  --color-cloud-100: #fbf7f2;
-  --color-cloud-200: #f4ece1;
+  --color-cloud-100: #f6f5fb;
+  --color-cloud-200: #ecebf7;
 
   --color-blue-600: #5a34c9;
   --color-blue-500: #6d46e8;
@@ -21,10 +21,10 @@
 
   --color-blue-700: #45219e;
 
-  --color-gold-600: #b45309;
-  --color-gold-500: #e08a1e;
-  --color-gold-400: #f2b45c;
-  --color-gold-100: #fdf1de;
+  --color-gold-600: #0f766e;
+  --color-gold-500: #14b8a6;
+  --color-gold-400: #5eead4;
+  --color-gold-100: #ccfbf1;
 
   --color-violet-500: #6c4cf1;
   --color-violet-100: #efebfe;
@@ -32,9 +32,9 @@
   --color-steel-400: #9db0cd;
   --color-steel-300: #c3d0e6;
 
-  --color-line: #ebe2d6;
+  --color-line: #e3e1ef;
   --color-ink: #141326;
-  --color-muted: #615a66;
+  --color-muted: #615d70;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial,
     sans-serif;
@@ -147,8 +147,8 @@ body {
   gap: 0.4rem;
   padding: 0.34rem 0.72rem;
   border-radius: 999px;
-  border: 1px solid rgba(224, 138, 30, 0.22);
-  background: rgba(224, 138, 30, 0.09);
+  border: 1px solid rgba(109, 70, 232, 0.22);
+  background: rgba(109, 70, 232, 0.08);
   font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 600;
@@ -296,7 +296,7 @@ body {
   padding: 0.36rem 0.7rem;
   border: 1px solid var(--color-line);
   border-radius: 999px;
-  background: #fbf7f2;
+  background: #f6f5fb;
   font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 500;
@@ -555,7 +555,7 @@ main img {
   content: "";
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(224, 138, 30, 0.28);
+  border: 1px solid rgba(20, 184, 166, 0.30);
   border-radius: inherit;
   pointer-events: none;
 }
@@ -839,7 +839,7 @@ main img {
 }
 .star-layer--1 {
   background-image:
-    radial-gradient(1.4px 1.4px at 24px 36px, rgba(224, 138, 30, 0.30), transparent 60%),
+    radial-gradient(1.4px 1.4px at 24px 36px, rgba(20, 184, 166, 0.32), transparent 60%),
     radial-gradient(1.2px 1.2px at 128px 92px, rgba(108, 76, 241, 0.22), transparent 60%),
     radial-gradient(1px 1px at 76px 180px, rgba(109, 70, 232, 0.20), transparent 60%);
   background-size: 220px 220px;
@@ -847,7 +847,7 @@ main img {
 }
 .star-layer--2 {
   background-image:
-    radial-gradient(1.8px 1.8px at 60px 60px, rgba(224, 138, 30, 0.28), transparent 60%),
+    radial-gradient(1.8px 1.8px at 60px 60px, rgba(20, 184, 166, 0.30), transparent 60%),
     radial-gradient(1.4px 1.4px at 190px 150px, rgba(108, 76, 241, 0.16), transparent 60%);
   background-size: 320px 320px;
   animation: star-drift 140s linear infinite reverse;
@@ -905,7 +905,13 @@ main img {
 h1,
 h2,
 h3 {
-  text-shadow: 0 18px 42px rgba(20, 19, 38, 0.2), 0 2px 2px rgba(20, 19, 38, 0.06);
+  text-shadow: 0 3px 6px rgba(20, 19, 38, 0.12), 0 8px 16px rgba(20, 19, 38, 0.08);
+}
+
+.display,
+.display-sm,
+.h2 {
+  text-shadow: 0 4px 8px rgba(20, 19, 38, 0.16), 0 12px 24px rgba(20, 19, 38, 0.1);
 }
 
 .display,
@@ -946,7 +952,7 @@ h3 {
   height: 0.36em;
   opacity: 0.7;
   animation-delay: -3.5s;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23e08a1e' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%2314b8a6' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
 }
 
 .display::before,
@@ -956,7 +962,7 @@ h3 {
   width: 0.3em;
   height: 0.3em;
   opacity: 0.6;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23e08a1e' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%2314b8a6' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
 }
 
 .display::after,
@@ -967,6 +973,36 @@ h3 {
   height: 0.24em;
   opacity: 0.55;
   animation-delay: -4.2s;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23e0577a' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+}
+
+.h3::before,
+.h3::after {
+  content: "";
+  position: absolute;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+  animation: sparkle-twinkle 9s ease-in-out infinite;
+}
+
+.h3::before {
+  top: -0.32em;
+  right: -0.36em;
+  width: 0.3em;
+  height: 0.3em;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%2314b8a6' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+}
+
+.h3::after {
+  left: -0.32em;
+  bottom: 0.02em;
+  width: 0.18em;
+  height: 0.18em;
+  opacity: 0.45;
+  animation-delay: -4.8s;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23e0577a' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
 }
 

@@ -1,4 +1,5 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
+import { Sparkles } from "@/components/site/Sparkles";
 import Image from "next/image";
 
 type Cert = { name: string; logo: string; line: string; type?: "badge" | "logo"; blend?: boolean };
@@ -73,7 +74,8 @@ const certs: Cert[] = [
 
 export function Recognition() {
   return (
-    <section className="bg-white py-16 md:py-24">
+    <section className="relative overflow-hidden bg-white py-16 md:py-24">
+      <Sparkles variant="section" />
       <div className="shell">
         <div className="reveal mx-auto max-w-2xl text-center">
           <Eyebrow>Recognition</Eyebrow>

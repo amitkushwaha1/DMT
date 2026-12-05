@@ -1,4 +1,5 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
+import { Sparkles } from "@/components/site/Sparkles";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
@@ -41,6 +42,7 @@ const steps = [
 export function AiPlatformsSection() {
   return (
     <section className="relative overflow-hidden bg-cloud-100 py-16 md:py-24">
+      <Sparkles variant="section" />
       <div className="hairline-grid-light absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="shell relative grid gap-12 lg:grid-cols-[1fr_1.02fr] lg:items-center lg:gap-16">
         {/* left */}

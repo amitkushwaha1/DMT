@@ -1,6 +1,7 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { Sparkles } from "@/components/site/Sparkles";
 
 export function CtaBand({
   eyebrow = "Next step",
@@ -19,8 +20,9 @@ export function CtaBand({
 }) {
   return (
     <section className="shell pb-16 md:pb-24">
-      <div className="reveal relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(180deg,#f6f9ff_0%,#ffffff_58%,#f4f8ff_100%)] px-6 py-14 text-center md:px-14 md:py-20">
+      <div className="reveal relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(150deg,#f7f4ff_0%,#ffffff_52%,#effcf8_100%)] px-6 py-14 text-center md:px-14 md:py-20">
         <div className="hairline-grid-light absolute inset-0 opacity-60" aria-hidden="true" />
+        <Sparkles variant="cta" />
         <div
           className="pointer-events-none absolute -left-28 -top-28 h-[300px] w-[300px] rounded-full bg-blue-300/25 blur-[90px]"
           aria-hidden="true"

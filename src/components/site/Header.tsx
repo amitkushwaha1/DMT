@@ -186,7 +186,7 @@ export function Header() {
             <span className="h-3 w-px bg-line" />
             <Link
               href="/contact"
-              className="inline-flex h-6 items-center gap-1 rounded-full bg-[#F5A623] px-2.5 text-[0.68rem] font-semibold text-navy-900 transition-colors hover:bg-[#FFBE4D]"
+              className="inline-flex h-6 items-center gap-1 rounded-full bg-[#14b8a6] px-2.5 text-[0.68rem] font-semibold text-navy-900 transition-colors hover:bg-[#2dd4bf]"
             >
               Contact us
               <Icon name="arrow-right" size={10} />
@@ -207,7 +207,7 @@ export function Header() {
             <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
               <Link
                 href="/"
-                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white transition-colors hover:text-[#F5B942]"
+                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white transition-colors hover:text-[#5eead4]"
               >
                 Home
               </Link>
@@ -227,7 +227,7 @@ export function Header() {
                     onMouseEnter={() => openMenu(name)}
                     onClick={() => setOpen(isOpen ? null : name)}
                     aria-expanded={isOpen}
-                    className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white transition-colors hover:text-[#F5B942]"
+                    className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white transition-colors hover:text-[#5eead4]"
                   >
                     {name}
                     {caret(name)}
@@ -240,7 +240,7 @@ export function Header() {
                   type="button"
                   onClick={() => setOpen(open === "Pricing" ? null : "Pricing")}
                   aria-expanded={open === "Pricing"}
-                  className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white transition-colors hover:text-[#F5B942]"
+                  className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white transition-colors hover:text-[#5eead4]"
                 >
                   Pricing
                   {caret("Pricing")}
@@ -248,7 +248,7 @@ export function Header() {
               </div>
               <Link
                 href="/blog"
-                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white transition-colors hover:text-[#F5B942]"
+                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white transition-colors hover:text-[#5eead4]"
               >
                 Blogs
               </Link>
@@ -257,7 +257,7 @@ export function Header() {
             <div className="flex items-center gap-2">
               <Link
                 href="/contact"
-                className="inline-flex h-9 items-center justify-center rounded bg-[#F5A623] px-3 text-[0.74rem] font-semibold text-navy-900 transition-colors hover:bg-[#FFBE4D] sm:h-10 sm:px-4 sm:text-[0.8rem]"
+                className="inline-flex h-9 items-center justify-center rounded bg-[#14b8a6] px-3 text-[0.74rem] font-semibold text-navy-900 transition-colors hover:bg-[#2dd4bf] sm:h-10 sm:px-4 sm:text-[0.8rem]"
               >
                 Contact Us
               </Link>
@@ -420,7 +420,7 @@ export function Header() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded bg-[#F5A623] text-[0.9rem] font-semibold text-navy-900"
+              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded bg-[#14b8a6] text-[0.9rem] font-semibold text-navy-900"
             >
               Contact Us
               <Icon name="arrow-right" size={16} />
