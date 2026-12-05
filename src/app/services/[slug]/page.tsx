@@ -2,7 +2,8 @@ import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Icon } from "@/components/Icon";
+import { Icon, type IconName } from "@/components/Icon";
+import { AiHeroVisual } from "@/components/site/AiHeroVisual";
 import { Accordion } from "@/components/site/Accordion";
 import { CtaBand } from "@/components/site/CtaBand";
 
@@ -113,40 +114,25 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             </div>
           </div>
 
-          <aside className="reveal self-start lg:mt-4" data-delay="100">
-            <div className="relative overflow-hidden rounded-lg bg-navy-900 p-6 text-white">
-              <div className="dot-grid absolute inset-0 opacity-25" aria-hidden="true" />
-              <div className="relative">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center border border-gold-500/40 text-gold-400">
-                    <Icon name={service.icon as never} size={17} />
-                  </span>
-                  <p className="font-mono text-[0.6rem] tracking-[0.14em] text-steel-400 uppercase">
-                    At a glance
-                  </p>
+          <aside className="reveal self-start lg:mt-2" data-delay="100">
+            <AiHeroVisual seed={service.slug} icon={service.icon as IconName} />
+            <dl className="mt-1 grid grid-cols-3 gap-2">
+              {[
+                { value: "1 strategist", label: "Named owner on your account" },
+                { value: "90 days", label: "Initial term, then monthly" },
+                { value: "Monthly", label: "Written review and dashboard" },
+              ].map((h) => (
+                <div
+                  key={h.label}
+                  className="rounded-xl border border-line bg-white/85 px-2.5 py-3 text-center shadow-[var(--shadow-soft)]"
+                >
+                  <dt className="text-[0.92rem] font-bold leading-tight tracking-[-0.02em] text-navy-900">
+                    {h.value}
+                  </dt>
+                  <dd className="mt-1 text-[0.6rem] leading-snug text-muted">{h.label}</dd>
                 </div>
-
-                <dl className="mt-6 space-y-4">
-                  {[
-                    { value: "1 strategist", label: "Named owner on your account" },
-                    { value: "90 days", label: "Initial term, then monthly" },
-                    { value: "Monthly", label: "Written review and dashboard" },
-                  ].map((h) => (
-                    <div key={h.label} className="border-b border-white/10 pb-4 last:border-0 last:pb-0">
-                      <dt className="text-[1.35rem] font-bold leading-none tracking-[-0.03em]">
-                        {h.value}
-                      </dt>
-                      <dd className="mt-1.5 text-[0.76rem] leading-snug text-steel-300">{h.label}</dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <p className="mt-5 text-[0.72rem] leading-relaxed text-steel-400">
-                  Every engagement starts with a baseline, so improvement is measured against your
-                  own numbers — not an industry average.
-                </p>
-              </div>
-            </div>
+              ))}
+            </dl>
           </aside>
         </div>
       </section>

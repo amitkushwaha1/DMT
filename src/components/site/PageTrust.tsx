@@ -50,7 +50,7 @@ export function PageTrust({ updated = "December 2026" }: { updated?: string }) {
             <ul className="mt-3 space-y-1.5">
               {checks.map((c) => (
                 <li key={c} className="flex items-start gap-2 text-[0.8rem] text-muted">
-                  <Icon name="check" size={12} className="mt-[3px] shrink-0 text-emerald-600" />
+                  <Icon name="check" size={12} className="mt-[3px] shrink-0 text-gold-600" />
                   {c}
                 </li>
               ))}

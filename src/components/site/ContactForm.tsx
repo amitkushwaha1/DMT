@@ -81,7 +81,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   if (state === "sent") {
     return (
       <div className="rounded-3xl border border-line bg-white p-7 shadow-[var(--shadow-soft)] sm:p-9">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-gold-600">
           <Icon name="check" size={24} />
         </span>
         <h3 className="mt-5 text-xl font-semibold tracking-tight text-navy-900">

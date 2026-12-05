@@ -70,7 +70,7 @@ export function AuditFormCard() {
   if (status === "sent") {
     return (
       <div className="rounded-3xl border border-line bg-white p-7 text-center shadow-[0_40px_90px_-55px_rgba(10,31,68,0.55)]">
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-gold-600">
           <Icon name="check" size={22} />
         </span>
         <p className="mt-4 text-[1.05rem] font-semibold text-navy-900">Request received</p>

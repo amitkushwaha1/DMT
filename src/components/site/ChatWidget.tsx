@@ -452,7 +452,7 @@ export function ChatWidget() {
               <div>
                 <p className="text-[0.86rem] font-semibold leading-tight">Digimark Assistant</p>
                 <p className="flex items-center gap-1.5 text-[0.66rem] text-blue-200">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
                   Online · replies instantly
                 </p>
               </div>

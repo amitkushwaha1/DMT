@@ -313,7 +313,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
               {["Senior team, no juniors", "Fixed monthly pricing", "Reporting you can defend"].map(
                 (item) => (
                   <p key={item} className="flex items-center gap-2 text-[0.76rem] text-muted">
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-gold-100 text-gold-600">
                       <Icon name="check" size={10} />
                     </span>
                     {item}
@@ -705,7 +705,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {monthly.map((m) => (
                 <li key={m} className="flex items-start gap-2 text-[0.83rem] text-[#33425c]">
-                  <Icon name="check" size={13} className="mt-[3px] shrink-0 text-emerald-600" />
+                  <Icon name="check" size={13} className="mt-[3px] shrink-0 text-gold-600" />
                   {m}
                 </li>
               ))}
@@ -766,7 +766,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                         name={col.featured ? "check" : "minus"}
                         size={12}
                         className={
-                          col.featured ? "mt-[3px] shrink-0 text-emerald-400" : "mt-[3px] shrink-0 text-muted"
+                          col.featured ? "mt-[3px] shrink-0 text-gold-400" : "mt-[3px] shrink-0 text-muted"
                         }
                       />
                       {row}

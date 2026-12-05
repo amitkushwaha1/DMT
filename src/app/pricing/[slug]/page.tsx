@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/site/PageHero";
+import { AiHeroVisual } from "@/components/site/AiHeroVisual";
 import { Accordion } from "@/components/site/Accordion";
 import { CtaBand } from "@/components/site/CtaBand";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -56,7 +57,27 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
         title={page.heroTitle}
         lead={page.heroLead}
         crumbs={[{ label: "Pricing", href: "/pricing" }, { label: page.metaTitle }]}
+        visual={
+          <AiHeroVisual
+            seed={`pricing-${page.slug}`}
+            icon={
+              page.slug === "seo"
+                ? "search"
+                : page.slug === "ppc"
+                  ? "target"
+                  : page.slug === "social-media"
+                    ? "share"
+                    : page.slug === "web-development"
+                      ? "code"
+                      : "bolt"
+            }
+          />
+        }
       >
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3.5 py-1.5 text-[0.72rem] font-semibold text-navy-900">
+          Plans from {page.plans[0]?.price}
+          <span className="font-normal text-muted">{page.plans[0]?.cadence}</span>
+        </div>
         <div className="flex flex-wrap gap-3">
           <Link href="#plans" className="btn btn-primary">
             View plans
@@ -73,7 +94,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
           <div className="shell grid gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
             {page.highlights.map((h) => (
               <p key={h} className="flex items-center gap-2 text-[0.85rem] text-[#33425c]">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-100 text-gold-600">
                   <Icon name="check" size={11} />
                 </span>
                 {h}
@@ -133,7 +154,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                       className="flex items-start justify-between gap-3 border-b border-line/60 pb-2 text-[0.82rem] last:border-0"
                     >
                       <span className="flex items-start gap-2 text-[#33425c]">
-                        <Icon name="check" size={12} className="mt-1 shrink-0 text-emerald-600" />
+                        <Icon name="check" size={12} className="mt-1 shrink-0 text-gold-600" />
                         {f.label}
                       </span>
                       {f.value && (
@@ -248,7 +269,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                           key={row.label}
                           className="flex items-start gap-2 text-[0.81rem] text-[#33425c]"
                         >
-                          <Icon name="check" size={12} className="mt-1 shrink-0 text-emerald-600" />
+                          <Icon name="check" size={12} className="mt-1 shrink-0 text-gold-600" />
                           {row.label}
                         </li>
                       ))}

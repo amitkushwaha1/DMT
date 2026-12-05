@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SubPage } from "@/components/site/SubPage";
+import type { IconName } from "@/components/Icon";
 import { whiteLabelBySlug, whiteLabelPages } from "@/lib/whiteLabel";
 import { whiteLabelPath } from "@/lib/paths";
 
 type Params = { slug: string };
+
+const heroArt: Record<string, IconName> = {
+  seo: "search",
+  ppc: "target",
+  "social-media": "share",
+  "digital-marketing": "compass",
+  "link-building": "link",
+  "guest-posts": "pen",
+  "web-development": "code",
+  "virtual-assistant": "users",
+  "ai-services": "sparkles",
+};
 
 export const instant = false;
 
@@ -37,6 +50,7 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
       primary={{ label: "Request partner pricing", href: "/contact" }}
       facts={page.facts}
       intro={page.intro}
+      heroArt={{ seed: `wl-${page.slug}`, icon: heroArt[page.slug] ?? "share" }}
       features={page.features}
       featuresHeading={{
         eyebrow: "Deliverables",
@@ -45,7 +59,7 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
       }}
       steps={[
         { title: "Send the brief", body: "Share the client context, scope and timeline. A short call is enough if the brief is still forming." },
-        { title: "Scope in 48 hours", body: "You get a delivery plan, pod structure and fixed pricing — no open-ended hours." },
+        { title: "Scope in 48 hours", body: "You get a delivery plan, pod structure and fixed pricing - no open-ended hours." },
         { title: "Deliver under your brand", body: "Named specialists execute, QA and report as your team." },
         { title: "Review monthly", body: "Performance and workload reviewed alongside your account plan." },
       ]}

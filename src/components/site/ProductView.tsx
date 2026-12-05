@@ -1,5 +1,13 @@
 import { SubPage } from "@/components/site/SubPage";
+import type { IconName } from "@/components/Icon";
 import type { ProductPage } from "@/lib/products";
+
+const heroArt: Record<string, IconName> = {
+  "ai-marketing": "bolt",
+  "ai-receptionist": "chat",
+  "signal-ai-system": "gauge",
+  "geo-aeo-services": "sparkles",
+};
 
 export function ProductView({
   product,
@@ -8,24 +16,6 @@ export function ProductView({
   product: ProductPage;
   children?: React.ReactNode;
 }) {
-  const images: Record<string, { src: string; alt: string; caption?: string }> = {
-    "ai-marketing": {
-      src: "/images/workspace.jpg",
-      alt: "Strategist reviewing marketing performance on a laptop",
-      caption: "The response system is built around the tools your team already uses.",
-    },
-    "geo-aeo-services": {
-      src: "/images/tech.jpg",
-      alt: "Server infrastructure representing AI retrieval systems",
-      caption: "Answer engines read, reconcile and cite — the work is making that easy.",
-    },
-    "signal-ai-system": {
-      src: "/images/tech.jpg",
-      alt: "Infrastructure visual representing the Signal data layer",
-      caption: "One workspace for rankings, citations, content and pipeline.",
-    },
-  };
-
   return (
     <SubPage
       eyebrow={product.eyebrow}
@@ -42,7 +32,7 @@ export function ProductView({
       stepsHeading={product.stepsHeading}
       faqs={product.faqs}
       related={product.related}
-      image={images[product.slug]}
+      heroArt={{ seed: product.slug, icon: heroArt[product.slug] ?? "sparkles" }}
       cta={{
         title: "See it working on your own numbers.",
         body: "We will map the current setup, show you where leads or citations are being lost, and scope the fix.",

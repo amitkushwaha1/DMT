@@ -2,6 +2,7 @@ import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
+import { AiHeroVisual } from "@/components/site/AiHeroVisual";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Accordion } from "@/components/site/Accordion";
 import { PricingTable } from "@/components/site/PricingTable";
@@ -33,7 +34,12 @@ export default function PricingPage() {
         lead="Every engagement is quoted in writing before kickoff. No open-ended hours, no percentage of ad spend, and no line item you did not approve."
         crumbs={[{ label: "Pricing" }]}
         meta="Retainers · Projects · White label"
+        visual={<AiHeroVisual seed="pricing" icon="tag" />}
       >
+        <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3.5 py-1.5 text-[0.72rem] font-semibold text-navy-900">
+          Retainers from {plans[0]?.price}
+          <span className="font-normal text-muted">per month</span>
+        </p>
         <Link href="/contact" className="btn btn-primary">
           Request a proposal
           <Icon name="arrow-right" size={15} />

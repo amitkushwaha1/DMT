@@ -1,8 +1,8 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { PageHero } from "@/components/site/PageHero";
+import { AiHeroVisual } from "@/components/site/AiHeroVisual";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
@@ -80,6 +80,7 @@ export default function ServicesPage() {
         }
         lead="Search, demand and build are not separate problems. We plan them together so content, technical work, paid media and web changes reinforce each other instead of competing for credit."
         crumbs={[{ label: "Services" }]}
+        visual={<AiHeroVisual seed="services" icon="layers" />}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/contact" className="btn btn-primary">
@@ -92,29 +93,7 @@ export default function ServicesPage() {
         </div>
       </PageHero>
 
-      <section className="bg-white pt-9">
-        <div className="shell">
-          <div className="relative overflow-hidden rounded-3xl border border-line">
-            <Image
-              src="/images/workspace.jpg"
-              alt="Strategist reviewing search and AI visibility performance"
-              width={1600}
-              height={700}
-              className="h-[220px] w-full object-cover sm:h-[300px]"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-navy-900/80 via-navy-900/30 to-transparent" />
-            <div className="absolute inset-y-0 left-0 flex max-w-md flex-col justify-center p-6 sm:p-10">
-              <p className="font-mono text-[0.56rem] tracking-[0.16em] text-blue-200 uppercase">
-                One senior team
-              </p>
-              <p className="mt-2 text-[1.1rem] font-semibold leading-snug text-white sm:text-[1.3rem]">
-                Strategy, content and engineering working on the same roadmap.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      
 
       {/* service groups */}
       <section className="shell py-16 md:py-20">

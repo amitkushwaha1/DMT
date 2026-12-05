@@ -71,7 +71,7 @@ export function AiSeoCard() {
             <span className="flex items-center gap-1 text-[0.52rem] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
               AI citations
-              <Icon name="arrow-up" size={8} className="text-emerald-600" />
+              <Icon name="arrow-up" size={8} className="text-gold-600" />
             </span>
           </div>
         </div>

@@ -105,7 +105,7 @@ export default function IndustriesPage() {
                 </ul>
 
                 <div className="flex items-center justify-between gap-4 md:flex-col md:items-end">
-                  <span className="rounded-sm bg-emerald-50 px-2.5 py-1.5 text-center font-mono text-[0.62rem] leading-tight tracking-[0.04em] text-emerald-700">
+                  <span className="rounded-sm bg-gold-100 px-2.5 py-1.5 text-center font-mono text-[0.62rem] leading-tight tracking-[0.04em] text-gold-600">
                     {ind.proof}
                   </span>
                   <Link

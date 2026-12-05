@@ -33,7 +33,7 @@ export function NewsletterForm() {
 
   if (status === "sent") {
     return (
-      <p className="flex items-center gap-2 text-[0.85rem] text-emerald-600">
+      <p className="flex items-center gap-2 text-[0.85rem] text-gold-600">
         <Icon name="check" size={14} /> You are subscribed.
       </p>
     );

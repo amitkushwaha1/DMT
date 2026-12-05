@@ -21,7 +21,7 @@ export function CityHeroScene({ city }: { city: string }) {
                 <p className="font-mono text-[0.46rem] uppercase tracking-[0.14em] text-muted">
                   Organic
                 </p>
-                <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 font-mono text-[0.44rem] font-semibold text-emerald-700">
+                <span className="rounded-full bg-gold-100 px-1.5 py-0.5 font-mono text-[0.44rem] font-semibold text-gold-600">
                   #1
                 </span>
               </div>

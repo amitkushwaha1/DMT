@@ -12,6 +12,7 @@ export function PageHero({
   crumbs,
   children,
   meta,
+  visual,
 }: {
   eyebrow: string;
   title: React.ReactNode;
@@ -19,6 +20,7 @@ export function PageHero({
   crumbs?: { label: string; href?: string }[];
   children?: React.ReactNode;
   meta?: string;
+  visual?: React.ReactNode;
 }) {
   const breadcrumbSchema = crumbs?.length
     ? {
@@ -47,24 +49,41 @@ export function PageHero({
       />
 
       <div className="shell relative py-10 md:py-14">
-        <div className="grid gap-8 lg:grid-cols-[1.22fr_0.78fr] lg:items-end lg:gap-16">
-          <div>
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 className="display mt-5 text-navy-900">{title}</h1>
-            {meta && (
-              <p className="mt-6 font-mono text-[0.56rem] tracking-[0.14em] text-muted uppercase">
-                {meta}
-              </p>
+        {visual ? (
+          <div className="grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12">
+            <div>
+              <Eyebrow>{eyebrow}</Eyebrow>
+              <h1 className="display mt-5 text-navy-900">{title}</h1>
+              {meta && (
+                <p className="mt-6 font-mono text-[0.56rem] tracking-[0.14em] text-muted uppercase">
+                  {meta}
+                </p>
+              )}
+              {lead && <p className="lead mt-5 max-w-xl">{lead}</p>}
+              {children && <div className="mt-7">{children}</div>}
+            </div>
+            <div className="reveal relative">{visual}</div>
+          </div>
+        ) : (
+          <div className="grid gap-8 lg:grid-cols-[1.22fr_0.78fr] lg:items-end lg:gap-16">
+            <div>
+              <Eyebrow>{eyebrow}</Eyebrow>
+              <h1 className="display mt-5 text-navy-900">{title}</h1>
+              {meta && (
+                <p className="mt-6 font-mono text-[0.56rem] tracking-[0.14em] text-muted uppercase">
+                  {meta}
+                </p>
+              )}
+            </div>
+
+            {(lead || children) && (
+              <div className="lg:pb-2">
+                {lead && <p className="lead">{lead}</p>}
+                {children && <div className="mt-6">{children}</div>}
+              </div>
             )}
           </div>
-
-          {(lead || children) && (
-            <div className="lg:pb-2">
-              {lead && <p className="lead">{lead}</p>}
-              {children && <div className="mt-6">{children}</div>}
-            </div>
-          )}
-        </div>
+        )}
       </div>
     </section>
       {breadcrumbSchema && <JsonLd data={breadcrumbSchema} />}

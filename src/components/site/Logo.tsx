@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export function Logo({ variant = "light" }: { variant?: "light" | "dark" }) {
   const ink = variant === "light" ? "#0A1F44" : "#FFFFFF";
-  const sub = variant === "light" ? "#0f766e" : "#5eead4";
+  const sub = variant === "light" ? "#B45309" : "#F2B45C";
 
   return (
     <Link href="/" aria-label={`${site.name} — home`} className="flex shrink-0 items-center gap-2.5">
@@ -14,7 +14,7 @@ export function Logo({ variant = "light" }: { variant?: "light" | "dark" }) {
             fillRule="evenodd"
             d="M4 6H22A42 42 0 0 1 22 90H4Z M22 24A24 24 0 0 1 22 72Z"
           />
-          <path fill="#5eead4" d="M63.4 6.6L58.9 20.4L49.6 11.1Z" />
+          <path fill="#E8A33D" d="M63.4 6.6L58.9 20.4L49.6 11.1Z" />
         </g>
       </svg>
       <span className="flex flex-col justify-center">

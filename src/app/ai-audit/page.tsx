@@ -223,7 +223,7 @@ export default function AiAuditPage() {
       <section className="shell py-16 md:py-20">
         <div className="grid gap-5 md:grid-cols-2">
           <div className="reveal rounded-lg border border-line bg-white p-7">
-            <span className="flex h-10 w-10 items-center justify-center rounded bg-emerald-50 text-emerald-600">
+            <span className="flex h-10 w-10 items-center justify-center rounded bg-gold-100 text-gold-600">
               <Icon name="check" size={19} />
             </span>
             <h3 className="h3 mt-4 text-navy-900">Worth doing if</h3>
@@ -235,7 +235,7 @@ export default function AiAuditPage() {
                 "You sell a considered purchase, not an impulse buy",
               ].map((i) => (
                 <li key={i} className="flex items-start gap-2.5 text-[0.86rem] text-[#33425c]">
-                  <Icon name="check" size={14} className="mt-0.5 shrink-0 text-emerald-600" />
+                  <Icon name="check" size={14} className="mt-0.5 shrink-0 text-gold-600" />
                   {i}
                 </li>
               ))}

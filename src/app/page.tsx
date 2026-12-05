@@ -143,13 +143,13 @@ export default function HomePage() {
 
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.8rem] text-muted">
               <span className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-100 text-gold-600">
                   <Icon name="check" size={11} />
                 </span>
                 Reply within one business day
               </span>
               <span className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-100 text-gold-600">
                   <Icon name="check" size={11} />
                 </span>
                 90-day initial term
