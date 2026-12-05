@@ -147,6 +147,20 @@ const nextConfig = {
       })),
     ];
   },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "Link",
+            value:
+              '</llms.txt>; rel="llms"; type="text/plain", </api/markdown>; rel="alternate"; type="text/markdown"',
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

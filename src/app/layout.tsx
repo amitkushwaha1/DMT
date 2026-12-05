@@ -4,7 +4,6 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ScrollReveal } from "@/components/site/ScrollReveal";
 import { ChatWidgetLoader } from "@/components/site/ChatWidgetLoader";
-import { WebMCP } from "@/components/site/WebMCP";
 import { PREVIEW_MODE } from "@/lib/preview";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -106,6 +105,56 @@ const websiteSchema = {
   publisher: { "@id": `${site.url}/#organization` },
 };
 
+const webmcpScript = `
+(function () {
+  function register() {
+    var mc = navigator.modelContext || document.modelContext;
+    if (!mc || typeof mc.registerTool !== "function" || window.__dgMcp) return;
+    window.__dgMcp = true;
+    function call(name) {
+      return fetch("/api/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0", id: 1, method: "tools/call",
+          params: { name: name, arguments: {} }
+        })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        var t = j && j.result && j.result.content && j.result.content[0] && j.result.content[0].text;
+        return t || JSON.stringify(j);
+      });
+    }
+    var tools = [
+      { name: "get_services", description: "List every digital marketing service Digimark Technologies offers, with its public URL and a one-line summary." },
+      { name: "get_pricing", description: "Return Digimark's exact published prices for SEO, PPC, social media, web development and mobile app plans." },
+      { name: "get_company", description: "Return Digimark's company profile, contact email and phone numbers, and the contact page URL." },
+      { name: "get_locations", description: "List the cities Digimark serves with region and the matching city landing page." },
+      { name: "get_industries", description: "List the industries Digimark has dedicated search and AI-answer playbooks for." },
+      { name: "open_contact_page", description: "Navigate the user to the Digimark contact page so they can book a strategy call or send a project brief." }
+    ];
+    var pending = tools.map(function (tool) {
+      var execute = tool.name === "open_contact_page"
+        ? function () { window.location.href = "/contact"; return Promise.resolve("Navigated to /contact"); }
+        : function () { return call(tool.name); };
+      try {
+        return Promise.resolve(mc.registerTool({
+          name: tool.name,
+          description: tool.description,
+          inputSchema: { type: "object", properties: {}, additionalProperties: false },
+          annotations: { readOnlyHint: tool.name !== "open_contact_page" },
+          execute: execute
+        }));
+      } catch (e) {
+        return Promise.resolve();
+      }
+    });
+    if (typeof mc.waitForToolsUntil === "function") mc.waitForToolsUntil(Promise.allSettled(pending));
+  }
+  if (document.readyState === "complete") register();
+  else window.addEventListener("load", register, { once: true });
+})();
+`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={bodyFont.variable} data-scroll-behavior="smooth">
@@ -138,7 +187,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <ChatWidgetLoader />
         <ScrollReveal />
-        <WebMCP />
+        <script data-webmcp dangerouslySetInnerHTML={{ __html: webmcpScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}

@@ -31,7 +31,7 @@ export async function GET(
 
   let html = await response.text();
   html = html.replace(
-    /<script(?![^>]*type=["']application\/ld\+json["'])[^>]*>[\s\S]*?<\/script>/gi,
+    /<script(?![^>]*(?:application\/ld\+json|data-webmcp))[^>]*>[\s\S]*?<\/script>/gi,
     "",
   );
   html = html.replace(/<link[^>]+rel=["']preload["'][^>]+as=["']script["'][^>]*>/gi, "");
