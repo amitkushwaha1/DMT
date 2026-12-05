@@ -280,7 +280,7 @@ function blogMarkdown() {
  * Resolve a pathname to a Markdown representation for agents.
  * Unknown paths still get a useful site summary, never HTML.
  */
-export function markdownForPath(rawPath: string): string {
+export function markdownForPath(rawPath: string): string | null {
   const path = decodeURIComponent(rawPath.split("?")[0]).replace(/\/+$/, "") || "/";
 
   if (path === "/") return homeMarkdown();
@@ -404,20 +404,5 @@ export function markdownForPath(rawPath: string): string {
     ].join("\n");
   }
 
-  return [
-    `# ${site.name}`,
-    `> ${site.description}`,
-    "",
-    `The page you requested (${path}) is part of the Digimark website. Here is the site overview instead.`,
-    "",
-    servicesList(),
-    "",
-    "## Key pages",
-    `- Pricing: ${site.url}/pricing`,
-    `- Service areas: ${site.url}/locations`,
-    `- About: ${site.url}/about-us`,
-    `- Contact: ${site.url}/contact`,
-    "",
-    footer(),
-  ].join("\n");
+  return null;
 }

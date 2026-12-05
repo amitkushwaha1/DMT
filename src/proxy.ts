@@ -1,5 +1,50 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { servicesBySlug } from "@/lib/services";
+import { planPages } from "@/lib/planPages";
+import { whiteLabelBySlug } from "@/lib/whiteLabel";
+import { industryPageBySlug } from "@/lib/industryPages";
+import { areaBySlug } from "@/lib/areas";
+import { hireBySlug } from "@/lib/hire";
+import { posts } from "@/lib/content";
+
+const postSlugs = new Set(posts.map((post) => post.slug));
+
+function notFoundPage() {
+  return new NextResponse(
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Digimark Technologies</title></head><body style="font-family:system-ui,sans-serif;background:#0a1f44;color:#fff;margin:0;display:grid;min-height:100vh;place-items:center;text-align:center;padding:2rem"><div><p style="letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;color:#c9b8fb">Error 404</p><h1 style="font-size:clamp(2rem,5vw,3.4rem);margin:.6rem 0">This page did not make the index</h1><p style="max-width:38rem;color:#c3d0e6;line-height:1.6">The link is broken, the page moved, or it never existed.</p><p style="margin-top:1.5rem"><a href="/" style="color:#F5B942;font-weight:600">Back to home</a></div></body></html>`,
+    {
+      status: 404,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "X-Robots-Tag": "noindex",
+      },
+    },
+  );
+}
+
+function isKnownSlug(prefix: string, slug: string): boolean | null {
+  switch (prefix) {
+    case "services":
+      return Boolean(servicesBySlug[slug]);
+    case "pricing":
+      return Boolean(planPages[slug]);
+    case "white-label":
+      return Boolean(whiteLabelBySlug[slug]);
+    case "industries":
+      return Boolean(industryPageBySlug[slug]);
+    case "locations":
+    case "areas":
+      return Boolean(areaBySlug[slug]);
+    case "hire":
+      return Boolean(hireBySlug[slug]);
+    case "blog":
+      return postSlugs.has(slug);
+    default:
+      return null;
+  }
+}
 
 const MARKDOWN_SKIP = [
   "/api/",
@@ -32,6 +77,11 @@ export function proxy(request: NextRequest) {
   }
 
   const { pathname } = request.nextUrl;
+  const segments = pathname.split("/").filter(Boolean);
+  if (segments.length === 2 && isKnownSlug(segments[0], segments[1]) === false) {
+    return notFoundPage();
+  }
+
   const accept = request.headers.get("accept") ?? "";
   const userAgent = request.headers.get("user-agent") ?? "";
   const isPlainHtml = accept.includes("text/html") || accept === "*/*";

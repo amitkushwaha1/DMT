@@ -65,6 +65,34 @@ export function Footer() {
               </a>
             </div>
 
+            <form
+              action="/api/newsletter"
+              method="post"
+              className="mt-5 flex gap-2"
+              {...({
+                toolname: "newsletter_signup",
+                tooldescription:
+                  "Subscribe an email address to the Digimark newsletter for SEO and AI search insights.",
+              } as Record<string, string>)}
+            >
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder="Email for insights"
+                className="h-9 min-w-0 flex-1 rounded border border-white/15 bg-white/[0.06] px-2.5 text-[0.76rem] text-white outline-none placeholder:text-[#C3D0E6]/60 focus:border-[#F5B942]"
+              />
+              <button
+                type="submit"
+                className="h-9 shrink-0 rounded bg-[#F5A623] px-3 text-[0.72rem] font-semibold text-navy-900 transition-colors hover:bg-[#FFBE4D]"
+              >
+                Subscribe
+              </button>
+            </form>
+            <p className="mt-1.5 text-[0.66rem] text-[#C3D0E6]/80">
+              One short email a month. Unsubscribe anytime.
+            </p>
+
             <div className="mt-5 rounded-lg border border-white/12 bg-white/[0.06] p-4">
               <p className="text-[0.82rem] font-medium leading-snug text-white">
                 Grow faster with Digimark&apos;s SEO services

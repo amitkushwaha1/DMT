@@ -36,12 +36,16 @@ export async function GET(
   );
   html = html.replace(/<link[^>]+rel=["']preload["'][^>]+as=["']script["'][^>]*>/gi, "");
 
-  cache.set(pathname, { html, at: Date.now() });
-  return respond(html);
+  if (response.ok) {
+    cache.set(pathname, { html, at: Date.now() });
+  }
+
+  return respond(html, response.status);
 }
 
-function respond(html: string) {
+function respond(html: string, status = 200) {
   return new Response(html, {
+    status,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "public, max-age=300, stale-while-revalidate=86400",

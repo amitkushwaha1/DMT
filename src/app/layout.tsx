@@ -150,8 +150,15 @@ const webmcpScript = `
     });
     if (typeof mc.waitForToolsUntil === "function") mc.waitForToolsUntil(Promise.allSettled(pending));
   }
-  if (document.readyState === "complete") register();
-  else window.addEventListener("load", register, { once: true });
+  try {
+    if (!navigator.modelContext && document.modelContext) {
+      Object.defineProperty(navigator, "modelContext", { value: document.modelContext, configurable: true });
+    }
+  } catch (e) {}
+  register();
+  document.addEventListener("DOMContentLoaded", register);
+  window.addEventListener("load", register);
+  [0, 120, 600, 1800].forEach(function (delay) { setTimeout(register, delay); });
 })();
 `;
 
