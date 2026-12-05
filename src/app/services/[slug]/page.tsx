@@ -115,7 +115,18 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           </div>
 
           <aside className="reveal self-start lg:mt-2" data-delay="100">
-            <AiHeroVisual seed={service.slug} icon={service.icon as IconName} />
+            <AiHeroVisual
+              seed={service.slug}
+              icon={service.icon as IconName}
+              label={service.navName}
+              kind={
+                service.category === "Search"
+                  ? "search"
+                  : service.category === "Demand"
+                    ? "demand"
+                    : "build"
+              }
+            />
             <dl className="mt-1 grid grid-cols-3 gap-2">
               {[
                 { value: "1 strategist", label: "Named owner on your account" },

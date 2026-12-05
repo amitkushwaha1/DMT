@@ -50,7 +50,7 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
       primary={{ label: "Request partner pricing", href: "/contact" }}
       facts={page.facts}
       intro={page.intro}
-      heroArt={{ seed: `wl-${page.slug}`, icon: heroArt[page.slug] ?? "share" }}
+      heroArt={{ seed: `wl-${page.slug}`, icon: heroArt[page.slug] ?? "share", label: page.name, kind: "white-label" }}
       features={page.features}
       featuresHeading={{
         eyebrow: "Deliverables",

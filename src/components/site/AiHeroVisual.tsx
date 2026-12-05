@@ -1,4 +1,9 @@
+import Image from "next/image";
 import { Icon, type IconName } from "@/components/Icon";
+
+type Kind = "search" | "demand" | "build" | "ai" | "white-label" | "pricing";
+
+export type HeroKind = Kind;
 
 const palettes = [
   { a: "#6d46e8", b: "#e0577a", c: "#F5A623" },
@@ -7,40 +12,99 @@ const palettes = [
   { a: "#7c5cf5", b: "#F5A623", c: "#e0577a" },
 ];
 
-const nodeSets = [
-  [
-    [96, 158],
-    [372, 118],
-    [394, 286],
-    [150, 356],
-    [306, 372],
-    [64, 246],
-  ],
-  [
-    [118, 104],
-    [352, 152],
-    [404, 246],
-    [330, 344],
-    [130, 330],
-    [62, 206],
-  ],
-  [
-    [82, 136],
-    [340, 96],
-    [390, 254],
-    [284, 384],
-    [126, 360],
-    [58, 258],
-  ],
-  [
-    [104, 96],
-    [368, 170],
-    [396, 312],
-    [268, 382],
-    [112, 338],
-    [56, 220],
-  ],
-];
+const platforms = ["/logos/chatgpt.svg", "/logos/gemini.svg", "/logos/perplexity.svg", "/logos/claude.svg"];
+
+const copy: Record<
+  Kind,
+  {
+    aLabel: string;
+    aBadge: string;
+    bLabel: string;
+    bRows: { icon: IconName; text: string }[];
+    bFoot: string;
+    bigLabel: string;
+    chips: string[];
+  }
+> = {
+  search: {
+    aLabel: "Organic",
+    aBadge: "#1",
+    bLabel: "Map pack",
+    bRows: [
+      { icon: "pin", text: "Top 3 nearby" },
+      { icon: "pin", text: "City pages" },
+      { icon: "star", text: "Review signals" },
+    ],
+    bFoot: "Local + national",
+    bigLabel: "AI answer",
+    chips: ["Rankings", "Citations", "Pipeline"],
+  },
+  demand: {
+    aLabel: "Campaign",
+    aBadge: "4.8x",
+    bLabel: "Audience",
+    bRows: [
+      { icon: "users", text: "Qualified reach" },
+      { icon: "target", text: "Intent audiences" },
+      { icon: "chart", text: "Pipeline value" },
+    ],
+    bFoot: "Paid + retargeting",
+    bigLabel: "Pipeline",
+    chips: ["Spend", "ROAS", "Booked calls"],
+  },
+  build: {
+    aLabel: "Performance",
+    aBadge: "98",
+    bLabel: "Core Web Vitals",
+    bRows: [
+      { icon: "bolt", text: "LCP 1.2s" },
+      { icon: "check", text: "Accessibility" },
+      { icon: "code", text: "Clean markup" },
+    ],
+    bFoot: "Search-ready build",
+    bigLabel: "Launch",
+    chips: ["Speed", "Schema", "Conversion"],
+  },
+  ai: {
+    aLabel: "Prompt",
+    aBadge: "Live",
+    bLabel: "Engines",
+    bRows: [
+      { icon: "sparkles", text: "ChatGPT" },
+      { icon: "sparkles", text: "Gemini" },
+      { icon: "sparkles", text: "Perplexity" },
+    ],
+    bFoot: "Answer tracking",
+    bigLabel: "AI answer",
+    chips: ["Mentions", "Citations", "Accuracy"],
+  },
+  "white-label": {
+    aLabel: "Client report",
+    aBadge: "Your logo",
+    bLabel: "Delivery pod",
+    bRows: [
+      { icon: "users", text: "Named strategist" },
+      { icon: "pen", text: "Editor" },
+      { icon: "code", text: "Engineer" },
+    ],
+    bFoot: "Client-ready output",
+    bigLabel: "White label",
+    chips: ["Your brand", "Our team", "Fixed fee"],
+  },
+  pricing: {
+    aLabel: "Plan",
+    aBadge: "Fixed",
+    bLabel: "Included",
+    bRows: [
+      { icon: "check", text: "Named strategist" },
+      { icon: "check", text: "Live dashboard" },
+      { icon: "check", text: "Monthly review" },
+    ],
+    bFoot: "No % of ad spend",
+    bigLabel: "Retainer",
+    chips: ["Scope", "Cadence", "Reporting"],
+  },
+};
 
 function hash(input: string) {
   let h = 2166136261;
@@ -52,197 +116,223 @@ function hash(input: string) {
 }
 
 /**
- * Transparent, AI-styled hero illustration. Each page seeds it with its slug,
- * so rings, nodes, colours and floating chips differ page to page.
+ * Floating hero scene in the same visual language as the location pages:
+ * layered product cards, platform logos and a live-looking answer panel.
+ * Copy, colour, chart and card arrangement change per page.
  */
 export function AiHeroVisual({
   seed,
   icon,
+  label,
+  kind = "search",
   className = "",
 }: {
   seed: string;
   icon: IconName;
+  label?: string;
+  kind?: Kind;
   className?: string;
 }) {
   const h = hash(seed);
-  const uid = `v${h % 99991}`;
   const palette = palettes[h % palettes.length];
-  const nodes = nodeSets[(h >> 3) % nodeSets.length];
-  const variant = (h >> 6) % 4;
-  const rotation = [-24, -12, 18, 32][variant];
-  const rotation2 = [34, 22, -28, -16][variant];
+  const c = copy[kind];
+  const chart = (h >> 4) % 3;
+  const tilt = ((h >> 7) % 7) - 3;
+  const layouts = [
+    { a: "left-[0%] top-[0%] w-[52%]", aRot: -6, b: "right-[0%] top-[10%] w-[47%]", bRot: 4 },
+    { a: "right-[0%] top-[0%] w-[52%]", aRot: 5, b: "left-[0%] top-[12%] w-[46%]", bRot: -4 },
+    { a: "left-[0%] top-[8%] w-[48%]", aRot: -4, b: "right-[0%] top-[0%] w-[52%]", bRot: 6 },
+    { a: "right-[0%] top-[6%] w-[48%]", aRot: 4, b: "left-[0%] top-[0%] w-[50%]", bRot: -5 },
+  ];
+  const layout = layouts[(h >> 9) % layouts.length];
+  const showLogos = kind === "search" || kind === "ai";
+  const points =
+    chart === 0
+      ? "0,34 18,30 36,32 54,22 72,25 90,14 108,18 126,8 144,11"
+      : chart === 1
+        ? "0,30 18,34 36,26 54,28 72,18 90,22 108,12 126,16 144,7"
+        : "0,26 18,22 36,25 54,16 72,20 90,12 108,16 126,9 144,13";
 
   return (
     <div
-      className={`ai-visual relative mx-auto w-full max-w-[430px] ${className}`}
+      className={`relative mx-auto h-[380px] w-full max-w-[500px] sm:h-[420px] ${className}`}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 460 460" className="h-auto w-full overflow-visible">
-        <defs>
-          <linearGradient id={`ring-${uid}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor={palette.a} stopOpacity="0.9" />
-            <stop offset="55%" stopColor={palette.b} stopOpacity="0.55" />
-            <stop offset="100%" stopColor={palette.c} stopOpacity="0.8" />
-          </linearGradient>
-          <radialGradient id={`haze-${uid}`}>
-            <stop offset="0%" stopColor={palette.a} stopOpacity="0.5" />
-            <stop offset="55%" stopColor={palette.b} stopOpacity="0.18" />
-            <stop offset="100%" stopColor={palette.a} stopOpacity="0" />
-          </radialGradient>
-          <filter id={`blur-${uid}`} x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="26" />
-          </filter>
-          <filter id={`soft-${uid}`} x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="7" />
-          </filter>
-        </defs>
+      {/* glow bed */}
+      <div
+        className="pointer-events-none absolute inset-x-10 inset-y-8 rounded-full blur-[70px]"
+        style={{
+          background: `linear-gradient(135deg, ${palette.a}55, ${palette.b}33, transparent)`,
+        }}
+      />
 
-        {/* soft colour haze, fully transparent at the edges */}
-        <circle cx="232" cy="234" r="196" fill={`url(#haze-${uid})`} />
-        <circle
-          cx={variant % 2 ? 118 : 348}
-          cy={variant % 2 ? 340 : 118}
-          r="86"
-          fill={palette.b}
-          opacity="0.16"
-          filter={`url(#blur-${uid})`}
-        />
-        <circle
-          cx={variant % 2 ? 358 : 106}
-          cy={variant % 2 ? 106 : 350}
-          r="64"
-          fill={palette.c}
-          opacity="0.12"
-          filter={`url(#blur-${uid})`}
-        />
+      {/* card A — metric */}
+      <div
+        className={`hero-float-slow absolute z-0 ${layout.a}`}
+        style={{ rotate: `${layout.aRot + tilt}deg` }}
+      >
+        <div className="rounded-2xl border border-line bg-white/95 p-3.5 shadow-[0_24px_50px_-35px_rgba(10,31,68,0.55)]">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-mono text-[0.46rem] uppercase tracking-[0.14em] text-muted">
+              {c.aLabel}
+            </p>
+            <span
+              className="rounded-full px-1.5 py-0.5 font-mono text-[0.44rem] font-semibold"
+              style={{ background: `${palette.c}22`, color: palette.c }}
+            >
+              {c.aBadge}
+            </span>
+          </div>
+          <div className="mt-2 space-y-1.5">
+            <div className="h-1.5 w-full rounded-full" style={{ background: `${palette.a}22` }} />
+            <div className="h-1.5 w-4/5 rounded-full" style={{ background: `${palette.a}22` }} />
+            <div className="h-1.5 w-2/3 rounded-full" style={{ background: `${palette.a}22` }} />
+          </div>
+          <p className="mt-2 truncate text-[0.5rem] font-medium" style={{ color: palette.a }}>
+            {label ?? c.bigLabel}
+          </p>
+        </div>
+      </div>
 
-        {/* orbit rings */}
-        <g fill="none" stroke={`url(#ring-${uid})`}>
-          <ellipse
-            cx="230"
-            cy="230"
-            rx="176"
-            ry="70"
-            strokeWidth="1.4"
-            opacity="0.55"
-            transform={`rotate(${rotation} 230 230)`}
-          />
-          <ellipse
-            cx="230"
-            cy="230"
-            rx="150"
-            ry="118"
-            strokeWidth="1"
-            opacity="0.38"
-            strokeDasharray="3 9"
-            transform={`rotate(${rotation2} 230 230)`}
-          />
-          <ellipse
-            cx="230"
-            cy="230"
-            rx="196"
-            ry="96"
-            strokeWidth="1"
-            opacity="0.25"
-            transform={`rotate(${rotation + 64} 230 230)`}
-          />
-        </g>
+      {/* card B — checklist */}
+      <div
+        className={`hero-float absolute z-10 ${layout.b}`}
+        style={{ rotate: `${layout.bRot - tilt}deg`, animationDelay: "-2s" }}
+      >
+        <div className="rounded-2xl border border-line bg-white/95 p-3.5 shadow-[0_24px_50px_-35px_rgba(10,31,68,0.55)]">
+          <p className="font-mono text-[0.46rem] uppercase tracking-[0.14em] text-muted">
+            {c.bLabel}
+          </p>
+          <div className="mt-2 space-y-1.5">
+            {c.bRows.map((row) => (
+              <div key={row.text} className="flex items-center gap-1.5">
+                <span
+                  className="flex h-4 w-4 items-center justify-center rounded"
+                  style={{ background: `${palette.b}1a`, color: palette.b }}
+                >
+                  <Icon name={row.icon} size={8} />
+                </span>
+                <span className="truncate text-[0.48rem] text-muted">{row.text}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-2 truncate text-[0.5rem] font-medium" style={{ color: palette.b }}>
+            {c.bFoot}
+          </p>
+        </div>
+      </div>
 
-        {/* nodes */}
-        <g>
-          {nodes.map(([x, y], i) => {
-            const color = [palette.a, palette.b, palette.c][i % 3];
-            return (
-              <g key={i}>
-                <circle cx={x} cy={y} r="12" fill={color} opacity="0.16" filter={`url(#soft-${uid})`} />
-                <circle cx={x} cy={y} r="3.4" fill={color} opacity="0.9" />
-                <circle cx={x} cy={y} r="7" fill="none" stroke={color} strokeWidth="0.9" opacity="0.45" />
-              </g>
-            );
-          })}
-        </g>
+      {/* main card */}
+      <div className="absolute inset-x-0 bottom-[1%] z-20 flex justify-center">
+        <div className="hero-tilt w-[78%] max-w-[340px]" style={{ animationDelay: "-1.2s" }}>
+          <div className="rounded-2xl border border-line bg-white p-4 shadow-[0_45px_90px_-45px_rgba(10,31,68,0.65)]">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2">
+                <span
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-white"
+                  style={{ background: `linear-gradient(135deg, ${palette.a}, ${palette.b})` }}
+                >
+                  <Icon name={icon} size={12} />
+                </span>
+                <p className="truncate text-[0.64rem] font-semibold text-navy-900">
+                  {label ?? c.bigLabel}
+                </p>
+              </div>
+              {showLogos && (
+                <div className="flex -space-x-1.5">
+                  {platforms.map((src) => (
+                    <span
+                      key={src}
+                      className="flex h-5 w-5 items-center justify-center rounded-full border border-line bg-white"
+                    >
+                      <Image src={src} alt="" width={10} height={10} />
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
 
-        {/* centre glass orb */}
-        <circle
-          cx="230"
-          cy="230"
-          r="104"
-          fill="#ffffff"
-          fillOpacity="0.32"
-          stroke={`url(#ring-${uid})`}
-          strokeWidth="1.4"
-        />
-        <circle
-          cx="230"
-          cy="230"
-          r="82"
-          fill="none"
-          stroke={palette.a}
-          strokeOpacity="0.22"
-          strokeDasharray="2 8"
-        />
+            <div className="mt-3 rounded-lg border border-line bg-cloud-50 px-2.5 py-2">
+              <div className="flex items-center gap-1.5">
+                <Icon name="search" size={9} className="text-muted" />
+                <span className="h-1.5 flex-1 rounded-full bg-line" />
+                <span
+                  className="rounded px-1 py-0.5 text-[0.4rem] font-semibold"
+                  style={{ background: `${palette.c}22`, color: palette.c }}
+                >
+                  {c.aBadge}
+                </span>
+              </div>
+            </div>
 
-        {/* sparkles */}
-        <g>
-          {(
-            [
-              [46, 132, 8, palette.c],
-              [408, 196, 6, palette.a],
-              [362, 396, 9, palette.b],
-              [120, 62, 5, palette.b],
-              [64, 372, 6, palette.a],
-            ] as [number, number, number, string][]
-          ).map(([x, y, s, color], i) => (
-            <path
-              key={i}
-              transform={`translate(${x} ${y}) scale(${s / 12})`}
-              fill={color}
-              opacity={i % 2 ? 0.55 : 0.75}
-              d="M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z"
-            />
-          ))}
-        </g>
-      </svg>
+            {chart === 1 ? (
+              <div className="mt-3 flex h-10 items-end gap-1.5">
+                {[38, 62, 48, 80, 56, 92, 70, 100].map((v, i) => (
+                  <span
+                    key={i}
+                    className="flex-1 rounded-t"
+                    style={{
+                      height: `${v}%`,
+                      background: i % 2 ? `${palette.b}66` : palette.a,
+                    }}
+                  />
+                ))}
+              </div>
+            ) : chart === 2 ? (
+              <div className="mt-3 flex h-10 items-center justify-center">
+                <svg viewBox="0 0 40 40" className="h-10 w-10 -rotate-90" fill="none">
+                  <circle cx="20" cy="20" r="15" stroke={`${palette.a}22`} strokeWidth="5" />
+                  <circle
+                    cx="20"
+                    cy="20"
+                    r="15"
+                    stroke={palette.a}
+                    strokeWidth="5"
+                    strokeDasharray="62 33"
+                    strokeLinecap="round"
+                  />
+                  <circle
+                    cx="20"
+                    cy="20"
+                    r="15"
+                    stroke={palette.b}
+                    strokeWidth="5"
+                    strokeDasharray="18 77"
+                    strokeDashoffset="-62"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+            ) : (
+              <svg viewBox="0 0 144 40" className="mt-3 h-10 w-full" fill="none">
+                <defs>
+                  <linearGradient id={`fill-${h}`} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={palette.a} stopOpacity="0.25" />
+                    <stop offset="100%" stopColor={palette.a} stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <polygon points={`0,40 ${points} 144,40`} fill={`url(#fill-${h})`} />
+                <polyline
+                  points={points}
+                  stroke={palette.a}
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            )}
 
-      {/* floating glass chips + central icon */}
-      <div className="pointer-events-none absolute inset-0">
-        <span
-          className="ai-visual-float absolute rounded-2xl border border-white/70 bg-white/70 p-2.5 shadow-[0_18px_40px_-22px_rgba(20,19,38,0.45)] backdrop-blur-md"
-          style={{
-            top: variant % 2 ? "auto" : "12%",
-            bottom: variant % 2 ? "13%" : "auto",
-            left: variant % 2 ? "2%" : "auto",
-            right: variant % 2 ? "auto" : "4%",
-            animationDelay: "-2.4s",
-          }}
-        >
-          <span className="flex items-end gap-1">
-            <span className="block h-3 w-1.5 rounded-full" style={{ background: palette.a }} />
-            <span className="block h-5 w-1.5 rounded-full" style={{ background: palette.b }} />
-            <span className="block h-8 w-1.5 rounded-full" style={{ background: palette.c }} />
-          </span>
-        </span>
-
-        <span
-          className="ai-visual-float absolute rounded-2xl border border-white/70 bg-white/70 px-2.5 py-2 shadow-[0_18px_40px_-22px_rgba(20,19,38,0.45)] backdrop-blur-md"
-          style={{
-            top: variant % 2 ? "16%" : "auto",
-            bottom: variant % 2 ? "auto" : "18%",
-            left: variant % 2 ? "auto" : "3%",
-            right: variant % 2 ? "5%" : "auto",
-            animationDelay: "-5.1s",
-          }}
-        >
-          <Icon name="sparkles" size={18} style={{ color: palette.b }} />
-        </span>
-
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <span
-            className="ai-visual-float flex h-[92px] w-[92px] items-center justify-center rounded-[26px] border border-white/80 bg-white/75 shadow-[0_26px_60px_-24px_rgba(20,19,38,0.5)] backdrop-blur-xl"
-            style={{ color: palette.a }}
-          >
-            <Icon name={icon} size={40} />
-          </span>
+            <div className="mt-2 flex flex-wrap gap-1">
+              {c.chips.map((chip) => (
+                <span
+                  key={chip}
+                  className="rounded-full border border-line bg-cloud-50 px-1.5 py-0.5 text-[0.42rem] font-medium text-muted"
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>

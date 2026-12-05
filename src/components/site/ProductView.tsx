@@ -32,7 +32,7 @@ export function ProductView({
       stepsHeading={product.stepsHeading}
       faqs={product.faqs}
       related={product.related}
-      heroArt={{ seed: product.slug, icon: heroArt[product.slug] ?? "sparkles" }}
+      heroArt={{ seed: product.slug, icon: heroArt[product.slug] ?? "sparkles", label: product.eyebrow, kind: "ai" }}
       cta={{
         title: "See it working on your own numbers.",
         body: "We will map the current setup, show you where leads or citations are being lost, and scope the fix.",

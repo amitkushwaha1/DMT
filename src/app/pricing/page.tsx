@@ -34,7 +34,7 @@ export default function PricingPage() {
         lead="Every engagement is quoted in writing before kickoff. No open-ended hours, no percentage of ad spend, and no line item you did not approve."
         crumbs={[{ label: "Pricing" }]}
         meta="Retainers · Projects · White label"
-        visual={<AiHeroVisual seed="pricing" icon="tag" />}
+        visual={<AiHeroVisual seed="pricing" icon="tag" label="Pricing" kind="pricing" />}
       >
         <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3.5 py-1.5 text-[0.72rem] font-semibold text-navy-900">
           Retainers from {plans[0]?.price}

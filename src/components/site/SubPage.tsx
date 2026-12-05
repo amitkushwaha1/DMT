@@ -7,7 +7,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { PageTrust } from "@/components/site/PageTrust";
 import { Accordion } from "@/components/site/Accordion";
 import { Icon, type IconName } from "@/components/Icon";
-import { AiHeroVisual } from "@/components/site/AiHeroVisual";
+import { AiHeroVisual, type HeroKind } from "@/components/site/AiHeroVisual";
 
 export type SubPageProps = {
   eyebrow: string;
@@ -25,7 +25,7 @@ export type SubPageProps = {
   faqs?: { q: string; a: string }[];
   related?: { label: string; href: string }[];
   image?: { src: string; alt: string; caption?: string };
-  heroArt?: { seed: string; icon: IconName };
+  heroArt?: { seed: string; icon: IconName; label?: string; kind?: HeroKind };
   cta?: { title?: string; body?: string; primary?: { label: string; href: string } };
   children?: React.ReactNode;
 };
@@ -58,7 +58,16 @@ export function SubPage({
         lead={lead}
         crumbs={crumbs}
         meta={meta}
-        visual={heroArt ? <AiHeroVisual seed={heroArt.seed} icon={heroArt.icon} /> : undefined}
+        visual={
+          heroArt ? (
+            <AiHeroVisual
+              seed={heroArt.seed}
+              icon={heroArt.icon}
+              label={heroArt.label}
+              kind={heroArt.kind}
+            />
+          ) : undefined
+        }
       >
         <Link href={primary.href} className="btn btn-primary">
           {primary.label}

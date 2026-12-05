@@ -60,6 +60,8 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
         visual={
           <AiHeroVisual
             seed={`pricing-${page.slug}`}
+            label={page.heroTitle}
+            kind="pricing"
             icon={
               page.slug === "seo"
                 ? "search"
