@@ -85,7 +85,14 @@ export default function ServicesPage() {
             seed="services"
             type="funnel"
             label="Services"
-            context={{ title: "Services", items: ["Search", "Demand", "Build"] }}
+            context={{
+              title: "Services",
+              items: ["Search", "Demand", "Build"],
+              points: serviceCategories.map((cat) => ({
+                title: cat.name,
+                detail: cat.blurb,
+              })),
+            }}
           />
         }
       >

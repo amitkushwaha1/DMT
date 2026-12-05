@@ -141,6 +141,10 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 title: service.navName,
                 query: service.navName.toLowerCase(),
                 items: service.deliverables.slice(0, 3).map((d) => d.title),
+                points: service.deliverables.slice(0, 3).map((d) => ({
+                  title: d.title,
+                  detail: d.body.split(". ")[0],
+                })),
               }}
             />
             <dl className="mt-1 grid grid-cols-3 gap-2">

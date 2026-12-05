@@ -57,6 +57,10 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
         context: {
           title: page.name,
           items: page.features.slice(0, 3).map((f) => f.title),
+          points: page.features.slice(0, 3).map((f) => ({
+            title: f.title,
+            detail: f.body.split(". ")[0],
+          })),
         },
         whiteLabel: true,
       }}

@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
 import { whiteLabelPoints } from "@/lib/content";
+import { whiteLabelPages } from "@/lib/whiteLabel";
 import { whiteLabelPath } from "@/lib/paths";
 
 export const metadata: Metadata = {
@@ -76,7 +77,14 @@ export default function WhiteLabelPage() {
             seed="white-label"
             type="report"
             label="White label"
-            context={{ title: "White label", items: ["Your logo", "Senior pod", "Fixed fee"] }}
+            context={{
+              title: "White label",
+              items: ["Your logo", "Senior pod", "Fixed fee"],
+              points: whiteLabelPages.slice(0, 3).map((page) => ({
+                title: page.name,
+                detail: page.lead,
+              })),
+            }}
             whiteLabel
           />
         }

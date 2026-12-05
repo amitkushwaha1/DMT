@@ -29,6 +29,26 @@ const palettes = [
 
 const platforms = ["/logos/chatgpt.svg", "/logos/gemini.svg", "/logos/perplexity.svg", "/logos/claude.svg"];
 
+const typeLabel: Record<HeroScene, string> = {
+  serp: "Search",
+  chat: "AI answer",
+  map: "Local",
+  ads: "Paid",
+  social: "Social",
+  article: "Editorial",
+  links: "Authority",
+  device: "Web",
+  product: "Ecommerce",
+  architecture: "Enterprise",
+  split: "CRO",
+  analytics: "Analytics",
+  inbox: "Lifecycle",
+  mobile: "Mobile",
+  funnel: "Growth",
+  report: "White label",
+  pricing: "Pricing",
+};
+
 function hash(input: string) {
   let h = 2166136261;
   for (let i = 0; i < input.length; i++) {
@@ -93,7 +113,12 @@ export function AiHeroVisual({
   type: HeroScene;
   icon?: IconName;
   label?: string;
-  context?: { title?: string; query?: string; items?: string[] };
+  context?: {
+    title?: string;
+    query?: string;
+    items?: string[];
+    points?: { title: string; detail?: string }[];
+  };
   prices?: { name: string; price: string; cadence?: string }[];
   whiteLabel?: boolean;
   className?: string;
@@ -103,6 +128,7 @@ export function AiHeroVisual({
   const tilt = ((h >> 5) % 7) - 3;
   const ctxTitle = context?.title ?? label ?? "";
   const ctxItems = (context?.items ?? []).filter(Boolean);
+  const ctxPoints = context?.points ?? [];
 
   const scene = (() => {
     switch (type) {
@@ -775,36 +801,58 @@ export function AiHeroVisual({
   })();
 
   return (
-    <div
-      className={`relative mx-auto h-[360px] w-full max-w-[470px] ${className}`}
-      aria-hidden="true"
-    >
+    <div className={`relative mx-auto w-full max-w-[470px] ${className}`} aria-hidden="true">
       <div
-        className="pointer-events-none absolute inset-x-10 inset-y-6 rounded-full blur-[70px]"
+        className="pointer-events-none absolute inset-x-10 top-6 h-[260px] rounded-full blur-[70px]"
         style={{ background: `linear-gradient(135deg, ${p.a}44, ${p.b}22, transparent)` }}
       />
       <div
-        className="hero-float-slow relative h-full"
+        className="hero-float-slow relative h-[290px]"
         style={{ rotate: `${tilt * 0.4}deg`, animationDelay: "-2s" }}
       >
         {scene}
       </div>
+
       {ctxTitle && (
-        <div className="absolute inset-x-0 bottom-0 z-30 flex flex-wrap items-center justify-center gap-1.5">
-          <span
-            className="max-w-[55%] truncate rounded-full px-2.5 py-1 text-[0.42rem] font-semibold text-white shadow-[0_10px_24px_-14px_rgba(20,19,38,0.5)]"
-            style={{ background: p.a }}
-          >
-            {ctxTitle}
-          </span>
-          {ctxItems.slice(0, 2).map((item) => (
+        <div className="relative z-30 rounded-2xl border border-line bg-white/95 p-3.5 shadow-[0_24px_55px_-36px_rgba(10,31,68,0.55)] backdrop-blur-sm">
+          <div className="flex items-center justify-between gap-2">
+            <p className="truncate text-[0.54rem] font-bold tracking-[-0.01em] text-navy-900">
+              {ctxTitle}
+            </p>
             <span
-              key={item}
-              className="max-w-[40%] truncate rounded-full border border-line bg-white/90 px-2 py-1 text-[0.38rem] font-medium text-muted shadow-[0_10px_24px_-16px_rgba(20,19,38,0.45)] backdrop-blur"
+              className="shrink-0 rounded-full px-1.5 py-0.5 text-[0.36rem] font-semibold uppercase tracking-[0.08em]"
+              style={{ background: `${p.a}14`, color: p.a }}
             >
-              {item}
+              {typeLabel[type]}
             </span>
-          ))}
+          </div>
+          <ul className="mt-2 space-y-1.5">
+            {(ctxPoints.length
+              ? ctxPoints
+              : ctxItems.map((item): { title: string; detail?: string } => ({ title: item }))
+            )
+              .slice(0, 3)
+              .map((point) => (
+                <li key={point.title} className="flex items-start gap-1.5">
+                  <span
+                    className="mt-[1px] flex h-3 w-3 shrink-0 items-center justify-center rounded-full"
+                    style={{ background: `${p.a}14`, color: p.a }}
+                  >
+                    <Icon name="check" size={6} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-[0.46rem] font-semibold text-navy-900">
+                      {point.title}
+                    </p>
+                    {point.detail && (
+                      <p className="truncate text-[0.4rem] leading-snug text-muted">
+                        {point.detail}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+          </ul>
         </div>
       )}
     </div>

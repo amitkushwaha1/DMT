@@ -25,7 +25,7 @@ export type SubPageProps = {
   faqs?: { q: string; a: string }[];
   related?: { label: string; href: string }[];
   image?: { src: string; alt: string; caption?: string };
-  heroArt?: { seed: string; type: HeroScene; label?: string; context?: { title?: string; query?: string; items?: string[] }; whiteLabel?: boolean };
+  heroArt?: { seed: string; type: HeroScene; label?: string; context?: { title?: string; query?: string; items?: string[]; points?: { title: string; detail?: string }[] }; whiteLabel?: boolean };
   cta?: { title?: string; body?: string; primary?: { label: string; href: string } };
   children?: React.ReactNode;
 };

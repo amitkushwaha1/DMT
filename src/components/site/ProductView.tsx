@@ -39,6 +39,10 @@ export function ProductView({
         context: {
           title: product.eyebrow,
           items: product.features.slice(0, 3).map((f) => f.title),
+          points: product.features.slice(0, 3).map((f) => ({
+            title: f.title,
+            detail: f.body.split(". ")[0],
+          })),
         },
       }}
       cta={{

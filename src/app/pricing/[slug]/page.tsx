@@ -70,6 +70,10 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
             context={{
               title: page.heroTitle,
               items: page.plans.slice(0, 3).map((plan) => plan.name),
+              points: page.plans.slice(0, 3).map((plan) => ({
+                title: plan.name,
+                detail: `${plan.price}${plan.cadence ? ` ${plan.cadence}` : ""}`,
+              })),
             }}
           />
         }
