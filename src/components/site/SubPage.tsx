@@ -6,8 +6,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageTrust } from "@/components/site/PageTrust";
 import { Accordion } from "@/components/site/Accordion";
-import { Icon, type IconName } from "@/components/Icon";
-import { AiHeroVisual, type HeroKind } from "@/components/site/AiHeroVisual";
+import { Icon } from "@/components/Icon";
+import { AiHeroVisual, type HeroScene } from "@/components/site/AiHeroVisual";
 
 export type SubPageProps = {
   eyebrow: string;
@@ -25,7 +25,7 @@ export type SubPageProps = {
   faqs?: { q: string; a: string }[];
   related?: { label: string; href: string }[];
   image?: { src: string; alt: string; caption?: string };
-  heroArt?: { seed: string; icon: IconName; label?: string; kind?: HeroKind };
+  heroArt?: { seed: string; type: HeroScene; label?: string; whiteLabel?: boolean };
   cta?: { title?: string; body?: string; primary?: { label: string; href: string } };
   children?: React.ReactNode;
 };
@@ -62,9 +62,9 @@ export function SubPage({
           heroArt ? (
             <AiHeroVisual
               seed={heroArt.seed}
-              icon={heroArt.icon}
+              type={heroArt.type}
               label={heroArt.label}
-              kind={heroArt.kind}
+              whiteLabel={heroArt.whiteLabel}
             />
           ) : undefined
         }

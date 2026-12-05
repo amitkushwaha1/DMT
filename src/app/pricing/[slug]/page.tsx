@@ -60,19 +60,13 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
         visual={
           <AiHeroVisual
             seed={`pricing-${page.slug}`}
+            type="pricing"
             label={page.heroTitle}
-            kind="pricing"
-            icon={
-              page.slug === "seo"
-                ? "search"
-                : page.slug === "ppc"
-                  ? "target"
-                  : page.slug === "social-media"
-                    ? "share"
-                    : page.slug === "web-development"
-                      ? "code"
-                      : "bolt"
-            }
+            prices={page.plans.map((plan) => ({
+              name: plan.name,
+              price: plan.price,
+              cadence: plan.cadence,
+            }))}
           />
         }
       >

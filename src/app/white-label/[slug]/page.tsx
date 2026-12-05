@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SubPage } from "@/components/site/SubPage";
-import type { IconName } from "@/components/Icon";
+import type { HeroScene } from "@/components/site/AiHeroVisual";
 import { whiteLabelBySlug, whiteLabelPages } from "@/lib/whiteLabel";
 import { whiteLabelPath } from "@/lib/paths";
 
 type Params = { slug: string };
 
-const heroArt: Record<string, IconName> = {
-  seo: "search",
-  ppc: "target",
-  "social-media": "share",
-  "digital-marketing": "compass",
-  "link-building": "link",
-  "guest-posts": "pen",
-  "web-development": "code",
-  "virtual-assistant": "users",
-  "ai-services": "sparkles",
+const heroScenes: Record<string, HeroScene> = {
+  seo: "serp",
+  ppc: "ads",
+  "social-media": "social",
+  "digital-marketing": "funnel",
+  "link-building": "links",
+  "guest-posts": "article",
+  "web-development": "device",
+  "virtual-assistant": "inbox",
+  "ai-services": "chat",
 };
 
 export const instant = false;
@@ -50,7 +50,12 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
       primary={{ label: "Request partner pricing", href: "/contact" }}
       facts={page.facts}
       intro={page.intro}
-      heroArt={{ seed: `wl-${page.slug}`, icon: heroArt[page.slug] ?? "share", label: page.name, kind: "white-label" }}
+      heroArt={{
+        seed: `wl-${page.slug}`,
+        type: heroScenes[page.slug] ?? "report",
+        label: page.name,
+        whiteLabel: true,
+      }}
       features={page.features}
       featuresHeading={{
         eyebrow: "Deliverables",

@@ -1,12 +1,12 @@
 import { SubPage } from "@/components/site/SubPage";
-import type { IconName } from "@/components/Icon";
+import type { HeroScene } from "@/components/site/AiHeroVisual";
 import type { ProductPage } from "@/lib/products";
 
-const heroArt: Record<string, IconName> = {
-  "ai-marketing": "bolt",
-  "ai-receptionist": "chat",
-  "signal-ai-system": "gauge",
-  "geo-aeo-services": "sparkles",
+const heroScenes: Record<string, HeroScene> = {
+  "ai-marketing": "inbox",
+  "ai-receptionist": "mobile",
+  "signal-ai-system": "analytics",
+  "geo-aeo-services": "chat",
 };
 
 export function ProductView({
@@ -32,7 +32,11 @@ export function ProductView({
       stepsHeading={product.stepsHeading}
       faqs={product.faqs}
       related={product.related}
-      heroArt={{ seed: product.slug, icon: heroArt[product.slug] ?? "sparkles", label: product.eyebrow, kind: "ai" }}
+      heroArt={{
+        seed: product.slug,
+        type: heroScenes[product.slug] ?? "chat",
+        label: product.eyebrow,
+      }}
       cta={{
         title: "See it working on your own numbers.",
         body: "We will map the current setup, show you where leads or citations are being lost, and scope the fix.",

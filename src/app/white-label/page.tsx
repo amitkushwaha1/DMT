@@ -71,7 +71,7 @@ export default function WhiteLabelPage() {
         }
         lead="Agencies and consultants use Digimark to deliver search, content, paid media and web work without hiring a delivery team. You keep the relationship and the margin. We do the work."
         crumbs={[{ label: "White label" }]}
-        visual={<AiHeroVisual seed="white-label" icon="share" label="White label" kind="white-label" />}
+        visual={<AiHeroVisual seed="white-label" type="report" label="White label" whiteLabel />}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/contact" className="btn btn-primary">

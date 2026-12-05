@@ -2,8 +2,8 @@ import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Icon, type IconName } from "@/components/Icon";
-import { AiHeroVisual } from "@/components/site/AiHeroVisual";
+import { Icon } from "@/components/Icon";
+import { AiHeroVisual, type HeroScene } from "@/components/site/AiHeroVisual";
 import { Accordion } from "@/components/site/Accordion";
 import { CtaBand } from "@/components/site/CtaBand";
 
@@ -12,6 +12,24 @@ import { services, servicesBySlug } from "@/lib/services";
 import { servicePath } from "@/lib/paths";
 import { CONTENT_UPDATED } from "@/lib/authors";
 import { site } from "@/lib/site";
+
+const heroScenes: Record<string, HeroScene> = {
+  "seo-services": "serp",
+  "ai-search-optimisation": "chat",
+  "local-seo": "map",
+  "ppc-services": "ads",
+  "social-media-marketing": "social",
+  "content-marketing": "article",
+  "link-building": "links",
+  "web-design-development": "device",
+  "ecommerce-seo": "product",
+  "enterprise-seo": "architecture",
+  "conversion-optimisation": "split",
+  "analytics-and-ga4": "analytics",
+  "email-marketing": "inbox",
+  "mobile-marketing": "mobile",
+  "digital-marketing": "funnel",
+};
 
 type Params = { slug: string };
 
@@ -117,15 +135,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           <aside className="reveal self-start lg:mt-2" data-delay="100">
             <AiHeroVisual
               seed={service.slug}
-              icon={service.icon as IconName}
+              type={heroScenes[service.slug] ?? "serp"}
               label={service.navName}
-              kind={
-                service.category === "Search"
-                  ? "search"
-                  : service.category === "Demand"
-                    ? "demand"
-                    : "build"
-              }
             />
             <dl className="mt-1 grid grid-cols-3 gap-2">
               {[
