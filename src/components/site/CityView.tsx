@@ -21,9 +21,9 @@ export function CityView({
       primary={{ label: "Request a local plan", href: "/contact" }}
       facts={[
         { value: area.timezone, label: "Working timezone" },
+        { value: area.region, label: "State / province" },
+        { value: `${area.neighbourhoods.length}`, label: "Local clusters mapped" },
         { value: area.city, label: "Market focus" },
-        { value: "1 pod", label: "Named senior team" },
-        { value: "90 days", label: "Initial term" },
       ]}
       image={{
         src: "/images/city-banner.svg",

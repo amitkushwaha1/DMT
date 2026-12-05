@@ -174,18 +174,10 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                   title: d.title,
                   detail: d.body.split(". ")[0],
                 })),
-                stats: service.highlights.slice(0, 2).map((s) => ({
-                  value: s.value,
-                  label: s.label,
-                })),
               }}
             />
             <dl className="mt-6 grid grid-cols-3 items-stretch gap-2.5">
-              {[
-                { value: "1 strategist", label: "Named owner on your account" },
-                { value: "90 days", label: "Initial term, then monthly" },
-                { value: "Monthly", label: "Written review and dashboard" },
-              ].map((h) => (
+              {service.highlights.map((h) => (
                 <div
                   key={h.label}
                   className="flex min-h-[88px] flex-col items-center justify-center rounded-xl border border-line bg-white/85 px-3 py-3.5 text-center shadow-[var(--shadow-soft)]"
@@ -217,8 +209,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 {service.short}
               </li>
               <li className="text-[0.86rem] leading-relaxed text-[#3f4c62]">
-                <span className="block font-semibold text-ink">Typical timeline</span>
-                90-day initial term, then monthly
+                <span className="block font-semibold text-ink">First step</span>
+                {service.process[0]?.title}
               </li>
               <li className="text-[0.86rem] leading-relaxed text-[#3f4c62]">
                 <span className="block font-semibold text-ink">Core deliverables</span>
