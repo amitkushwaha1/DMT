@@ -276,7 +276,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -right-20 bottom-0 h-[300px] w-[300px] rounded-full bg-violet-200/35 blur-[110px]"
+          className="pointer-events-none absolute -right-20 bottom-0 h-[300px] w-[300px] rounded-full bg-rose-200/35 blur-[110px]"
           aria-hidden="true"
         />
 

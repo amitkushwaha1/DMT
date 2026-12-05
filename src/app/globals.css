@@ -11,23 +11,23 @@
   --color-cloud-100: #f6f5fb;
   --color-cloud-200: #ecebf7;
 
-  --color-blue-600: #5a34c9;
-  --color-blue-500: #6d46e8;
-  --color-blue-400: #9b7cf2;
-  --color-blue-300: #c9b8fb;
-  --color-blue-200: #e6dcff;
-  --color-blue-100: #efe9ff;
-  --color-blue-50: #f7f4ff;
+  --color-blue-600: #9f1239;
+  --color-blue-500: #be123c;
+  --color-blue-400: #fb7185;
+  --color-blue-300: #fda4af;
+  --color-blue-200: #fecdd3;
+  --color-blue-100: #ffe4e6;
+  --color-blue-50: #fff1f2;
 
-  --color-blue-700: #45219e;
+  --color-blue-700: #881337;
 
   --color-gold-600: #B45309;
   --color-gold-500: #E08A1E;
   --color-gold-400: #F2B45C;
   --color-gold-100: #FDF1DE;
 
-  --color-violet-500: #6c4cf1;
-  --color-violet-100: #efebfe;
+  --color-violet-500: #be123c;
+  --color-violet-100: #ffe4e6;
 
   --color-steel-400: #9db0cd;
   --color-steel-300: #c3d0e6;
@@ -50,7 +50,7 @@
 
 :root {
   --shadow-soft: 0 1px 2px rgba(10, 31, 68, 0.04), 0 14px 34px -22px rgba(10, 31, 68, 0.28);
-  --shadow-lift: 0 2px 4px rgba(10, 31, 68, 0.05), 0 28px 60px -30px rgba(109, 70, 232, 0.32);
+  --shadow-lift: 0 2px 4px rgba(10, 31, 68, 0.05), 0 28px 60px -30px rgba(190, 18, 60, 0.32);
 }
 
 html {
@@ -147,8 +147,8 @@ body {
   gap: 0.4rem;
   padding: 0.34rem 0.72rem;
   border-radius: 999px;
-  border: 1px solid rgba(109, 70, 232, 0.22);
-  background: rgba(109, 70, 232, 0.08);
+  border: 1px solid rgba(190, 18, 60, 0.22);
+  background: rgba(190, 18, 60, 0.08);
   font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 600;
@@ -207,7 +207,7 @@ body {
   background: var(--color-blue-500);
   color: #fff;
   border-color: var(--color-blue-500);
-  box-shadow: 0 12px 26px -14px rgba(109, 70, 232, 0.55);
+  box-shadow: 0 12px 26px -14px rgba(190, 18, 60, 0.55);
 }
 
 .btn-primary:hover {
@@ -444,7 +444,7 @@ body {
 .field:focus {
   outline: none;
   border-color: var(--color-blue-500);
-  box-shadow: 0 0 0 3px rgba(109, 70, 232, 0.16);
+  box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.16);
 }
 
 textarea.field {
@@ -840,15 +840,15 @@ main img {
 .star-layer--1 {
   background-image:
     radial-gradient(1.4px 1.4px at 24px 36px, rgba(20, 184, 166, 0.32), transparent 60%),
-    radial-gradient(1.2px 1.2px at 128px 92px, rgba(108, 76, 241, 0.22), transparent 60%),
-    radial-gradient(1px 1px at 76px 180px, rgba(109, 70, 232, 0.20), transparent 60%);
+    radial-gradient(1.2px 1.2px at 128px 92px, rgba(190, 18, 60, 0.22), transparent 60%),
+    radial-gradient(1px 1px at 76px 180px, rgba(190, 18, 60, 0.20), transparent 60%);
   background-size: 220px 220px;
   animation: star-drift 90s linear infinite;
 }
 .star-layer--2 {
   background-image:
     radial-gradient(1.8px 1.8px at 60px 60px, rgba(20, 184, 166, 0.30), transparent 60%),
-    radial-gradient(1.4px 1.4px at 190px 150px, rgba(108, 76, 241, 0.16), transparent 60%);
+    radial-gradient(1.4px 1.4px at 190px 150px, rgba(190, 18, 60, 0.16), transparent 60%);
   background-size: 320px 320px;
   animation: star-drift 140s linear infinite reverse;
 }
@@ -908,6 +908,10 @@ h3 {
   text-shadow: 0 4px 8px rgba(20, 19, 38, 0.14), 0 10px 20px rgba(20, 19, 38, 0.08);
 }
 
+.font-hero {
+  text-shadow: 0 6px 14px rgba(20, 19, 38, 0.18), 0 18px 36px rgba(20, 19, 38, 0.1);
+}
+
 .display,
 .display-sm {
   text-shadow: 0 2px 4px rgba(20, 19, 38, 0.08), 0 6px 12px rgba(20, 19, 38, 0.05);
@@ -945,7 +949,7 @@ h3 {
   width: 0.46em;
   height: 0.46em;
   opacity: 0.65;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%236d46e8' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23be123c' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
 }
 
 .h2::after {
@@ -1040,7 +1044,7 @@ h3 {
   height: 0.62em;
   margin-right: 0.5em;
   vertical-align: -0.04em;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%236d46e8' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23be123c' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;

@@ -38,7 +38,7 @@ export default function OpengraphImage() {
             width: 520,
             height: 520,
             borderRadius: 999,
-            background: "rgba(109,70,232,0.4)",
+            background: "rgba(190,18,60,0.4)",
             filter: "blur(100px)",
           }}
         />
@@ -88,7 +88,7 @@ export default function OpengraphImage() {
           </div>
           <div
             style={{
-              color: "#9b7cf2",
+              color: "#fb7185",
               fontSize: 78,
               fontWeight: 800,
               lineHeight: 1.02,

@@ -8,7 +8,7 @@ export function CityHeroScene({ city }: { city: string }) {
     <div className="relative mx-auto h-[360px] w-full max-w-[520px] sm:h-[390px] lg:h-[420px]">
       {/* glow bed */}
       <div
-        className="pointer-events-none absolute inset-x-8 inset-y-10 rounded-full bg-gradient-to-br from-blue-300/40 via-violet-300/25 to-transparent blur-[70px]"
+        className="pointer-events-none absolute inset-x-8 inset-y-10 rounded-full bg-gradient-to-br from-blue-300/40 via-rose-300/25 to-transparent blur-[70px]"
         aria-hidden="true"
       />
 
@@ -62,7 +62,7 @@ export function CityHeroScene({ city }: { city: string }) {
               <div className="rounded-2xl border border-line bg-white p-4 shadow-[0_45px_90px_-45px_rgba(10,31,68,0.65)]">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-violet-500 text-white">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-gold-500 text-white">
                       <Icon name="sparkles" size={12} />
                     </span>
                     <p className="text-[0.64rem] font-semibold text-navy-900">AI answer</p>

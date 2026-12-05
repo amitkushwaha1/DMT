@@ -28,7 +28,7 @@ export function CtaBand({
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-32 -right-24 h-[320px] w-[320px] rounded-full bg-violet-300/25 blur-[90px]"
+          className="pointer-events-none absolute -bottom-32 -right-24 h-[320px] w-[320px] rounded-full bg-rose-300/25 blur-[90px]"
           aria-hidden="true"
         />
 

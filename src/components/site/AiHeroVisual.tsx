@@ -63,10 +63,10 @@ const typeIcon: Record<HeroScene, IconName> = {
 const platforms = ["/logos/chatgpt.svg", "/logos/gemini.svg", "/logos/perplexity.svg", "/logos/claude.svg"];
 
 const palettes = [
-  { a: "#6d46e8", b: "#e0577a", c: "#F5A623" },
-  { a: "#5a34c9", b: "#a78bfa", c: "#F5A623" },
-  { a: "#e0577a", b: "#6d46e8", c: "#F2B45C" },
-  { a: "#7c5cf5", b: "#F5A623", c: "#e0577a" },
+  { a: "#be123c", b: "#e0577a", c: "#F5A623" },
+  { a: "#9f1239", b: "#fb7185", c: "#F5A623" },
+  { a: "#e0577a", b: "#be123c", c: "#F2B45C" },
+  { a: "#be123c", b: "#F5A623", c: "#e0577a" },
 ];
 
 type Point = { title: string; detail?: string };

@@ -85,7 +85,7 @@ export default function AiAuditPage() {
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-32 left-1/4 h-[360px] w-[360px] rounded-full bg-violet-500/15 blur-[110px]"
+          className="pointer-events-none absolute -bottom-32 left-1/4 h-[360px] w-[360px] rounded-full bg-rose-500/15 blur-[110px]"
           aria-hidden="true"
         />
 
