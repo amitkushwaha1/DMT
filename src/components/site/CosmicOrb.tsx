@@ -7,7 +7,7 @@ const platforms = [
   { name: "Perplexity", logo: "/logos/perplexity.svg", orbit: 0, delay: 12.57, accent: "#20B2AA", full: false, dark: false, blend: false },
   { name: "Claude", logo: "/logos/claude.svg", orbit: 0, delay: 18.86, accent: "#D97757", full: false, dark: false, blend: false },
   { name: "DeepSeek", logo: "/logos/deepseek.svg", orbit: 0, delay: 25.14, accent: "#4D6BFE", full: false, dark: false, blend: false },
-  { name: "Grok", logo: "/logos/grok.svg", orbit: 0, delay: 31.43, accent: "#E5E7EB", full: false, dark: false, blend: true },
+  { name: "Grok", logo: "/logos/grok-official.jpg", orbit: 0, delay: 31.43, accent: "#E5E7EB", full: false, dark: false, blend: true },
   { name: "Copilot", logo: "/logos/copilot.svg", orbit: 0, delay: 37.71, accent: "#2563EB", full: false, dark: false, blend: false },
 ];
 
