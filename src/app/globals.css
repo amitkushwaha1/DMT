@@ -979,28 +979,22 @@ section:nth-of-type(3n + 2)::after {
   }
 }
 
-/* Heading depth + sparkle accents */
-.display,
-.display-sm,
-.h2,
-.h3,
+/* Heading depth: a soft shadow behind every heading so it lifts off the page.
+   Derived from the palette navy, so it works on both light and dark sections. */
 h1,
 h2,
-h3 {
-  text-shadow: 0 6px 12px rgba(17,45,78, 0.18), 0 14px 28px rgba(17,45,78, 0.1);
-}
-
-.font-hero {
-  text-shadow: 0 6px 14px rgba(17,45,78, 0.18), 0 18px 36px rgba(17,45,78, 0.1);
-}
-
+h3,
+h4,
+.h1,
+.h2,
+.h3,
 .display,
-.display-sm {
-  text-shadow: 0 2px 4px rgba(17,45,78, 0.08), 0 6px 12px rgba(17,45,78, 0.05);
-}
-
-.h2 {
-  text-shadow: 0 8px 16px rgba(17,45,78, 0.24), 0 20px 42px rgba(17,45,78, 0.14);
+.display-sm,
+.font-hero {
+  text-shadow:
+    0 1px 2px rgba(17, 45, 78, 0.35),
+    0 6px 14px rgba(17, 45, 78, 0.22),
+    0 18px 40px rgba(17, 45, 78, 0.16);
 }
 
 .display,
