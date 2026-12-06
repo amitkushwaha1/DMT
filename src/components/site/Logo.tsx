@@ -7,11 +7,11 @@ export function Logo({ variant = "light" }: { variant?: "light" | "dark" }) {
 
   return (
     <Link href="/" aria-label={`${site.name} - home`} className="flex shrink-0 items-center gap-2.5">
-      <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[linear-gradient(145deg,#be123c_0%,#7f1030_55%,#E08A1E_100%)] shadow-[0_10px_24px_-12px_rgba(190,18,60,0.85)] ring-1 ring-black/10">
+      <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[linear-gradient(145deg,#12294f_0%,#0a1f44_60%,#061530_100%)] shadow-[0_10px_24px_-14px_rgba(10,31,68,0.75)] ring-1 ring-[#E8C27A]/70">
         <svg viewBox="0 0 96 96" className="h-6 w-6" aria-hidden="true" focusable="false">
           <g transform="translate(13.5 .6)">
             <path fill="#FFFFFF" fillRule="evenodd" d="M4 6H22A42 42 0 0 1 22 90H4Z M22 24A24 24 0 0 1 22 72Z" />
-            <path fill="#F5A623" d="M63.4 6.6L58.9 20.4L49.6 11.1Z" />
+            <path fill="#E8C27A" d="M63.4 6.6L58.9 20.4L49.6 11.1Z" />
           </g>
         </svg>
       </span>
