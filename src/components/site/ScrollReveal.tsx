@@ -33,10 +33,14 @@ export function ScrollReveal() {
         { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
       );
 
-      els.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        const alreadyVisible = rect.top < window.innerHeight * 0.95 && rect.bottom > 0;
-        if (alreadyVisible) return;
+      // Read every rect before writing any style. Interleaving reads and writes
+      // forces the browser to recalculate layout once per element.
+      const viewport = window.innerHeight * 0.95;
+      const rects = els.map((el) => el.getBoundingClientRect());
+
+      els.forEach((el, i) => {
+        const rect = rects[i];
+        if (rect.top < viewport && rect.bottom > 0) return;
 
         const delay = Number(el.dataset.delay ?? 0);
         el.style.opacity = "0";

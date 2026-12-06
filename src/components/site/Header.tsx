@@ -94,13 +94,22 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 16);
-      const hero = document.querySelector("main section");
-      const threshold = hero ? hero.getBoundingClientRect().height / 2 : 240;
-      setBarHidden(window.scrollY > threshold);
+    // A fixed threshold avoids reading the hero's geometry on mount, which
+    // would force a full-document layout right after hydration.
+    const threshold = 360;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      setScrolled(y > 16);
+      setBarHidden(y > threshold);
+      ticking = false;
     };
-    onScroll();
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -183,33 +192,28 @@ export function Header() {
               />
               {site.phoneUS}
             </a>
-            <span className="h-3 w-px bg-line" />
-            <Link
-              href="/contact"
-              className="inline-flex h-6 items-center gap-1 rounded-full bg-[#F5A623] px-2.5 text-[0.68rem] font-semibold text-navy-900 transition-colors hover:bg-[#FFBE4D]"
-            >
-              Contact us
-              <Icon name="arrow-right" size={10} />
-            </Link>
           </div>
         </div>
       </div>
 
-        {/* floating navy bar */}
+        {/* floating nav bar */}
         <div className="relative px-2 pb-2 pt-2 sm:px-4 sm:pb-3">
           <div
-            className={`mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 rounded-lg bg-[linear-gradient(180deg,#fbf6ec_0%,#f4ead9_100%)] px-3 ring-1 ring-[#e6d7c0] sm:px-5 ${
+            onMouseEnter={cancelClose}
+            onMouseLeave={scheduleClose}
+            className={`mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 rounded-xl bg-[linear-gradient(100deg,#3f0a1f_0%,#2a0715_52%,#3a0a1d_100%)] px-3 ring-1 ring-white/10 sm:px-5 ${
               scrolled
-                ? "shadow-[0_18px_40px_-24px_rgba(84,58,18,0.35)]"
-                : "shadow-[0_10px_30px_-26px_rgba(84,58,18,0.3)]"
+                ? "shadow-[0_18px_44px_-22px_rgba(63,10,31,0.65)]"
+                : "shadow-[0_12px_34px_-24px_rgba(63,10,31,0.55)]"
             }`}
           >
-            <Logo variant="light" />
+            <Logo variant="dark" />
 
             <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
               <Link
                 href="/"
-                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-navy-900 transition-colors hover:text-[#B45309]"
+                onMouseEnter={() => setOpen(null)}
+                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
               >
                 Home
               </Link>
@@ -229,7 +233,7 @@ export function Header() {
                     onMouseEnter={() => openMenu(name)}
                     onClick={() => setOpen(isOpen ? null : name)}
                     aria-expanded={isOpen}
-                    className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-navy-900 transition-colors hover:text-[#B45309]"
+                    className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
                   >
                     {name}
                     {caret(name)}
@@ -242,7 +246,7 @@ export function Header() {
                   type="button"
                   onClick={() => setOpen(open === "Pricing" ? null : "Pricing")}
                   aria-expanded={open === "Pricing"}
-                  className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-navy-900 transition-colors hover:text-[#B45309]"
+                  className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
                 >
                   Pricing
                   {caret("Pricing")}
@@ -250,7 +254,8 @@ export function Header() {
               </div>
               <Link
                 href="/blog"
-                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-navy-900 transition-colors hover:text-[#B45309]"
+                onMouseEnter={() => setOpen(null)}
+                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
               >
                 Blogs
               </Link>
@@ -259,7 +264,7 @@ export function Header() {
             <div className="flex items-center gap-2">
               <Link
                 href="/contact"
-                className="inline-flex h-9 items-center justify-center rounded border border-[#E8C27A]/50 bg-[#0f2547] px-3 text-[0.74rem] font-semibold text-[#F2D49B] transition-colors hover:bg-[#1b3768] sm:h-10 sm:px-4 sm:text-[0.8rem]"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#f43f5e_0%,#be123c_100%)] px-3 text-[0.74rem] font-semibold text-white ring-1 ring-white/20 transition-[filter] hover:brightness-110 sm:h-10 sm:px-4 sm:text-[0.8rem]"
               >
                 Contact Us
               </Link>
@@ -276,18 +281,16 @@ export function Header() {
           </div>
 
           {open === "Pricing" ? (
-            <div
-              className="absolute inset-x-2 top-full z-50 mt-1 flex justify-center sm:inset-x-4"
-              onMouseLeave={scheduleClose}
-            >
-              <PricingMenu onNavigate={() => setOpen(null)} />
+            <div className="pointer-events-none absolute inset-x-2 top-full z-50 mt-1 flex justify-center sm:inset-x-4">
+              <div className="pointer-events-auto" onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
+                <PricingMenu onNavigate={() => setOpen(null)} />
+              </div>
             </div>
           ) : open && megaKey[open] ? (
-            <div
-              className="absolute inset-x-2 top-full z-50 mt-1 flex justify-center sm:inset-x-4"
-              onMouseLeave={scheduleClose}
-            >
-              <MegaMenu section={megaKey[open]} onNavigate={() => setOpen(null)} />
+            <div className="pointer-events-none absolute inset-x-2 top-full z-50 mt-1 flex justify-center sm:inset-x-4">
+              <div className="pointer-events-auto" onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
+                <MegaMenu section={megaKey[open]} onNavigate={() => setOpen(null)} />
+              </div>
             </div>
           ) : null}
         </div>

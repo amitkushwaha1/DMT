@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
 
 export function Logo({ variant = "light" }: { variant?: "light" | "dark" }) {
   const wordInk = variant === "light" ? "#0A1F44" : "#FFFFFF";
   const sub = variant === "light" ? "#B45309" : "#F2B45C";
 
   return (
-    <Link href="/" aria-label={`${site.name} - home`} className="flex shrink-0 items-center gap-2.5">
+    <Link href="/" className="flex shrink-0 items-center gap-2.5">
       <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[linear-gradient(145deg,#12294f_0%,#0a1f44_60%,#061530_100%)] shadow-[0_10px_24px_-14px_rgba(10,31,68,0.75)] ring-1 ring-[#E8C27A]/70">
         <svg viewBox="0 0 96 96" className="h-6 w-6" aria-hidden="true" focusable="false">
           <g transform="translate(13.5 .6)">

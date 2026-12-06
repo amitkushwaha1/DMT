@@ -269,8 +269,8 @@ function getAnswer(input: string): Answer {
   return match ? match.answer : fallback;
 }
 
-export function ChatWidget() {
-  const [open, setOpen] = useState(false);
+export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   const [messages, setMessages] = useState<Msg[]>([greeting]);
   const [value, setValue] = useState("");
   const [typing, setTyping] = useState(false);

@@ -101,9 +101,12 @@ const nextConfig = {
   trailingSlash: true,
   cacheComponents: true,
   partialPrefetching: true,
+
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2678400,
+    deviceSizes: [640, 828, 1080, 1920],
+    imageSizes: [64, 128, 256, 384],
   },
   async rewrites() {
     return [

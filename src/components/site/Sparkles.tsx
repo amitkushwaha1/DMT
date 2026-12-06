@@ -70,7 +70,8 @@ export function Sparkles({
   variant?: keyof typeof layouts;
   className?: string;
 }) {
-  const stars = layouts[variant] ?? layouts.section;
+  const limit = variant === "hero" ? 9 : variant === "cta" ? 6 : 7;
+  const stars = (layouts[variant] ?? layouts.section).slice(0, limit);
 
   return (
     <div

@@ -7,7 +7,7 @@ const platforms = [
   { name: "Perplexity", logo: "/logos/perplexity.svg", orbit: 0, delay: 12.57, accent: "#20B2AA", full: false, dark: false, blend: false },
   { name: "Claude", logo: "/logos/claude.svg", orbit: 0, delay: 18.86, accent: "#D97757", full: false, dark: false, blend: false },
   { name: "DeepSeek", logo: "/logos/deepseek.svg", orbit: 0, delay: 25.14, accent: "#4D6BFE", full: false, dark: false, blend: false },
-  { name: "Grok", logo: "/logos/grok-official.jpg", orbit: 0, delay: 31.43, accent: "#E5E7EB", full: false, dark: false, blend: true },
+  { name: "Grok", logo: "/logos/grok.svg", orbit: 0, delay: 31.43, accent: "#E5E7EB", full: false, dark: false, blend: true },
   { name: "Copilot", logo: "/logos/copilot.svg", orbit: 0, delay: 37.71, accent: "#2563EB", full: false, dark: false, blend: false },
 ];
 
@@ -20,8 +20,8 @@ const palette = ["#e8f1ff", "#a8ceff", "#fb7185", "#F2B45C", "#fb7185", "#ffffff
 
 function armDots(arm: number): Dot[] {
   const dots: Dot[] = [];
-  for (let i = 0; i < 64; i++) {
-    const t = i / 63;
+  for (let i = 0; i < 24; i++) {
+    const t = i / 23;
     const radius = 30 + t * 196;
     const angle = (arm * 120 + t * 210) * (Math.PI / 180);
     const jitter = (((i * 37) % 13) / 13 - 0.5) * 1.4;
@@ -41,7 +41,7 @@ function armDots(arm: number): Dot[] {
 const arms = [0, 1, 2].map((i) => ({ i, dots: armDots(i) }));
 
 /* ---------- drifting AI data points (3D depth) ---------- */
-const particles = Array.from({ length: 44 }).map((_, i) => {
+const particles = Array.from({ length: 12 }).map((_, i) => {
   const angle = ((i * 137.508) % 360) * (Math.PI / 180);
   const radius = 8 + ((i * 41) % 44);
   const depth = 0.42 + ((i * 17) % 10) / 13;
@@ -78,7 +78,7 @@ export function CosmicOrb() {
       <div className="cosmic-scene relative aspect-square w-full overflow-hidden rounded-[26px]">
         {/* dense star field */}
         <svg viewBox="0 0 600 600" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          {Array.from({ length: 150 }).map((_, i) => {
+          {Array.from({ length: 40 }).map((_, i) => {
             const x = (i * 137.508 + ((i * 29) % 17)) % 600;
             const y = (i * 79.31 + ((i * 53) % 31)) % 600;
             const big = i % 13 === 0;
@@ -144,19 +144,6 @@ export function CosmicOrb() {
           className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[74%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(3,6,18,0.62),rgba(8,14,40,0.38)_46%,transparent_72%)] blur-2xl"
           aria-hidden="true"
         />
-        <div
-          className="pointer-events-none absolute left-[46%] top-[40%] z-10 h-[46%] w-[46%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.45),transparent_68%)] blur-2xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute left-[64%] top-[62%] z-10 h-[36%] w-[36%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.32),transparent_70%)] blur-2xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute left-[34%] top-[66%] z-10 h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(236,72,153,0.24),transparent_72%)] blur-2xl"
-          aria-hidden="true"
-        />
-
         {/* human + AI handshake floating in the universe */}
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
           <Image
@@ -303,7 +290,6 @@ export function CosmicOrb() {
               strokeLinecap="round"
               opacity="0.8"
               filter="url(#netGlow)"
-              className="network-flow"
             />
           </g>
 
@@ -321,7 +307,6 @@ export function CosmicOrb() {
               strokeLinecap="round"
               opacity="0.8"
               filter="url(#netGlow)"
-              className="network-flow"
             />
           </g>
         </svg>

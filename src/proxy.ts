@@ -1,14 +1,58 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { servicesBySlug } from "@/lib/services";
+import { services, servicesBySlug } from "@/lib/services";
 import { planPages } from "@/lib/planPages";
-import { whiteLabelBySlug } from "@/lib/whiteLabel";
+import { whiteLabelPages, whiteLabelBySlug } from "@/lib/whiteLabel";
 import { industryPageBySlug } from "@/lib/industryPages";
-import { areaBySlug } from "@/lib/areas";
-import { hireBySlug } from "@/lib/hire";
+import { areaPages, areaBySlug } from "@/lib/areas";
+import { hirePages, hireBySlug } from "@/lib/hire";
 import { posts } from "@/lib/content";
+import { hirePath, pricingPath, servicePath, whiteLabelPath } from "@/lib/paths";
 
 const postSlugs = new Set(posts.map((post) => post.slug));
+
+const knownFirst = new Set<string>([
+  "about-us",
+  "ai-audit",
+  "ai-marketing",
+  "ai-receptionist",
+  "api",
+  "areas",
+  "badges",
+  "blog",
+  "brand",
+  "careers",
+  "case-studies",
+  "certs",
+  "cities",
+  "contact",
+  "content-status",
+  "flags",
+  "geo-aeo-services",
+  "hire",
+  "images",
+  "industries",
+  "locations",
+  "logos",
+  "opengraph-image",
+  "pricing",
+  "privacy-policy",
+  "services",
+  "signal-ai-system",
+  "sitemap.xml",
+  "terms-of-service",
+  "tools",
+  "white-label",
+  "_next",
+  ...services.map((s) => servicePath(s.slug).split("/")[1]),
+  ...whiteLabelPages.map((p) => whiteLabelPath(p.slug).split("/")[1]),
+  ...Object.keys(planPages).map((slug) => pricingPath(slug).split("/")[1]),
+  ...hirePages.map((p) => hirePath(p.slug).split("/")[1]),
+  ...areaPages.flatMap((a) => [
+    `${a.slug}-digital-marketing-agency`,
+    `${a.slug}-seo-company`,
+  ]),
+]);
 
 function notFoundPage() {
   return new NextResponse(
@@ -78,6 +122,15 @@ export function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
   const segments = pathname.split("/").filter(Boolean);
+  const first = segments[0] ?? "";
+  if (
+    first &&
+    !knownFirst.has(first) &&
+    !first.startsWith(".") &&
+    !first.includes(".")
+  ) {
+    return notFoundPage();
+  }
   if (segments.length === 2 && isKnownSlug(segments[0], segments[1]) === false) {
     return notFoundPage();
   }
