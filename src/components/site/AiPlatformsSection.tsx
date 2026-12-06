@@ -68,7 +68,7 @@ export function AiPlatformsSection() {
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
                   <Icon name={f.icon} size={13} />
                 </span>
-                <span className="text-[0.78rem] font-medium text-[#2a3448]">{f.label}</span>
+                <span className="text-[0.78rem] font-medium text-[#112D4E]">{f.label}</span>
               </div>
             ))}
           </div>
@@ -100,13 +100,13 @@ export function AiPlatformsSection() {
 
         {/* right: platform visibility card */}
         <div className="reveal relative" data-delay="80">
-          <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-3 shadow-[0_30px_70px_-45px_rgba(10,31,68,0.45)]">
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-3 shadow-[0_30px_70px_-45px_rgba(17,45,78,0.45)]">
             <div
-              className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(28, 77, 141,0.14),transparent_70%)] blur-2xl"
+              className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(63,114,175,0.14),transparent_70%)] blur-2xl"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute -bottom-14 -left-10 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(28, 77, 141,0.12),transparent_70%)] blur-2xl"
+              className="pointer-events-none absolute -bottom-14 -left-10 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(63,114,175,0.12),transparent_70%)] blur-2xl"
               aria-hidden="true"
             />
 

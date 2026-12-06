@@ -16,7 +16,7 @@ export function Accordion({
   const baseId = useId();
 
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_60px_-48px_rgba(10,31,68,0.5)]">
+    <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_60px_-48px_rgba(17,45,78,0.5)]">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
@@ -35,7 +35,7 @@ export function Accordion({
                 </span>
                 <span
                   className={`flex-1 text-[0.95rem] font-semibold leading-snug transition-colors ${
-                    isOpen ? "text-navy-900" : "text-[#2a3448] group-hover:text-blue-600"
+                    isOpen ? "text-navy-900" : "text-[#112D4E] group-hover:text-blue-600"
                   }`}
                 >
                   {item.q}

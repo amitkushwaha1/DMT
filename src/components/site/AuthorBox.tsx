@@ -32,7 +32,7 @@ export function AuthorBox({
             <span className="ml-2 text-[0.78rem] font-normal text-muted">{author.role}</span>
           </p>
           <p className="mt-1 text-[0.72rem] text-muted">{author.credentials}</p>
-          <p className="mt-2 text-[0.82rem] leading-relaxed text-[#3f4c62]">{author.bio}</p>
+          <p className="mt-2 text-[0.82rem] leading-relaxed text-[#112D4E]">{author.bio}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.7rem] text-muted">
             <span className="flex items-center gap-1.5">
               <Icon name="check" size={12} className="text-blue-500" />

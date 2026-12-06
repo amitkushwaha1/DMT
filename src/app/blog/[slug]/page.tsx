@@ -131,7 +131,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               <p className="text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-blue-600">
                 How this was researched
               </p>
-              <p className="mt-2 text-[0.85rem] leading-relaxed text-[#3f4c62]">
+              <p className="mt-2 text-[0.85rem] leading-relaxed text-[#112D4E]">
                 This article is based on work delivered for clients and reviewed by our editorial
                 team. Claims are checked against primary sources — platform documentation, client
                 analytics or our own research. Corrections and clarifications are welcome at{" "}

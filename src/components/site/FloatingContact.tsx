@@ -8,7 +8,7 @@ export function FloatingContact() {
         <Link
           href="/contact"
           aria-label="Contact us"
-          className="flex h-12 items-center gap-2 rounded-full border border-line bg-navy-900 px-4 text-[0.78rem] font-medium text-white shadow-[0_16px_40px_-24px_rgba(10,31,68,0.55)] transition-colors hover:bg-blue-600"
+          className="flex h-12 items-center gap-2 rounded-full border border-line bg-navy-900 px-4 text-[0.78rem] font-medium text-white shadow-[0_16px_40px_-24px_rgba(17,45,78,0.55)] transition-colors hover:bg-blue-600"
         >
           <Icon name="mail" size={16} />
           Contact

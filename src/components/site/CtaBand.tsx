@@ -20,7 +20,7 @@ export function CtaBand({
 }) {
   return (
     <section className="shell pb-16 md:pb-24">
-      <div className="reveal relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(150deg,#f7f4ee_0%,#ffffff_52%,#fff8ec_100%)] px-6 py-14 text-center md:px-14 md:py-20">
+      <div className="reveal relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(150deg,#F9F7F7_0%,#F9F7F7_52%,#F9F7F7_100%)] px-6 py-14 text-center md:px-14 md:py-20">
         <div className="hairline-grid-light absolute inset-0 opacity-60" aria-hidden="true" />
         <Sparkles variant="cta" />
         <div

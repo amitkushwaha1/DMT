@@ -336,12 +336,12 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
           <span className="hidden shrink-0 text-[0.78rem] font-semibold text-navy-900 sm:block">
             In {area.city} we run
           </span>
-          <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
+          <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#112D4E_6%,#112D4E_94%,transparent)]">
             <div className="marquee items-center gap-8">
               {[...capabilities, ...capabilities].map((c, i) => (
                 <span
                   key={`${c}-${i}`}
-                  className="flex items-center gap-8 whitespace-nowrap text-[0.86rem] font-medium text-[#8190a8]"
+                  className="flex items-center gap-8 whitespace-nowrap text-[0.86rem] font-medium text-[#3F72AF]"
                 >
                   {c}
                   <span className="h-1 w-1 rounded-full bg-blue-300" aria-hidden="true" />
@@ -375,7 +375,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                 <p className="text-[0.72rem] font-semibold text-blue-600">
                   {item.k}
                 </p>
-                <p className="mt-2 text-[0.84rem] leading-relaxed text-[#33425c]">{item.v}</p>
+                <p className="mt-2 text-[0.84rem] leading-relaxed text-[#112D4E]">{item.v}</p>
               </div>
             ))}
           </div>
@@ -397,7 +397,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
               </p>
 
               <div className="mt-6 rounded-2xl border border-line bg-cloud-50 p-5">
-                <p className="text-[0.86rem] leading-relaxed text-[#33425c]">
+                <p className="text-[0.86rem] leading-relaxed text-[#112D4E]">
                   <span className="font-semibold text-navy-900">How we handle it:</span> one demand
                   map for the metro, split by neighbourhood and category, then SEO, AI citations and
                   paid media planned against the same priorities.
@@ -438,7 +438,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                 {area.neighbourhoods.map((n) => (
                   <span
                     key={n}
-                    className="rounded-full border border-line bg-cloud-50 px-3 py-1.5 text-[0.75rem] text-[#33425c]"
+                    className="rounded-full border border-line bg-cloud-50 px-3 py-1.5 text-[0.75rem] text-[#112D4E]"
                   >
                     {n}
                   </span>
@@ -502,7 +502,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
           <div className="mt-10 grid gap-x-12 gap-y-9 sm:grid-cols-2">
             {rules.map((r, i) => (
               <div key={r.no} className="reveal flex gap-5" data-delay={i * 40}>
-                <span className="font-display text-[1.6rem] font-bold leading-none tracking-[-0.03em] text-blue-200">
+                <span className="font-display text-[1.6rem] font-bold leading-none tracking-[-0.03em] text-blue-500">
                   {r.no}
                 </span>
                 <div>
@@ -555,7 +555,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                     {row.leak}
                   </p>
                   <p className="text-[0.83rem] leading-relaxed text-muted">{row.why}</p>
-                  <p className="text-[0.83rem] leading-relaxed text-[#33425c]">{row.fix}</p>
+                  <p className="text-[0.83rem] leading-relaxed text-[#112D4E]">{row.fix}</p>
                 </div>
               ))}
             </div>
@@ -678,12 +678,6 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                 className="reveal relative overflow-hidden rounded-2xl border border-line p-6 md:p-7"
                 data-delay={i * 40}
               >
-                <span
-                  className="pointer-events-none absolute -right-3 -top-4 font-display text-[4rem] font-bold leading-none text-cloud-100"
-                  aria-hidden="true"
-                >
-                  0{i + 1}
-                </span>
                 <span className="relative inline-flex rounded-full bg-blue-50 px-2.5 py-1 text-[0.68rem] font-semibold text-blue-700">
                   {p.window}
                 </span>
@@ -691,7 +685,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                   {p.title}
                 </h3>
                 <p className="relative mt-2 text-[0.85rem] leading-relaxed text-muted">{p.body}</p>
-                <p className="relative mt-4 border-t border-line pt-3 text-[0.8rem] leading-relaxed text-[#33425c]">
+                <p className="relative mt-4 border-t border-line pt-3 text-[0.8rem] leading-relaxed text-[#112D4E]">
                   <span className="font-semibold text-navy-900">Deliverable: </span>
                   {p.deliverable}
                 </p>
@@ -705,7 +699,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
             </p>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {monthly.map((m) => (
-                <li key={m} className="flex items-start gap-2 text-[0.83rem] text-[#33425c]">
+                <li key={m} className="flex items-start gap-2 text-[0.83rem] text-[#112D4E]">
                   <Icon name="check" size={13} className="mt-[3px] shrink-0 text-gold-600" />
                   {m}
                 </li>
@@ -733,7 +727,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                 key={col.label}
                 className={
                   col.featured
-                    ? "reveal relative rounded-2xl bg-[#071733] p-6 text-white shadow-[0_30px_60px_-40px_rgba(10,31,68,0.8)]"
+                    ? "reveal relative rounded-2xl bg-[#112D4E] p-6 text-white shadow-[0_30px_60px_-40px_rgba(17,45,78,0.8)]"
                     : "reveal relative rounded-2xl border border-line bg-white p-6"
                 }
                 data-delay={i * 40}

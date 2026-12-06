@@ -38,7 +38,7 @@ export function GetStartedForm() {
 
           <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
             {checks.map((c) => (
-              <li key={c} className="flex items-start gap-2 text-[0.85rem] text-[#33425c]">
+              <li key={c} className="flex items-start gap-2 text-[0.85rem] text-[#112D4E]">
                 <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-gold-100 text-gold-600">
                   <Icon name="check" size={10} />
                 </span>

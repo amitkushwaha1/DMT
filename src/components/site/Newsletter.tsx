@@ -47,7 +47,7 @@ export function Newsletter() {
             if (state !== "idle") setState("idle");
           }}
           placeholder="Enter your email"
-          className="h-12 w-full rounded-xl border border-line bg-white px-4 text-[0.88rem] text-ink placeholder:text-[#9c8b76] focus:border-blue-500 focus:outline-none"
+          className="h-12 w-full rounded-xl border border-line bg-white px-4 text-[0.88rem] text-ink placeholder:text-[#112D4E] focus:border-blue-500 focus:outline-none"
           aria-invalid={state === "error"}
         />
         <button type="submit" disabled={state === "loading" || state === "done"} className="btn btn-primary h-12 shrink-0">

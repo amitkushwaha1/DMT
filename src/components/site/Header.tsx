@@ -149,11 +149,11 @@ export function Header() {
       >
         {/* utility bar */}
         <div
-          className={`hidden overflow-hidden border-b border-line/70 bg-[linear-gradient(90deg,#faf8f3_0%,#ffffff_55%,#f6f2e9_100%)] transition-all duration-300 md:block ${
+          className={`hidden overflow-hidden border-b border-line/70 bg-[linear-gradient(90deg,#F9F7F7_0%,#F9F7F7_55%,#F9F7F7_100%)] transition-all duration-300 md:block ${
             barHidden ? "max-h-0 border-transparent opacity-0" : "max-h-12 opacity-100"
           }`}
         >
-          <div className="mx-auto flex h-10 max-w-[1400px] items-center justify-between gap-4 px-4 text-[0.74rem] text-[#3f4c62] sm:px-6">
+          <div className="mx-auto flex h-10 max-w-[1400px] items-center justify-between gap-4 px-4 text-[0.74rem] text-[#112D4E] sm:px-6">
           <a
             href={`mailto:${site.email}`}
             className="group flex items-center gap-2 font-semibold text-navy-900 transition-colors hover:text-blue-600"
@@ -201,10 +201,10 @@ export function Header() {
           <div
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
-            className={`mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 rounded-xl bg-[linear-gradient(100deg,#1c4d8d_0%,#1c4d8d_56%,#17407a_100%)] px-3 ring-1 ring-white/15 sm:px-5 ${
+            className={`mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 rounded-xl bg-[#112D4E] px-3 ring-1 ring-white/15 sm:px-5 ${
               scrolled
-                ? "shadow-[0_18px_44px_-22px_rgba(10,31,68,0.6)]"
-                : "shadow-[0_12px_34px_-24px_rgba(10,31,68,0.5)]"
+                ? "shadow-[0_18px_44px_-22px_rgba(17,45,78,0.6)]"
+                : "shadow-[0_12px_34px_-24px_rgba(17,45,78,0.5)]"
             }`}
           >
             <Logo variant="dark" />
@@ -264,7 +264,7 @@ export function Header() {
             <div className="flex items-center gap-2">
               <Link
                 href="/contact"
-                className="inline-flex h-9 items-center justify-center rounded-lg bg-white px-3 text-[0.74rem] font-semibold text-[#0B1C33] ring-1 ring-white/50 shadow-[0_8px_22px_-14px_rgba(7,17,31,0.9)] transition-colors hover:bg-[#F7F5F1] sm:h-10 sm:px-4 sm:text-[0.8rem]"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-white px-3 text-[0.74rem] font-semibold text-[#112D4E] ring-1 ring-white/50 shadow-[0_8px_22px_-14px_rgba(17,45,78,0.9)] transition-colors hover:bg-[#F9F7F7] sm:h-10 sm:px-4 sm:text-[0.8rem]"
               >
                 Contact Us
               </Link>
@@ -384,7 +384,7 @@ export function Header() {
                                         <Link
                                           href={l.href}
                                           onClick={() => setMobileOpen(false)}
-                                          className="block py-1.5 text-[0.82rem] text-[#3f4c62]"
+                                          className="block py-1.5 text-[0.82rem] text-[#112D4E]"
                                         >
                                           {l.label}
                                         </Link>
@@ -402,7 +402,7 @@ export function Header() {
                             key={`${l.label}-${l.href}`}
                             href={l.href}
                             onClick={() => setMobileOpen(false)}
-                            className="block border-b border-line/60 py-2.5 text-[0.86rem] text-[#3f4c62] last:border-0"
+                            className="block border-b border-line/60 py-2.5 text-[0.86rem] text-[#112D4E] last:border-0"
                           >
                             {l.label}
                           </Link>
@@ -425,13 +425,13 @@ export function Header() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[linear-gradient(135deg,#245FA8_0%,#1C4D8D_100%)] text-[0.9rem] font-semibold text-white ring-1 ring-white/30"
+              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[linear-gradient(135deg,#112D4E_0%,#112D4E_100%)] text-[0.9rem] font-semibold text-white ring-1 ring-white/30"
             >
               Contact Us
               <Icon name="arrow-right" size={16} />
             </Link>
 
-            <div className="mt-6 space-y-2 rounded-lg border border-line bg-cloud-50 p-4 text-[0.8rem] text-[#33425c]">
+            <div className="mt-6 space-y-2 rounded-lg border border-line bg-cloud-50 p-4 text-[0.8rem] text-[#112D4E]">
               <a href={`tel:${site.phoneIN.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2">
                 <Icon name="phone" size={14} className="text-blue-600" />
                 {site.phoneIN}

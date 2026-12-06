@@ -36,7 +36,7 @@ export function MegaMenu({
 
   return (
     <div
-      className={`mega-panel w-full overflow-hidden rounded-2xl border border-line bg-white shadow-[0_40px_90px_-40px_rgba(10,31,68,0.55)] ${width}`}
+      className={`mega-panel w-full overflow-hidden rounded-2xl border border-line bg-white shadow-[0_40px_90px_-40px_rgba(17,45,78,0.55)] ${width}`}
     >
       <div className={`grid gap-3 p-3 ${cols}`}>
         {data.categories.map((cat) => (
@@ -60,7 +60,7 @@ export function MegaMenu({
                   <Link
                     href={link.href}
                     onClick={onNavigate}
-                    className="group flex items-center gap-1.5 rounded-md px-1.5 py-[5px] text-[0.755rem] leading-snug text-[#33425c] transition-colors hover:bg-cloud-50 hover:text-blue-600"
+                    className="group flex items-center gap-1.5 rounded-md px-1.5 py-[5px] text-[0.755rem] leading-snug text-[#112D4E] transition-colors hover:bg-cloud-50 hover:text-blue-600"
                   >
                     <Icon
                       name="chevron-right"
@@ -82,7 +82,7 @@ export function MegaMenu({
         ))}
 
         {/* promo */}
-        <div className="flex flex-col rounded-xl border border-line bg-[linear-gradient(180deg,#f7faff_0%,#ffffff_70%)] p-4">
+        <div className="flex flex-col rounded-xl border border-line bg-[linear-gradient(180deg,#F9F7F7_0%,#F9F7F7_70%)] p-4">
           <div className="flex items-center justify-between gap-2">
             <span
               className={`flex h-8 w-8 items-center justify-center rounded-lg border border-line shadow-[var(--shadow-soft)] ${accentTile}`}
@@ -101,7 +101,7 @@ export function MegaMenu({
 
           <ul className="mt-3 space-y-1.5">
             {data.promo.facts.map((fact) => (
-              <li key={fact} className="flex items-start gap-2 text-[0.7rem] text-[#33425c]">
+              <li key={fact} className="flex items-start gap-2 text-[0.7rem] text-[#112D4E]">
                 <Icon name="check" size={11} className="mt-[3px] shrink-0 text-blue-500" />
                 {fact}
               </li>
@@ -163,7 +163,7 @@ const pricingLinks = [
 
 export function PricingMenu({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <div className="mega-panel w-full max-w-[980px] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_40px_90px_-40px_rgba(10,31,68,0.55)]">
+    <div className="mega-panel w-full max-w-[980px] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_40px_90px_-40px_rgba(17,45,78,0.55)]">
       <div className="grid gap-3 p-3 sm:grid-cols-2 xl:grid-cols-5">
         {pricingLinks.map((p) => (
           <Link

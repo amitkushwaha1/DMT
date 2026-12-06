@@ -94,7 +94,7 @@ export default function AiAuditPage() {
             <Eyebrow light>AI visibility audit</Eyebrow>
             <h1 className="display mt-5 max-w-[680px]">
               AI visibility audit: what does AI say{" "}
-              <span className="text-blue-400">about your brand?</span>
+              <span className="text-cloud-100">about your brand?</span>
             </h1>
             <p className="mt-5 max-w-[520px] text-[1rem] leading-relaxed text-steel-300">
               We run 20 real buying prompts across ChatGPT, Gemini, Perplexity and Google AI — then
@@ -115,7 +115,7 @@ export default function AiAuditPage() {
             <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-[0.78rem] text-steel-300">
               {["5 working days", "No access needed", "$499 or free for qualified brands"].map((t) => (
                 <span key={t} className="flex items-center gap-2">
-                  <Icon name="check" size={14} className="text-blue-400" />
+                  <Icon name="check" size={14} className="text-cloud-100" />
                   {t}
                 </span>
               ))}
@@ -133,7 +133,7 @@ export default function AiAuditPage() {
               <ul className="mt-4 space-y-3">
                 {reportItems.map((r) => (
                   <li key={r} className="flex items-start gap-2.5 text-[0.83rem] text-steel-300">
-                    <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-400" />
+                    <Icon name="check" size={14} className="mt-0.5 shrink-0 text-cloud-100" />
                     {r}
                   </li>
                 ))}
@@ -210,7 +210,7 @@ export default function AiAuditPage() {
               },
             ].map((s) => (
               <li key={s.no} className="reveal border-t border-white/15 pt-5">
-                <span className="font-mono text-[0.7rem] text-blue-400">{s.no}</span>
+                <span className="font-mono text-[0.7rem] text-cloud-100">{s.no}</span>
                 <h3 className="mt-2 text-[1.02rem] font-semibold">{s.title}</h3>
                 <p className="mt-2 text-[0.85rem] leading-relaxed text-steel-300">{s.body}</p>
               </li>
@@ -234,7 +234,7 @@ export default function AiAuditPage() {
                 "You already invest in SEO and content",
                 "You sell a considered purchase, not an impulse buy",
               ].map((i) => (
-                <li key={i} className="flex items-start gap-2.5 text-[0.86rem] text-[#33425c]">
+                <li key={i} className="flex items-start gap-2.5 text-[0.86rem] text-[#112D4E]">
                   <Icon name="check" size={14} className="mt-0.5 shrink-0 text-gold-600" />
                   {i}
                 </li>

@@ -204,15 +204,15 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               </p>
             </div>
             <ul className="mt-5 grid gap-4 md:grid-cols-3">
-              <li className="text-[0.86rem] leading-relaxed text-[#3f4c62]">
+              <li className="text-[0.86rem] leading-relaxed text-[#112D4E]">
                 <span className="block font-semibold text-ink">What it is</span>
                 {service.short}
               </li>
-              <li className="text-[0.86rem] leading-relaxed text-[#3f4c62]">
+              <li className="text-[0.86rem] leading-relaxed text-[#112D4E]">
                 <span className="block font-semibold text-ink">First step</span>
                 {service.process[0]?.title}
               </li>
-              <li className="text-[0.86rem] leading-relaxed text-[#3f4c62]">
+              <li className="text-[0.86rem] leading-relaxed text-[#112D4E]">
                 <span className="block font-semibold text-ink">Core deliverables</span>
                 {service.deliverables.slice(0, 3).map((d) => d.title).join(", ")}.
               </li>

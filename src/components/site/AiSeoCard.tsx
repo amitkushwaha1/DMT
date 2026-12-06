@@ -26,7 +26,7 @@ export function AiSeoCard() {
       {/* header */}
       <div className="relative flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-gold-500 text-white shadow-[0_8px_18px_-10px_rgba(28, 77, 141,0.9)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-gold-500 text-white shadow-[0_8px_18px_-10px_rgba(63,114,175,0.9)]">
             <Icon name="sparkles" size={14} />
           </span>
           <div>
@@ -42,7 +42,7 @@ export function AiSeoCard() {
           {platforms.map((logo) => (
             <span
               key={logo}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-white ring-1 ring-line shadow-[0_4px_10px_-6px_rgba(10,31,68,0.5)]"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-white ring-1 ring-line shadow-[0_4px_10px_-6px_rgba(17,45,78,0.5)]"
             >
               <Image
                 src={logo}
@@ -79,20 +79,20 @@ export function AiSeoCard() {
         <svg viewBox="0 0 320 110" className="mt-2 h-[118px] w-full" aria-hidden="true">
           <defs>
             <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#3b82f6" stopOpacity="0.22" />
-              <stop offset="1" stopColor="#3b82f6" stopOpacity="0" />
+              <stop offset="0" stopColor="#3F72AF" stopOpacity="0.22" />
+              <stop offset="1" stopColor="#3F72AF" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="lineBlue" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#60a5fa" />
-              <stop offset="1" stopColor="#1C4D8D" />
+              <stop offset="0" stopColor="#3F72AF" />
+              <stop offset="1" stopColor="#112D4E" />
             </linearGradient>
             <linearGradient id="lineViolet" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#9DBEDF" />
-              <stop offset="1" stopColor="#1C4D8D" />
+              <stop offset="0" stopColor="#DBE2EF" />
+              <stop offset="1" stopColor="#112D4E" />
             </linearGradient>
           </defs>
 
-          <g stroke="#F4F6F9" strokeWidth="1">
+          <g stroke="#F9F7F7" strokeWidth="1">
             <line x1="0" y1="24" x2="320" y2="24" />
             <line x1="0" y1="56" x2="320" y2="56" />
             <line x1="0" y1="88" x2="320" y2="88" />
@@ -118,9 +118,9 @@ export function AiSeoCard() {
             strokeLinecap="round"
           />
 
-          <circle cx="320" cy="18" r="3.2" fill="#1C4D8D" />
-          <circle cx="320" cy="10" r="7" fill="#1C4D8D" opacity="0.2" />
-          <circle cx="320" cy="10" r="3.2" fill="#1C4D8D" />
+          <circle cx="320" cy="18" r="3.2" fill="#112D4E" />
+          <circle cx="320" cy="10" r="7" fill="#112D4E" opacity="0.2" />
+          <circle cx="320" cy="10" r="3.2" fill="#112D4E" />
         </svg>
 
         <div className="mt-1 flex justify-between px-0.5 font-mono text-[0.46rem] text-muted/70">

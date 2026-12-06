@@ -69,7 +69,7 @@ export function AuditFormCard() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-3xl border border-line bg-white p-7 text-center shadow-[0_40px_90px_-55px_rgba(10,31,68,0.55)]">
+      <div className="rounded-3xl border border-line bg-white p-7 text-center shadow-[0_40px_90px_-55px_rgba(17,45,78,0.55)]">
         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-gold-600">
           <Icon name="check" size={22} />
         </span>
@@ -82,7 +82,7 @@ export function AuditFormCard() {
   }
 
   return (
-    <div className="rounded-3xl border border-line bg-white p-5 shadow-[0_40px_90px_-55px_rgba(10,31,68,0.55)] sm:p-7">
+    <div className="rounded-3xl border border-line bg-white p-5 shadow-[0_40px_90px_-55px_rgba(17,45,78,0.55)] sm:p-7">
       <form
       onSubmit={onSubmit}
       className="space-y-3.5"

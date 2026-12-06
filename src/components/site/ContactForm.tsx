@@ -95,7 +95,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted">
             What happens next
           </p>
-          <ol className="mt-3 space-y-2.5 text-[0.85rem] text-[#33425c]">
+          <ol className="mt-3 space-y-2.5 text-[0.85rem] text-[#112D4E]">
             <li className="flex gap-2">
               <span className="font-semibold text-blue-600">01</span>
               We review your site and current visibility before we reply.

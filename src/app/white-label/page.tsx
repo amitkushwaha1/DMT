@@ -160,7 +160,7 @@ export default function WhiteLabelPage() {
               },
             ].map((s) => (
               <li key={s.no} className="reveal border-t border-white/15 pt-5">
-                <span className="font-mono text-[0.7rem] text-blue-400">{s.no}</span>
+                <span className="font-mono text-[0.7rem] text-cloud-100">{s.no}</span>
                 <h3 className="mt-2 text-[1.02rem] font-semibold">{s.title}</h3>
                 <p className="mt-2 text-[0.85rem] leading-relaxed text-steel-300">{s.body}</p>
               </li>
@@ -197,7 +197,7 @@ export default function WhiteLabelPage() {
               <p className="mt-1.5 font-mono text-[0.78rem] text-blue-600">{p.price}</p>
               <ul className="mt-5 flex-1 space-y-2">
                 {p.includes.map((inc) => (
-                  <li key={inc} className="flex items-start gap-2 text-[0.85rem] text-[#33425c]">
+                  <li key={inc} className="flex items-start gap-2 text-[0.85rem] text-[#112D4E]">
                     <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-500" />
                     {inc}
                   </li>

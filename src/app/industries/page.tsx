@@ -93,7 +93,7 @@ export default function IndustriesPage() {
 
                 <ul className="space-y-1.5">
                   {focus[ind.slug]?.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-[0.8rem] text-[#33425c]">
+                    <li key={f} className="flex items-start gap-2 text-[0.8rem] text-[#112D4E]">
                       <Icon name="check" size={13} className="mt-0.5 shrink-0 text-blue-500" />
                       {f}
                     </li>
@@ -139,7 +139,7 @@ export default function IndustriesPage() {
               <p className="font-mono text-[0.62rem] tracking-[0.14em] text-blue-600 uppercase">
                 {item.k}
               </p>
-              <p className="mt-2 text-[0.88rem] leading-relaxed text-[#33425c]">{item.v}</p>
+              <p className="mt-2 text-[0.88rem] leading-relaxed text-[#112D4E]">{item.v}</p>
             </div>
           ))}
         </div>

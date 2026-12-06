@@ -15,7 +15,7 @@ export function LogoBadge({
   if (logo) {
     return (
       <span
-        className={`flex ${box} shrink-0 items-center justify-center bg-white ring-1 ring-line shadow-[0_6px_16px_-12px_rgba(10,31,68,0.7)]`}
+        className={`flex ${box} shrink-0 items-center justify-center bg-white ring-1 ring-line shadow-[0_6px_16px_-12px_rgba(17,45,78,0.7)]`}
       >
         <Image
           src={logo}

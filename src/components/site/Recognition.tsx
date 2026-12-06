@@ -89,12 +89,12 @@ export function Recognition() {
           {certs.map((c, i) => (
             <div
               key={c.name}
-              className="reveal group relative flex w-[calc(50%-0.375rem)] flex-col items-center gap-4 rounded-2xl border border-line bg-cloud-50 px-3 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-[0_22px_40px_-24px_rgba(10,31,68,0.45)] sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(25%-0.5625rem)]"
+              className="reveal group relative flex w-[calc(50%-0.375rem)] flex-col items-center gap-4 rounded-2xl border border-line bg-cloud-50 px-3 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-[0_22px_40px_-24px_rgba(17,45,78,0.45)] sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(25%-0.5625rem)]"
               data-delay={i * 20}
             >
               <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-200/70 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
               {c.type === "logo" ? (
-                <span className="flex h-24 w-24 items-center justify-center rounded-full border border-line bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_26px_-18px_rgba(10,31,68,0.5)] transition-transform duration-300 group-hover:scale-105 sm:h-28 sm:w-28">
+                <span className="flex h-24 w-24 items-center justify-center rounded-full border border-line bg-white shadow-[inset_0_1px_0_rgba(249,247,247,0.9),0_12px_26px_-18px_rgba(17,45,78,0.5)] transition-transform duration-300 group-hover:scale-105 sm:h-28 sm:w-28">
                   <Image
                     src={c.logo}
                     alt={`${c.name} logo`}

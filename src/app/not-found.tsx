@@ -10,7 +10,7 @@ export default function NotFound() {
         aria-hidden="true"
       />
       <div className="shell relative max-w-2xl">
-        <p className="font-mono text-[0.7rem] tracking-[0.2em] text-blue-400 uppercase">Error 404</p>
+        <p className="font-mono text-[0.7rem] tracking-[0.2em] text-cloud-100 uppercase">Error 404</p>
         <h1 className="display mt-5">This page did not make the index</h1>
         <p className="mt-5 max-w-lg text-[1rem] leading-relaxed text-steel-300">
           The link is broken, the page moved, or it never existed. The useful pages are one click

@@ -421,7 +421,7 @@ export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
           onClick={() => setOpen(true)}
           aria-label="Chat with Digimark"
           aria-expanded={false}
-          className="fixed bottom-5 right-5 z-[80] flex h-14 w-14 items-center justify-center rounded-full bg-navy-900 text-white shadow-[0_18px_40px_-18px_rgba(10,31,68,0.7)] transition-colors hover:bg-blue-600"
+          className="fixed bottom-5 right-5 z-[80] flex h-14 w-14 items-center justify-center rounded-full bg-navy-900 text-white shadow-[0_18px_40px_-18px_rgba(17,45,78,0.7)] transition-colors hover:bg-blue-600"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
@@ -442,7 +442,7 @@ export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
         <div
           role="dialog"
           aria-label="Digimark assistant"
-          className="fixed inset-x-4 bottom-24 z-[80] flex h-[540px] max-h-[74vh] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_40px_90px_-30px_rgba(10,31,68,0.55)] sm:inset-x-auto sm:right-5 sm:w-[380px]"
+          className="fixed inset-x-4 bottom-24 z-[80] flex h-[540px] max-h-[74vh] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_40px_90px_-30px_rgba(17,45,78,0.55)] sm:inset-x-auto sm:right-5 sm:w-[380px]"
         >
           <div className="flex items-center justify-between gap-3 bg-navy-900 px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
@@ -478,7 +478,7 @@ export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
                 </div>
               ) : (
                 <div key={`b-${i}`} className="space-y-2">
-                  <div className="max-w-[92%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-3 text-[0.82rem] leading-relaxed text-[#33425c] shadow-[0_8px_20px_-16px_rgba(10,31,68,0.5)]">
+                  <div className="max-w-[92%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-3 text-[0.82rem] leading-relaxed text-[#112D4E] shadow-[0_8px_20px_-16px_rgba(17,45,78,0.5)]">
                     {m.text && <p>{m.text}</p>}
 
                     {m.rows && (
@@ -488,7 +488,7 @@ export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
                             key={r.label}
                             className="flex items-baseline justify-between gap-3 border-b border-line/70 py-1.5 last:border-0"
                           >
-                            <span className="text-[0.78rem] text-[#33425c]">{r.label}</span>
+                            <span className="text-[0.78rem] text-[#112D4E]">{r.label}</span>
                             {r.value && (
                               <span className="shrink-0 text-right text-[0.78rem] font-semibold text-navy-900">
                                 {r.value}
@@ -518,7 +518,7 @@ export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
                           key={o}
                           type="button"
                           onClick={() => send(o)}
-                          className="rounded-full border border-line bg-white px-2.5 py-1 text-[0.72rem] font-medium text-[#33425c] transition-colors hover:border-blue-300 hover:text-blue-600"
+                          className="rounded-full border border-line bg-white px-2.5 py-1 text-[0.72rem] font-medium text-[#112D4E] transition-colors hover:border-blue-300 hover:text-blue-600"
                         >
                           {o}
                         </button>

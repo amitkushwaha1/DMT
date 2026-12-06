@@ -152,7 +152,7 @@ export default function ServicesPage() {
                       {s.deliverables.slice(0, 3).map((d) => (
                         <li
                           key={d.title}
-                          className="flex items-start gap-2 text-[0.8rem] text-[#33425c]"
+                          className="flex items-start gap-2 text-[0.8rem] text-[#112D4E]"
                         >
                           <Icon name="check" size={13} className="mt-0.5 shrink-0 text-blue-500" />
                           {d.title}
@@ -175,7 +175,7 @@ export default function ServicesPage() {
                   <div className="reveal relative flex flex-col justify-between overflow-hidden rounded-lg bg-navy-900 p-6 text-white sm:p-7">
                     <div className="dot-grid absolute inset-0 opacity-25" aria-hidden="true" />
                     <div className="relative">
-                      <span className="flex h-11 w-11 items-center justify-center rounded bg-white/10 text-blue-400">
+                      <span className="flex h-11 w-11 items-center justify-center rounded bg-white/10 text-cloud-100">
                         <Icon name="compass" size={20} />
                       </span>
                       <h3 className="mt-5 text-[1.15rem] font-semibold tracking-tight">
@@ -188,7 +188,7 @@ export default function ServicesPage() {
                     </div>
                     <Link
                       href="/contact"
-                      className="relative mt-6 inline-flex items-center gap-2 text-[0.82rem] font-semibold text-white hover:text-blue-300"
+                      className="relative mt-6 inline-flex items-center gap-2 text-[0.82rem] font-semibold text-white hover:text-white"
                     >
                       Ask a strategist
                       <Icon name="arrow-right" size={15} />
@@ -250,7 +250,7 @@ export default function ServicesPage() {
             {platforms.map((p) => (
               <div
                 key={p}
-                className="flex min-h-[74px] items-center justify-center bg-white px-3 py-4 text-center text-[0.78rem] font-medium text-[#3c4b64]"
+                className="flex min-h-[74px] items-center justify-center bg-white px-3 py-4 text-center text-[0.78rem] font-medium text-[#112D4E]"
               >
                 {p}
               </div>

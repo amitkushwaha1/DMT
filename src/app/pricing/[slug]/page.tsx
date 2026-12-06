@@ -103,7 +103,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
         <section className="border-b border-line bg-white">
           <div className="shell grid gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
             {page.highlights.map((h) => (
-              <p key={h} className="flex items-center gap-2 text-[0.85rem] text-[#33425c]">
+              <p key={h} className="flex items-center gap-2 text-[0.85rem] text-[#112D4E]">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-100 text-gold-600">
                   <Icon name="check" size={11} />
                 </span>
@@ -129,7 +129,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                 key={plan.name}
                 className={`reveal relative flex flex-col rounded-2xl border p-6 ${
                   plan.featured
-                    ? "border-blue-300 bg-white shadow-[0_30px_60px_-40px_rgba(28, 77, 141,0.55)] ring-1 ring-blue-200"
+                    ? "border-blue-300 bg-white shadow-[0_30px_60px_-40px_rgba(63,114,175,0.55)] ring-1 ring-blue-200"
                     : "border-line bg-white"
                 }`}
                 data-delay={i * 40}
@@ -163,7 +163,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                       key={f.label}
                       className="flex items-start justify-between gap-3 border-b border-line/60 pb-2 text-[0.82rem] last:border-0"
                     >
-                      <span className="flex items-start gap-2 text-[#33425c]">
+                      <span className="flex items-start gap-2 text-[#112D4E]">
                         <Icon name="check" size={12} className="mt-1 shrink-0 text-gold-600" />
                         {f.label}
                       </span>
@@ -234,7 +234,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                           const hasAny = row.values?.some(Boolean) ?? false;
                           return (
                             <tr key={`${group.title}-${row.label}`} className="border-b border-line/70">
-                              <td className="px-5 py-3 text-[0.83rem] text-[#33425c]">
+                              <td className="px-5 py-3 text-[0.83rem] text-[#112D4E]">
                                 {row.label}
                               </td>
                               {hasAny ? (
@@ -277,7 +277,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                       {group.rows.map((row) => (
                         <li
                           key={row.label}
-                          className="flex items-start gap-2 text-[0.81rem] text-[#33425c]"
+                          className="flex items-start gap-2 text-[0.81rem] text-[#112D4E]"
                         >
                           <Icon name="check" size={12} className="mt-1 shrink-0 text-gold-600" />
                           {row.label}

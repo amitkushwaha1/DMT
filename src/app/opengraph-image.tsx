@@ -14,7 +14,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0A1F44",
+          background: "#112D4E",
           padding: "64px 72px",
           position: "relative",
           fontFamily: "sans-serif",
@@ -26,7 +26,7 @@ export default function OpengraphImage() {
             position: "absolute",
             inset: 0,
             backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)",
+              "linear-gradient(to right, rgba(249,247,247,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(249,247,247,0.06) 1px, transparent 1px)",
             backgroundSize: "72px 72px",
           }}
         />
@@ -38,7 +38,7 @@ export default function OpengraphImage() {
             width: 520,
             height: 520,
             borderRadius: 999,
-            background: "rgba(28, 77, 141,0.4)",
+            background: "rgba(63,114,175,0.4)",
             filter: "blur(100px)",
           }}
         />
@@ -48,8 +48,8 @@ export default function OpengraphImage() {
             style={{
               width: 46,
               height: 46,
-              background: "#FFFFFF",
-              color: "#0A1F44",
+              background: "#F9F7F7",
+              color: "#112D4E",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -61,22 +61,22 @@ export default function OpengraphImage() {
             D
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ color: "#FFFFFF", fontSize: 28, fontWeight: 800, letterSpacing: -0.5 }}>
+            <div style={{ color: "#F9F7F7", fontSize: 28, fontWeight: 800, letterSpacing: -0.5 }}>
               DIGIMARK
             </div>
-            <div style={{ color: "#7FA8FF", fontSize: 12, fontWeight: 700, letterSpacing: 5 }}>
+            <div style={{ color: "#3F72AF", fontSize: 12, fontWeight: 700, letterSpacing: 5 }}>
               TECHNOLOGIES
             </div>
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", position: "relative" }}>
-          <div style={{ color: "#7FA8FF", fontSize: 20, letterSpacing: 5, marginBottom: 24 }}>
+          <div style={{ color: "#3F72AF", fontSize: 20, letterSpacing: 5, marginBottom: 24 }}>
             SEO · GEO · AEO · PERFORMANCE
           </div>
           <div
             style={{
-              color: "#FFFFFF",
+              color: "#F9F7F7",
               fontSize: 78,
               fontWeight: 800,
               lineHeight: 1.02,
@@ -88,7 +88,7 @@ export default function OpengraphImage() {
           </div>
           <div
             style={{
-              color: "#5B8DCB",
+              color: "#3F72AF",
               fontSize: 78,
               fontWeight: 800,
               lineHeight: 1.02,
@@ -105,14 +105,14 @@ export default function OpengraphImage() {
             justifyContent: "space-between",
             alignItems: "center",
             position: "relative",
-            borderTop: "1px solid rgba(255,255,255,0.15)",
+            borderTop: "1px solid rgba(249,247,247,0.15)",
             paddingTop: 24,
-            color: "#8FA8CE",
+            color: "#DBE2EF",
             fontSize: 20,
           }}
         >
           <div>Search-first growth, measured on pipeline.</div>
-          <div style={{ color: "#FFFFFF", fontWeight: 600 }}>digimarktechnologies.com</div>
+          <div style={{ color: "#F9F7F7", fontWeight: 600 }}>digimarktechnologies.com</div>
         </div>
       </div>
     ),

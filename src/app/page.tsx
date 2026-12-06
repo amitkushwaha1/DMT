@@ -104,7 +104,7 @@ export default function HomePage() {
 
         <div className="shell relative grid items-center gap-12 pb-14 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-20 lg:pt-16">
           <div className="reveal">
-            <span className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-3.5 py-1.5 text-[0.76rem] font-medium text-white shadow-[0_10px_24px_-14px_rgba(28, 77, 141,0.9)]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-3.5 py-1.5 text-[0.76rem] font-medium text-white shadow-[0_10px_24px_-14px_rgba(63,114,175,0.9)]">
               <Icon name="sparkles" size={14} />
               AI-Powered
             </span>
@@ -199,12 +199,12 @@ export default function HomePage() {
             <span className="hidden w-44 shrink-0 font-mono text-[0.6rem] font-medium uppercase tracking-[0.16em] text-muted sm:block">
               Capabilities
             </span>
-            <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
+            <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#112D4E_6%,#112D4E_94%,transparent)]">
               <div className="marquee items-center gap-10">
                 {[...services, ...services].map((s, i) => (
                   <span
                     key={`${s.slug}-${i}`}
-                    className="flex items-center gap-10 whitespace-nowrap text-[0.98rem] font-semibold tracking-tight text-[#5b6b85]"
+                    className="flex items-center gap-10 whitespace-nowrap text-[0.98rem] font-semibold tracking-tight text-[#112D4E]"
                   >
                     {s.navName}
                     <span className="h-1 w-1 rounded-full bg-blue-300" aria-hidden="true" />

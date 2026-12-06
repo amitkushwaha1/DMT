@@ -87,7 +87,7 @@ export default function BlogPage() {
                 Featured
               </span>
               <div>
-                <p className="font-mono text-[0.62rem] tracking-[0.1em] text-blue-300 uppercase">
+                <p className="font-mono text-[0.62rem] tracking-[0.1em] text-cloud-100 uppercase">
                   {featured.category}
                 </p>
                 <p className="mt-3 text-[1.4rem] font-semibold leading-tight tracking-[-0.02em] text-white">

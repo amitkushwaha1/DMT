@@ -87,7 +87,7 @@ export default function ContactPage() {
                   "A strategist replies within one business day.",
                   "If there is a fit, we propose a written review.",
                 ].map((s, i) => (
-                  <li key={s} className="flex gap-3 text-[0.82rem] leading-relaxed text-[#33425c]">
+                  <li key={s} className="flex gap-3 text-[0.82rem] leading-relaxed text-[#112D4E]">
                     <span className="font-mono text-[0.66rem] text-blue-600">0{i + 1}</span>
                     {s}
                   </li>

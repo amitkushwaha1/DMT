@@ -30,7 +30,7 @@ export function ChatWidgetLoader() {
       onFocus={loadChunk}
       aria-label="Chat with Digimark"
       aria-expanded={false}
-      className="fixed bottom-5 right-5 z-[80] flex h-14 w-14 items-center justify-center rounded-full bg-navy-900 text-white shadow-[0_18px_40px_-18px_rgba(10,31,68,0.7)] transition-colors hover:bg-blue-600"
+      className="fixed bottom-5 right-5 z-[80] flex h-14 w-14 items-center justify-center rounded-full bg-navy-900 text-white shadow-[0_18px_40px_-18px_rgba(17,45,78,0.7)] transition-colors hover:bg-blue-600"
     >
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
