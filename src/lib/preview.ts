@@ -7,4 +7,4 @@
  *
  * Set to false only after every item in PLACEHOLDERS.md has been replaced.
  */
-export const PREVIEW_MODE = true;
+export const PREVIEW_MODE = false;
