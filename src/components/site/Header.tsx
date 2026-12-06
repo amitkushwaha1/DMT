@@ -264,7 +264,7 @@ export function Header() {
             <div className="flex items-center gap-2">
               <Link
                 href="/contact"
-                className="inline-flex h-9 items-center justify-center rounded-lg bg-white px-3 text-[0.74rem] font-semibold text-[#112D4E] ring-1 ring-white/50 shadow-[0_8px_22px_-14px_rgba(17,45,78,0.9)] transition-colors hover:bg-[#F9F7F7] sm:h-10 sm:px-4 sm:text-[0.8rem]"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#F9C24A_0%,#F5A623_55%,#E08A1E_100%)] px-3 text-[0.74rem] font-semibold text-[#112D4E] ring-1 ring-[#FFDF9B]/80 shadow-[0_10px_24px_-14px_rgba(224,138,30,0.85)] transition-[filter] hover:brightness-105 sm:h-10 sm:px-4 sm:text-[0.8rem]"
               >
                 Contact Us
               </Link>
@@ -425,7 +425,7 @@ export function Header() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[linear-gradient(135deg,#112D4E_0%,#112D4E_100%)] text-[0.9rem] font-semibold text-white ring-1 ring-white/30"
+              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[linear-gradient(135deg,#F9C24A_0%,#F5A623_55%,#E08A1E_100%)] text-[0.9rem] font-semibold text-[#112D4E] ring-1 ring-[#FFDF9B]/80 shadow-[0_12px_26px_-16px_rgba(224,138,30,0.8)]"
             >
               Contact Us
               <Icon name="arrow-right" size={16} />
