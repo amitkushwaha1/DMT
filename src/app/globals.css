@@ -926,7 +926,7 @@ section::after {
   width: 14px;
   height: 14px;
   pointer-events: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23be123c' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23d9a05b' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -962,7 +962,7 @@ section:nth-of-type(3n + 2)::before {
 }
 
 section:nth-of-type(3n + 2)::after {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23be123c' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23d9a05b' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
 }
 
 @media (max-width: 640px) {
@@ -1025,7 +1025,7 @@ h4,
   width: 0.46em;
   height: 0.46em;
   opacity: 0.65;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23be123c' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23d9a05b' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
 }
 
 .h2::after {
@@ -1120,7 +1120,7 @@ h4,
   height: 0.62em;
   margin-right: 0.5em;
   vertical-align: -0.04em;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23be123c' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23d9a05b' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -1138,4 +1138,85 @@ h4,
 }
 @media (prefers-reduced-motion: reduce) {
   .ai-visual-float { animation: none; }
+}
+
+/* ---------- Depth: 3D surfaces + a little colour ---------- */
+:root {
+  --accent-amber: #d9a05b;
+  --accent-teal: #3e8e8a;
+  --accent-coral: #c4645a;
+}
+
+/* Cards get a moulded surface: top highlight, soft bottom shade and a
+   colour-tinted lift so they sit above the page instead of on it. */
+main [class*="rounded-2xl"][class*="border-line"],
+main [class*="rounded-3xl"][class*="border-line"] {
+  background-image: linear-gradient(180deg, #fdfcfb 0%, #f9f7f7 55%, #f1f4f9 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(249, 247, 247, 0.95),
+    inset 0 -1px 0 rgba(17, 45, 78, 0.04),
+    0 2px 4px rgba(17, 45, 78, 0.05),
+    0 20px 38px -26px rgba(17, 45, 78, 0.42);
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  main a[class*="rounded-2xl"][class*="border-line"]:hover,
+  main a[class*="rounded-3xl"][class*="border-line"]:hover {
+    transform: perspective(1100px) rotateX(1.1deg) rotateY(-1.4deg) translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgba(249, 247, 247, 1),
+      0 6px 12px rgba(17, 45, 78, 0.07),
+      0 36px 64px -34px rgba(17, 45, 78, 0.5);
+  }
+}
+
+/* Buttons read as physical keys: gradient + top highlight + drop shade. */
+.btn {
+  box-shadow:
+    inset 0 1px 0 rgba(249, 247, 247, 0.4),
+    0 10px 22px -14px rgba(17, 45, 78, 0.55);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #3f72af 0%, #35649b 100%);
+  border-color: #35649b;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #35649b 0%, #112d4e 100%);
+  border-color: #112d4e;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #f9f7f7 0%, #dbe2ef 100%);
+  border-color: #dbe2ef;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(180deg, #dbe2ef 0%, #c7d3e6 100%);
+}
+
+/* Pills and chips get the same inset highlight at a smaller scale. */
+.eyebrow,
+.chip {
+  box-shadow:
+    inset 0 1px 0 rgba(249, 247, 247, 0.9),
+    0 6px 14px -10px rgba(17, 45, 78, 0.32);
+}
+
+/* Icon tiles: slight bevel so service icons sit in a plate. */
+main span[class*="bg-blue-50"][class*="rounded-xl"],
+main span[class*="bg-cloud-100"][class*="rounded-xl"] {
+  box-shadow:
+    inset 0 1px 0 rgba(249, 247, 247, 0.9),
+    0 8px 16px -12px rgba(17, 45, 78, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main [class*="rounded-2xl"][class*="border-line"],
+  main [class*="rounded-3xl"][class*="border-line"] {
+    transition: none;
+  }
 }

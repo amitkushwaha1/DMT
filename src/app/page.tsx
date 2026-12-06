@@ -175,15 +175,15 @@ export default function HomePage() {
             </span>
             <div className="flex flex-1 flex-wrap items-center gap-x-8 gap-y-4">
               {[
-                { value: 12, suffix: "+", label: "Countries served" },
-                { value: 1100, suffix: "+", label: "Projects delivered" },
-                { value: 7, suffix: "X", label: "Revenue growth" },
+                { value: 12, suffix: "+", label: "Countries served", tone: "text-[#35649B]" },
+                { value: 1100, suffix: "+", label: "Projects delivered", tone: "text-[#A96B2C]" },
+                { value: 7, suffix: "X", label: "Revenue growth", tone: "text-[#2F6F6B]" },
               ].map((s) => (
                 <div key={s.label} className="flex items-baseline gap-2.5">
                   <Counter
                     value={s.value}
                     suffix={s.suffix}
-                    className="font-display text-[2rem] font-bold leading-none tracking-[-0.02em] text-blue-600 sm:text-[2.4rem]"
+                    className={`font-display text-[2rem] font-bold leading-none tracking-[-0.02em] sm:text-[2.4rem] ${s.tone}`}
                   />
                   <span className="text-[0.85rem] font-medium text-muted">{s.label}</span>
                 </div>
@@ -285,10 +285,10 @@ export default function HomePage() {
                 <span
                   className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors group-hover:text-white ${
                     [
-                      "bg-blue-50 text-blue-600 group-hover:bg-blue-500",
-                      "bg-gold-100 text-gold-600 group-hover:bg-gold-500",
-                      "bg-blue-50 text-blue-700 group-hover:bg-blue-600",
-                      "bg-gold-100 text-gold-600 group-hover:bg-gold-500",
+                      "bg-[#3F72AF]/12 text-[#35649B] group-hover:bg-[#3F72AF]",
+                      "bg-[#D9A05B]/16 text-[#A96B2C] group-hover:bg-[#D9A05B]",
+                      "bg-[#3E8E8A]/14 text-[#2F6F6B] group-hover:bg-[#3E8E8A]",
+                      "bg-[#C4645A]/14 text-[#A44E45] group-hover:bg-[#C4645A]",
                     ][i % 4]
                   }`}
                 >

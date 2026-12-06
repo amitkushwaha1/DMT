@@ -1,8 +1,8 @@
 const palettes = {
   plum: "#112D4E",
   lavender: "#3F72AF",
-  rose: "#3F72AF",
-  gold: "#3F72AF",
+  rose: "#C4645A",
+  gold: "#D9A05B",
 };
 
 type Star = {
