@@ -1,6 +1,6 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
 import { Sparkles } from "@/components/site/Sparkles";
-import Image from "next/image";
+import { MonoLogo } from "@/components/site/MonoLogo";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 
@@ -133,14 +133,7 @@ export function AiPlatformsSection() {
                 {platforms.map((p) => (
                   <li key={p.name} className="flex items-center gap-3 py-2.5">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-white">
-                      <Image
-                        src={p.logo}
-                        alt=""
-                        width={18}
-                        height={18}
-                        unoptimized
-                        className="h-4 w-4 object-contain mix-blend-multiply"
-                      />
+                      <MonoLogo src={p.logo} className="h-4 w-4" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="text-[0.78rem] font-semibold leading-tight text-navy-900">
