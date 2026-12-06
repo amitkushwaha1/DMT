@@ -117,7 +117,7 @@ export default function PricingPage() {
 
                 <ul className="mt-5 flex-1 space-y-2.5 border-t border-line pt-5">
                   {p.includes.map((inc) => (
-                    <li key={inc} className="flex items-start gap-2.5 text-[0.84rem] text-[#3f372f]">
+                    <li key={inc} className="flex items-start gap-2.5 text-[0.84rem] text-[#3F4C62]">
                       <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-600" />
                       {inc}
                     </li>

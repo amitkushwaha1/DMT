@@ -62,7 +62,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
             {page.challenges.map((c, i) => (
               <div key={c.title} className="rounded-2xl border border-line bg-cloud-50 p-5">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red-50 text-[0.68rem] font-semibold text-red-600">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold-100 text-[0.68rem] font-semibold text-gold-600">
                     0{i + 1}
                   </span>
                   <div>

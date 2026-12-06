@@ -92,11 +92,11 @@ export default function HomePage() {
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute right-1/4 top-24 h-[320px] w-[320px] rounded-full bg-rose-200/30 blur-[120px]"
+          className="pointer-events-none absolute right-1/4 top-24 h-[320px] w-[320px] rounded-full bg-blue-100/55 blur-[120px]"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-rose-200/28 blur-[120px]"
+          className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-gold-100/60 blur-[120px]"
           aria-hidden="true"
         />
 
@@ -104,7 +104,7 @@ export default function HomePage() {
 
         <div className="shell relative grid items-center gap-12 pb-14 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-20 lg:pt-16">
           <div className="reveal">
-            <span className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-3.5 py-1.5 text-[0.76rem] font-medium text-white shadow-[0_10px_24px_-14px_rgba(190,18,60,0.9)]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-3.5 py-1.5 text-[0.76rem] font-medium text-white shadow-[0_10px_24px_-14px_rgba(28, 77, 141,0.9)]">
               <Icon name="sparkles" size={14} />
               AI-Powered
             </span>
@@ -286,9 +286,9 @@ export default function HomePage() {
                   className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors group-hover:text-white ${
                     [
                       "bg-blue-50 text-blue-600 group-hover:bg-blue-500",
-                      "bg-rose-50 text-rose-600 group-hover:bg-rose-500",
-                      "bg-cyan-50 text-cyan-600 group-hover:bg-cyan-500",
-                      "bg-rose-100 text-blue-600 group-hover:bg-blue-500",
+                      "bg-gold-100 text-gold-600 group-hover:bg-gold-500",
+                      "bg-blue-50 text-blue-700 group-hover:bg-blue-600",
+                      "bg-gold-100 text-gold-600 group-hover:bg-gold-500",
                     ][i % 4]
                   }`}
                 >

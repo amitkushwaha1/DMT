@@ -89,7 +89,7 @@ export default function ContentStatusPage() {
       </section>
 
       <section className="border-y border-line bg-cloud-100 py-12">
-        <div className="shell rounded-2xl border border-rose-200 bg-rose-100/60 p-6">
+        <div className="shell rounded-2xl border border-gold-400/40 bg-gold-100/70 p-6">
           <p className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-blue-700">
             Indexing is disabled
           </p>

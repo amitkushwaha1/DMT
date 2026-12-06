@@ -63,10 +63,10 @@ const typeIcon: Record<HeroScene, IconName> = {
 const platforms = ["/logos/chatgpt.svg", "/logos/gemini.svg", "/logos/perplexity.svg", "/logos/claude.svg"];
 
 const palettes = [
-  { a: "#be123c", b: "#e0577a", c: "#F5A623" },
-  { a: "#9a3412", b: "#F5A623", c: "#be123c" },
-  { a: "#7f1d3a", b: "#e0577a", c: "#F2B45C" },
-  { a: "#3f2430", b: "#F5A623", c: "#e0577a" },
+  { a: "#1C4D8D", b: "#3C6EA8", c: "#C6A664" },
+  { a: "#245FA8", b: "#C6A664", c: "#1C4D8D" },
+  { a: "#163E73", b: "#5B8DCB", c: "#D9BE85" },
+  { a: "#0B1C33", b: "#C6A664", c: "#3C6EA8" },
 ];
 
 type Point = { title: string; detail?: string };
@@ -190,7 +190,7 @@ export function AiHeroVisual({
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_10px_20px_-10px_rgba(20,19,38,0.6)]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_10px_20px_-10px_rgba(17, 26, 38,0.6)]"
                 style={{ background: `linear-gradient(135deg, ${p.a}, ${p.b})` }}
               >
                 <Icon name={typeIcon[type]} size={14} />
@@ -310,7 +310,7 @@ export function AiHeroVisual({
       </div>
 
       {/* floating quote / result chip */}
-      <div className="hero-float absolute -right-3 -top-3 z-20 rounded-xl border border-white/70 bg-white/90 px-2.5 py-1.5 shadow-[0_18px_36px_-22px_rgba(20,19,38,0.5)] backdrop-blur">
+      <div className="hero-float absolute -right-3 -top-3 z-20 rounded-xl border border-white/70 bg-white/90 px-2.5 py-1.5 shadow-[0_18px_36px_-22px_rgba(17, 26, 38,0.5)] backdrop-blur">
         <p className="flex items-center gap-1 text-[0.4rem] font-semibold text-navy-900">
           <Icon name={typeIcon[type]} size={9} style={{ color: p.b }} />
           {type === "pricing" ? "Fixed fee" : "Cited source"}

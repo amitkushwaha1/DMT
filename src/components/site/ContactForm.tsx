@@ -126,7 +126,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   }
 
   const fieldClass =
-    "h-11 w-full rounded-xl border border-line bg-cloud-50 px-3 text-[0.86rem] text-navy-900 outline-none transition-colors placeholder:text-muted/60 focus:border-blue-400 focus:bg-white";
+    "h-11 w-full rounded-xl border border-line bg-cloud-50 px-3 text-[0.86rem] text-navy-900 outline-none transition-colors placeholder:text-muted focus:border-blue-400 focus:bg-white";
 
   return (
     <form
@@ -211,7 +211,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 
         <div>
           <label htmlFor="cf-phone" className="mb-1 block text-[0.74rem] font-medium text-muted">
-            Phone or WhatsApp <span className="text-muted/60">(optional)</span>
+            Phone or WhatsApp <span className="text-muted">(optional)</span>
           </label>
           <input
             id="cf-phone"
@@ -246,7 +246,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 
         <div>
           <label htmlFor="cf-budget" className="mb-1 block text-[0.74rem] font-medium text-muted">
-            Monthly budget <span className="text-muted/60">(optional)</span>
+            Monthly budget <span className="text-muted">(optional)</span>
           </label>
           <select
             id="cf-budget"
@@ -269,7 +269,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           </label>
           <textarea
             id="cf-message"
-            className="min-h-[116px] w-full rounded-xl border border-line bg-cloud-50 px-3 py-2.5 text-[0.86rem] text-navy-900 outline-none transition-colors placeholder:text-muted/60 focus:border-blue-400 focus:bg-white"
+            className="min-h-[116px] w-full rounded-xl border border-line bg-cloud-50 px-3 py-2.5 text-[0.86rem] text-navy-900 outline-none transition-colors placeholder:text-muted focus:border-blue-400 focus:bg-white"
             value={form.message}
             onChange={(e) => set("message", e.target.value)}
             placeholder="Current challenge, target markets, timelines — anything that helps us prepare."

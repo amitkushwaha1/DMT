@@ -149,7 +149,7 @@ export function Header() {
       >
         {/* utility bar */}
         <div
-          className={`hidden overflow-hidden border-b border-line/70 bg-[linear-gradient(90deg,#f7faff_0%,#ffffff_55%,#f5f8ff_100%)] transition-all duration-300 md:block ${
+          className={`hidden overflow-hidden border-b border-line/70 bg-[linear-gradient(90deg,#faf8f3_0%,#ffffff_55%,#f6f2e9_100%)] transition-all duration-300 md:block ${
             barHidden ? "max-h-0 border-transparent opacity-0" : "max-h-12 opacity-100"
           }`}
         >
@@ -264,7 +264,7 @@ export function Header() {
             <div className="flex items-center gap-2">
               <Link
                 href="/contact"
-                className="inline-flex h-9 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#f43f5e_0%,#be123c_100%)] px-3 text-[0.74rem] font-semibold text-white ring-1 ring-white/20 transition-[filter] hover:brightness-110 sm:h-10 sm:px-4 sm:text-[0.8rem]"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-white px-3 text-[0.74rem] font-semibold text-[#0B1C33] ring-1 ring-white/50 shadow-[0_8px_22px_-14px_rgba(7,17,31,0.9)] transition-colors hover:bg-[#F7F5F1] sm:h-10 sm:px-4 sm:text-[0.8rem]"
               >
                 Contact Us
               </Link>
@@ -425,7 +425,7 @@ export function Header() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[linear-gradient(135deg,#f43f5e_0%,#be123c_100%)] text-[0.9rem] font-semibold text-white ring-1 ring-white/30"
+              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[linear-gradient(135deg,#245FA8_0%,#1C4D8D_100%)] text-[0.9rem] font-semibold text-white ring-1 ring-white/30"
             >
               Contact Us
               <Icon name="arrow-right" size={16} />

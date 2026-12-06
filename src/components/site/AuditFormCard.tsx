@@ -65,7 +65,7 @@ export function AuditFormCard() {
   }
 
   const field =
-    "h-11 w-full rounded-xl border border-line bg-cloud-50 px-3 text-[0.86rem] text-navy-900 outline-none transition-colors placeholder:text-muted/60 focus:border-blue-400 focus:bg-white";
+    "h-11 w-full rounded-xl border border-line bg-cloud-50 px-3 text-[0.86rem] text-navy-900 outline-none transition-colors placeholder:text-muted focus:border-blue-400 focus:bg-white";
 
   if (status === "sent") {
     return (
@@ -110,7 +110,7 @@ export function AuditFormCard() {
 
         <label className="block">
           <span className="mb-1 block text-[0.74rem] font-medium text-muted">
-            Website <span className="text-muted/60">(optional)</span>
+            Website <span className="text-muted">(optional)</span>
           </span>
           <input name="website" placeholder="yourwebsite.com" className={field} />
         </label>
@@ -139,7 +139,7 @@ export function AuditFormCard() {
             name="goals"
             rows={3}
             placeholder="Markets, competitors, timelines — anything useful."
-            className="w-full rounded-xl border border-line bg-cloud-50 px-3 py-2.5 text-[0.86rem] outline-none transition-colors placeholder:text-muted/60 focus:border-blue-400 focus:bg-white"
+            className="w-full rounded-xl border border-line bg-cloud-50 px-3 py-2.5 text-[0.86rem] outline-none transition-colors placeholder:text-muted focus:border-blue-400 focus:bg-white"
           />
         </label>
 

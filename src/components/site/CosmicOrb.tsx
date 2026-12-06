@@ -16,7 +16,7 @@ const SPEED = 44;
 /* ---------- spiral galaxy geometry ---------- */
 type Dot = { x: number; y: number; r: number; o: number; c: string };
 
-const palette = ["#e8f1ff", "#a8ceff", "#fb7185", "#F2B45C", "#fb7185", "#ffffff"];
+const palette = ["#e8f1ff", "#a8ceff", "#5B8DCB", "#D9BE85", "#5B8DCB", "#ffffff"];
 
 function armDots(arm: number): Dot[] {
   const dots: Dot[] = [];
@@ -54,7 +54,7 @@ const particles = Array.from({ length: 12 }).map((_, i) => {
     dur: 9 + ((i * 7) % 9),
     delay: -((i * 3) % 14),
     color:
-      i % 6 === 0 ? "#fda4af" : i % 4 === 0 ? "#F2B45C" : i % 9 === 0 ? "#fb7185" : "#eaf2ff",
+      i % 6 === 0 ? "#9DBEDF" : i % 4 === 0 ? "#D9BE85" : i % 9 === 0 ? "#5B8DCB" : "#eaf2ff",
     blur: depth < 0.58 ? 1.3 : depth < 0.72 ? 0.6 : 0,
     opacity: 0.45 + depth * 0.45,
     z: Math.round((depth - 0.75) * 160),
@@ -69,7 +69,7 @@ export function CosmicOrb() {
         className="absolute inset-0 overflow-hidden rounded-[26px] bg-[linear-gradient(168deg,#03060f_0%,#070d26_38%,#0b1238_68%,#150d33_100%)] shadow-[0_46px_90px_-46px_rgba(4,8,24,0.8)] ring-1 ring-white/10"
         aria-hidden="true"
       >
-        <div className="absolute -left-[18%] -top-[22%] h-[70%] w-[70%] rounded-full bg-[radial-gradient(circle,rgba(190,18,60,0.5),transparent_66%)] blur-2xl" />
+        <div className="absolute -left-[18%] -top-[22%] h-[70%] w-[70%] rounded-full bg-[radial-gradient(circle,rgba(28, 77, 141,0.5),transparent_66%)] blur-2xl" />
         <div className="absolute -right-[16%] top-[8%] h-[64%] w-[64%] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.45),transparent_68%)] blur-2xl" />
         <div className="absolute bottom-[-18%] left-[16%] h-[58%] w-[58%] rounded-full bg-[radial-gradient(circle,rgba(236,72,153,0.22),transparent_70%)] blur-2xl" />
         <div className="absolute bottom-[-10%] right-[-6%] h-[46%] w-[46%] rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.16),transparent_70%)] blur-2xl" />
@@ -86,12 +86,12 @@ export function CosmicOrb() {
             const r = big ? 2.2 : mid ? 1.3 : 0.75;
             return (
               <g key={i}>
-                {big && <circle cx={x} cy={y} r={7} fill="#c7d2fe" opacity="0.16" />}
+                {big && <circle cx={x} cy={y} r={7} fill="#c6d2e2" opacity="0.16" />}
                 <circle
                   cx={x}
                   cy={y}
                   r={r}
-                  fill={i % 11 === 0 ? "#fb7185" : i % 7 === 0 ? "#a8ceff" : "#f2f6ff"}
+                  fill={i % 11 === 0 ? "#5B8DCB" : i % 7 === 0 ? "#a8ceff" : "#F6F8FB"}
                   opacity={0.42 + (i % 6) * 0.1}
                   className="cosmic-star"
                   style={{ animationDelay: `${(i % 11) * 0.6}s` }}
@@ -111,9 +111,9 @@ export function CosmicOrb() {
         <svg viewBox="0 0 600 600" className="absolute inset-0 z-0 h-full w-full" aria-hidden="true">
           <defs>
             <radialGradient id="discGlow">
-              <stop offset="0" stopColor="#a5b4fc" stopOpacity="0.32" />
-              <stop offset="0.55" stopColor="#6d28d9" stopOpacity="0.18" />
-              <stop offset="1" stopColor="#312e81" stopOpacity="0" />
+              <stop offset="0" stopColor="#7FA8FF" stopOpacity="0.32" />
+              <stop offset="0.55" stopColor="#1C4D8D" stopOpacity="0.18" />
+              <stop offset="1" stopColor="#12345C" stopOpacity="0" />
             </radialGradient>
           </defs>
           <g transform="translate(300 302) rotate(-14) scale(1.16 0.66)">
@@ -196,9 +196,9 @@ export function CosmicOrb() {
           <defs>
             <linearGradient id="orbitTrail" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#ffffff" stopOpacity="0.04" />
-              <stop offset="0.3" stopColor="#fda4af" stopOpacity="0.55" />
-              <stop offset="0.55" stopColor="#F2B45C" stopOpacity="0.38" />
-              <stop offset="0.82" stopColor="#fb7185" stopOpacity="0.34" />
+              <stop offset="0.3" stopColor="#9DBEDF" stopOpacity="0.55" />
+              <stop offset="0.55" stopColor="#D9BE85" stopOpacity="0.38" />
+              <stop offset="0.82" stopColor="#5B8DCB" stopOpacity="0.34" />
               <stop offset="1" stopColor="#ffffff" stopOpacity="0.04" />
             </linearGradient>
             <filter id="orbitGlow" x="-40%" y="-40%" width="180%" height="180%">
@@ -262,10 +262,10 @@ export function CosmicOrb() {
         >
           <defs>
             <linearGradient id="aiNet" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#E7C27A" stopOpacity="0.5" />
+              <stop offset="0" stopColor="#D9BE85" stopOpacity="0.5" />
               <stop offset="0.35" stopColor="#cfe0ff" stopOpacity="0.7" />
               <stop offset="0.65" stopColor="#a8ceff" stopOpacity="0.55" />
-              <stop offset="1" stopColor="#fda4af" stopOpacity="0.45" />
+              <stop offset="1" stopColor="#9DBEDF" stopOpacity="0.45" />
             </linearGradient>
             <filter id="netGlow" x="-40%" y="-40%" width="180%" height="180%">
               <feGaussianBlur stdDeviation="1.8" result="b" />

@@ -62,7 +62,7 @@ export function CityHeroScene({ city }: { city: string }) {
               <div className="rounded-2xl border border-line bg-white p-4 shadow-[0_45px_90px_-45px_rgba(10,31,68,0.65)]">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-[#be123c] to-[#F5A623] text-white">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-[#1C4D8D] to-[#C6A664] text-white">
                       <Icon name="sparkles" size={12} />
                     </span>
                     <p className="text-[0.64rem] font-semibold text-navy-900">AI answer</p>

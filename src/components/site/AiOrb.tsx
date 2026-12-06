@@ -12,7 +12,7 @@ export function AiOrb() {
     <div className="relative mx-auto aspect-square w-full max-w-[520px]">
       {/* glow */}
       <div
-        className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(190,18,60,0.25),rgba(190,18,60,0.10)_45%,transparent_70%)] blur-2xl"
+        className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(28, 77, 141,0.25),rgba(28, 77, 141,0.10)_45%,transparent_70%)] blur-2xl"
         aria-hidden="true"
       />
 
@@ -30,7 +30,7 @@ export function AiOrb() {
 
       {/* sphere */}
       <div className="orb-float absolute inset-[11%]">
-        <div className="relative h-full w-full overflow-hidden rounded-full bg-[radial-gradient(circle_at_34%_28%,#eaf2ff_0%,#a9c6ff_24%,#fb7185_50%,#1f5fd6_74%,#0a2a6b_100%)] shadow-[inset_-30px_-40px_80px_rgba(5,20,55,0.5),inset_18px_20px_60px_rgba(235,244,255,0.45),0_60px_90px_-50px_rgba(10,42,107,0.6)]">
+        <div className="relative h-full w-full overflow-hidden rounded-full bg-[radial-gradient(circle_at_34%_28%,#eaf2ff_0%,#a9c6ff_24%,#5B8DCB_50%,#1f5fd6_74%,#0a2a6b_100%)] shadow-[inset_-30px_-40px_80px_rgba(5,20,55,0.5),inset_18px_20px_60px_rgba(235,244,255,0.45),0_60px_90px_-50px_rgba(10,42,107,0.6)]">
           {/* dotted texture */}
           <div
             className="absolute inset-0 rounded-full opacity-30 [background-image:radial-gradient(#0a2a6b_1px,transparent_1.4px)] [background-size:17px_17px] [mask-image:radial-gradient(circle_at_38%_34%,#000_30%,transparent_72%)]"
@@ -55,7 +55,7 @@ export function AiOrb() {
       {chips.map((chip) => (
         <span
           key={chip.label}
-          className={`orb-chip absolute ${chip.className} inline-flex items-center gap-1.5 rounded-full border border-line bg-white/95 px-3 py-1.5 text-[0.72rem] font-medium text-[#2a211b] shadow-[0_10px_24px_-14px_rgba(38,24,14,0.5)] backdrop-blur`}
+          className={`orb-chip absolute ${chip.className} inline-flex items-center gap-1.5 rounded-full border border-line bg-white/95 px-3 py-1.5 text-[0.72rem] font-medium text-[#1B2433] shadow-[0_10px_24px_-14px_rgba(38,24,14,0.5)] backdrop-blur`}
           style={{ animationDelay: chip.delay }}
         >
           <span

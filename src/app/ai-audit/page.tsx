@@ -85,7 +85,7 @@ export default function AiAuditPage() {
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-32 left-1/4 h-[360px] w-[360px] rounded-full bg-rose-500/15 blur-[110px]"
+          className="pointer-events-none absolute -bottom-32 left-1/4 h-[360px] w-[360px] rounded-full bg-gold-500/15 blur-[110px]"
           aria-hidden="true"
         />
 
@@ -103,7 +103,7 @@ export default function AiAuditPage() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="#request" className="btn btn-primary">
+              <Link href="#request" className="btn btn-gold">
                 Request the audit
                 <Icon name="arrow-right" size={16} />
               </Link>
