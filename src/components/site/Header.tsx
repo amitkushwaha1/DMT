@@ -425,7 +425,7 @@ export function Header() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded bg-[#F5A623] text-[0.9rem] font-semibold text-navy-900"
+              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[linear-gradient(135deg,#f43f5e_0%,#be123c_100%)] text-[0.9rem] font-semibold text-white ring-1 ring-white/30"
             >
               Contact Us
               <Icon name="arrow-right" size={16} />
