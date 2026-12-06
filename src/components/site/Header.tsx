@@ -201,10 +201,10 @@ export function Header() {
           <div
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
-            className={`mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 rounded-xl bg-[linear-gradient(100deg,#3f0a1f_0%,#2a0715_52%,#3a0a1d_100%)] px-3 ring-1 ring-white/10 sm:px-5 ${
+            className={`mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 rounded-xl bg-[linear-gradient(100deg,#1c4d8d_0%,#1c4d8d_56%,#17407a_100%)] px-3 ring-1 ring-white/15 sm:px-5 ${
               scrolled
-                ? "shadow-[0_18px_44px_-22px_rgba(63,10,31,0.65)]"
-                : "shadow-[0_12px_34px_-24px_rgba(63,10,31,0.55)]"
+                ? "shadow-[0_18px_44px_-22px_rgba(10,31,68,0.6)]"
+                : "shadow-[0_12px_34px_-24px_rgba(10,31,68,0.5)]"
             }`}
           >
             <Logo variant="dark" />
