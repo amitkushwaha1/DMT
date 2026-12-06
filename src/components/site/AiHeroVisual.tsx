@@ -1,4 +1,4 @@
-import { MonoLogo } from "@/components/site/MonoLogo";
+import Image from "next/image";
 import { Icon, type IconName } from "@/components/Icon";
 
 export type HeroScene =
@@ -299,7 +299,7 @@ export function AiHeroVisual({
                       key={src}
                       className="flex h-4 w-4 items-center justify-center rounded-full border border-line bg-white"
                     >
-                      <MonoLogo src={src} className="h-2 w-2" />
+                      <Image src={src} alt="" width={8} height={8} />
                     </span>
                   ))}
                 </div>

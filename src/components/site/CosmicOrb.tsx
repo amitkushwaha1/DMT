@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { MonoLogo } from "@/components/site/MonoLogo";
 
 const platforms = [
   { name: "ChatGPT", logo: "/logos/chatgpt.svg", orbit: 0, delay: 0, accent: "#3F72AF", full: false, dark: false, blend: false },
@@ -342,14 +341,20 @@ export function CosmicOrb() {
                         boxShadow: `0 0 22px -2px ${p.accent}99, 0 10px 26px -12px rgba(17,45,78,0.95)`,
                       }}
                     >
-                      <MonoLogo
+                      <Image
                         src={p.logo}
+                        alt=""
+                        width={p.full ? 40 : 20}
+                        height={p.full ? 40 : 20}
+                        unoptimized
                         className={
                           p.full
-                            ? "h-full w-full"
-                            : p.dark
-                              ? "h-[1.35rem] w-[1.35rem] sm:h-6 sm:w-6"
-                              : "h-5 w-5 sm:h-[1.4rem] sm:w-[1.4rem]"
+                            ? "h-full w-full object-cover"
+                            : p.blend
+                              ? "h-5 w-5 object-contain mix-blend-multiply sm:h-[1.4rem] sm:w-[1.4rem]"
+                              : p.dark
+                                ? "h-[1.35rem] w-[1.35rem] object-contain sm:h-6 sm:w-6"
+                                : "h-5 w-5 object-contain sm:h-[1.4rem] sm:w-[1.4rem]"
                         }
                       />
                     </span>
