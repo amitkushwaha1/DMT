@@ -203,7 +203,7 @@ export function Footer() {
               <span
                 key={icon}
                 title={`${icon} profile pending verification`}
-                className="cursor-default text-[#3F72AF]/60 transition-colors hover:text-[#3F72AF]"
+                className="cursor-default text-[#F5A623] transition-colors hover:text-[#FFD98A]"
               >
                 <Icon name={icon} size={17} />
               </span>
@@ -213,6 +213,11 @@ export function Footer() {
             {site.legalName} · AI-first digital marketing
           </p>
         </div>
+
+        <p className="mt-4 border-t border-white/10 pt-4 text-center text-[0.74rem] text-[#DBE2EF]/80">
+          Copyright © 2026 <span className="font-medium text-white">Digimark Technologies®</span> | All
+          Rights Reserved.
+        </p>
 
         <div className="pointer-events-none -mb-5 mt-6 select-none overflow-hidden" aria-hidden="true">
           <svg
