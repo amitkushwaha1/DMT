@@ -355,7 +355,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
 
       <CtaBand
         eyebrow="What you get"
-        title={`What ${service.name} actually includes`}
+        title={`What is included in ${service.name}`}
         body={`${service.short} You get a written, itemised scope before work starts — deliverables, owners and timing, not a vague retainer.`}
         primary={{ label: "Request a scoped plan", href: "/contact" }}
         secondary={{ label: "Explore all services", href: "/services" }}

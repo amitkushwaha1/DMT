@@ -181,8 +181,8 @@ export function Footer() {
         </div>
 
         {/* bottom */}
-        <div className="mt-9 flex flex-col gap-5 border-t border-white/12 pt-5 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-3 text-[0.78rem] text-[#DBE2EF]">
+        <div className="mt-9 grid gap-5 border-t border-white/12 pt-5 md:grid-cols-[1fr_auto_1fr] md:items-center">
+          <div className="flex flex-wrap items-center gap-3 text-[0.78rem] text-[#DBE2EF] md:justify-self-start">
             <Link href="/privacy-policy" className="transition-colors hover:text-[#3F72AF]">
               Privacy Policy
             </Link>
@@ -192,9 +192,7 @@ export function Footer() {
             </Link>
           </div>
 
-
-
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 md:justify-self-center">
             {(["linkedin", "x", "instagram", "youtube"] as const).map((icon) => (
               <span
                 key={icon}
@@ -206,7 +204,7 @@ export function Footer() {
             ))}
           </div>
 
-          <p className="text-center text-[0.7rem] leading-relaxed text-[#DBE2EF] md:text-right md:whitespace-nowrap">
+          <p className="text-center text-[0.7rem] leading-relaxed text-[#DBE2EF] md:justify-self-end md:text-right xl:whitespace-nowrap">
             Copyright © 2026{" "}
             <span className="font-medium text-white">Digimark Technologies®</span> | All Rights
             Reserved | AI Digital Marketing

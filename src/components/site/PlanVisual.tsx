@@ -113,7 +113,7 @@ export function PlanVisual({ className = "" }: { className?: string }) {
       {/* floating chips */}
       <g filter="url(#planShadow)">
         <rect x="40" y="552" width="150" height="38" rx="12" fill="#F9F7F7" stroke="#DBE2EF" />
-        <circle cx="62" cy="571" r="7" fill="rgba(217,160,91,0.2)" />
+        <circle cx="62" cy="571" r="7" fill="rgba(63,114,175,0.16)" />
         <path d="M59 571l2.4 2.5L66 568" fill="none" stroke="#35649b" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         <text x="76" y="575" fontSize="12" fontWeight="600" fill="#112D4E">
           Written scope
@@ -122,7 +122,7 @@ export function PlanVisual({ className = "" }: { className?: string }) {
 
       <g filter="url(#planShadow)">
         <rect x="398" y="236" width="150" height="38" rx="12" fill="#F9F7F7" stroke="#DBE2EF" />
-        <circle cx="420" cy="255" r="7" fill="rgba(62,142,138,0.18)" />
+        <circle cx="420" cy="255" r="7" fill="rgba(63,114,175,0.12)" />
         <path d="M417 255l2.4 2.5L424 252" fill="none" stroke="#3f72af" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         <text x="434" y="259" fontSize="12" fontWeight="600" fill="#112D4E">
           Plan you keep
