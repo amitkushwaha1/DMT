@@ -124,7 +124,7 @@ function toText(node: React.ReactNode): string {
   return "";
 }
 
-const accents = ["#3f72af", "#d9a05b", "#3e8e8a", "#c4645a"];
+const accents = ["#3f72af", "#112d4e", "#35649b", "#3f72af"];
 
 export function Eyebrow({
   children,

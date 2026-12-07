@@ -176,8 +176,8 @@ export default function HomePage() {
             <div className="flex flex-1 flex-wrap items-center gap-x-8 gap-y-4">
               {[
                 { value: 12, suffix: "+", label: "Countries served", tone: "text-[#35649B]" },
-                { value: 1100, suffix: "+", label: "Projects delivered", tone: "text-[#A96B2C]" },
-                { value: 7, suffix: "X", label: "Revenue growth", tone: "text-[#2F6F6B]" },
+                { value: 1100, suffix: "+", label: "Projects delivered", tone: "text-[#112D4E]" },
+                { value: 7, suffix: "X", label: "Revenue growth", tone: "text-[#3F72AF]" },
               ].map((s) => (
                 <div key={s.label} className="flex items-baseline gap-2.5">
                   <Counter
@@ -286,9 +286,9 @@ export default function HomePage() {
                   className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors group-hover:text-white ${
                     [
                       "bg-[#3F72AF]/12 text-[#35649B] group-hover:bg-[#3F72AF]",
-                      "bg-[#D9A05B]/16 text-[#A96B2C] group-hover:bg-[#D9A05B]",
-                      "bg-[#3E8E8A]/14 text-[#2F6F6B] group-hover:bg-[#3E8E8A]",
-                      "bg-[#C4645A]/14 text-[#A44E45] group-hover:bg-[#C4645A]",
+                      "bg-[#112D4E]/10 text-[#112D4E] group-hover:bg-[#112D4E]",
+                      "bg-[#3F72AF]/10 text-[#3F72AF] group-hover:bg-[#3F72AF]",
+                      "bg-[#DBE2EF] text-[#112D4E] group-hover:bg-[#3F72AF]",
                     ][i % 4]
                   }`}
                 >

@@ -367,6 +367,293 @@ export const posts = [
       },
     ],
   },
+  {
+    slug: "how-llms-choose-sources",
+    title: "How language models choose which sources to trust",
+    excerpt:
+      "Retrieval, corroboration and clean facts decide whether an assistant names you. Here is the part of AI visibility most teams skip.",
+    category: "LLM optimisation",
+    date: "2026-11-30",
+    read: "9 min",
+    author: "Digimark Editorial",
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "A language model does not browse the web the way a person does. It retrieves passages, weighs them against the question and assembles an answer from whichever sources agree. If you want to be one of those sources, you have to make the model's job easy at every step.",
+      },
+      { type: "h2", text: "First, you have to be retrievable" },
+      {
+        type: "p",
+        text: "Retrieval starts with crawl access, clean HTML and a page that states its topic plainly. If the main content only appears after a client-side render, or the heading is a clever slogan instead of a subject, the passage is harder to match to a real question. Server-rendered text, descriptive headings and a short summary near the top do more for AI visibility than most schema tricks.",
+      },
+      { type: "h2", text: "Second, the claim has to be self-contained" },
+      {
+        type: "p",
+        text: "Models quote passages, not pages. A sentence that begins 'as we mentioned above' is useless once it is lifted out of context. Write each key claim so it still makes sense on its own: name the entity, state the number, include the time frame. This is also better writing for humans who skim.",
+      },
+      { type: "h2", text: "Third, the rest of the web has to agree" },
+      {
+        type: "p",
+        text: "When several independent sources describe your business the same way, the model treats that description as stable. When your site, directories and reviews disagree about what you do or where you operate, the answer gets vague or avoids you entirely. Fix the factual base before publishing another thought-leadership piece.",
+      },
+      { type: "h2", text: "Fourth, make the next step obvious" },
+      {
+        type: "p",
+        text: "Assistants increasingly answer follow-up questions. A page that defines a term, compares options and links to a clear next action gives the model more useful material to work with. Thin pages that repeat one keyword give it nothing to recommend.",
+      },
+      {
+        type: "p",
+        text: "None of this replaces technical SEO or original research. It simply applies the same discipline to a new surface. Start with a fact sheet, a handful of buyer questions and a monthly check of what the engines actually say about you.",
+      },
+    ],
+  },
+  {
+    slug: "answer-first-page-structure",
+    title: "Answer-first pages: the structure that earns citations",
+    excerpt:
+      "A practical layout for service and explainer pages that works for readers, search snippets and AI answers at the same time.",
+    category: "AEO",
+    date: "2026-11-21",
+    read: "7 min",
+    author: "Digimark Editorial",
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "Answer-first does not mean short. It means the reader gets a usable answer before the background, the caveats and the sales pitch. That order helps people decide quickly, and it gives search and AI systems a clean passage to quote.",
+      },
+      { type: "h2", text: "Open with the direct answer" },
+      {
+        type: "p",
+        text: "Use the first paragraph to say what the thing is, who it is for and what it costs in time or money. Save the history of the discipline for later. If the page cannot answer its own title in three sentences, the title is probably wrong.",
+      },
+      { type: "h2", text: "Turn headings into real questions" },
+      {
+        type: "p",
+        text: "Headings should match how buyers ask, not how internal teams label projects. 'What does a technical audit include?' is more useful than 'Methodology'. Keep one idea per section so the passage stays coherent when it is extracted.",
+      },
+      { type: "h2", text: "Add evidence close to the claim" },
+      {
+        type: "p",
+        text: "A number without a source is decoration. Put the source, date and scope next to the claim, not in a footnote three screens away. For agency pages, that may be a documented process, a platform reference or an anonymised pattern from delivery.",
+      },
+      { type: "h2", text: "Design for scanning without hiding depth" },
+      {
+        type: "p",
+        text: "Short paragraphs, descriptive subheads and a summary box help readers who are deciding in a hurry. The detail still belongs on the page for the reader who needs to evaluate the work. Answer-first is an order of information, not a reason to remove it.",
+      },
+      {
+        type: "p",
+        text: "Apply the structure to your five most commercially important pages before touching the blog. The improvement is usually visible in engagement long before it shows up in rankings.",
+      },
+    ],
+  },
+  {
+    slug: "local-search-signals-2026",
+    title: "Local search signals that still move the map pack in 2026",
+    excerpt:
+      "Reviews, proximity and category clarity still decide local visibility. The tactics that actually change them, without chasing shortcuts.",
+    category: "Local SEO",
+    date: "2026-10-18",
+    read: "8 min",
+    author: "Digimark Editorial",
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "Local search is less mysterious than it looks. The map pack rewards businesses that are relevant, prominent and close to the searcher. Most local campaigns fail because they optimise the website and ignore the profile, or the reverse.",
+      },
+      { type: "h2", text: "Category and service clarity" },
+      {
+        type: "p",
+        text: "Your primary category does most of the relevance work. Choose the one that matches the majority of revenue, then use secondary categories for genuine additional services. Stuffing every category you can find dilutes the signal and attracts enquiries you cannot serve.",
+      },
+      { type: "h2", text: "Reviews with substance" },
+      {
+        type: "p",
+        text: "Volume helps, but specificity helps more. Ask satisfied customers to mention the service, the location and the outcome in their own words. Reply to every review, including the difficult ones, with a factual and calm response. That public record is part of your reputation.",
+      },
+      { type: "h2", text: "Location pages that are actually different" },
+      {
+        type: "p",
+        text: "A city page that swaps the name and repeats the same three paragraphs is a liability. Include local demand, travel or service-area details, relevant case context and a genuine reason to choose the office. If you cannot write something specific, you probably do not need the page.",
+      },
+      { type: "h2", text: "Consistent business facts" },
+      {
+        type: "p",
+        text: "Name, address, phone, hours and categories should match across your site, the profile, directories and industry listings. Inconsistency forces search engines to guess, and guessing rarely helps visibility.",
+      },
+      {
+        type: "p",
+        text: "Measure calls, direction requests and form fills by location, not just rankings. A map pack position that produces no contact is a vanity metric.",
+      },
+    ],
+  },
+  {
+    slug: "paid-and-organic-one-model",
+    title: "Why paid and organic need one measurement model",
+    excerpt:
+      "When the two channels report separately, both look better than they are. A single model of demand, contribution and incrementality fixes it.",
+    category: "Strategy",
+    date: "2026-10-02",
+    read: "6 min",
+    author: "Digimark Editorial",
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "Paid media teams are judged on return on ad spend. SEO teams are judged on sessions and rankings. Neither number tells you whether the business grew, and both can improve while the company stands still.",
+      },
+      { type: "h2", text: "Start with demand, not channels" },
+      {
+        type: "p",
+        text: "Separate branded from non-branded demand, then separate new visitors from returning ones. A rise in branded clicks after a paid campaign may be a real halo effect, or it may be double counting the same person. The only way to know is to model the journey rather than the platform.",
+      },
+      { type: "h2", text: "Agree on one contribution metric" },
+      {
+        type: "p",
+        text: "Choose a metric the finance team recognises: qualified pipeline, gross profit or contribution margin. Map every channel to it with explicit assumptions. When an assumption changes, the report should show what changed and why.",
+      },
+      { type: "h2", text: "Test incrementality where it matters" },
+      {
+        type: "p",
+        text: "Not every channel needs a holdout, but the largest budgets do. A geo test or a short pause can tell you whether paid search is creating demand or collecting people who would have converted anyway. Run the test before scaling the budget, not after.",
+      },
+      { type: "h2", text: "Let organic inform paid" },
+      {
+        type: "p",
+        text: "Search query data is the cheapest research you have. Terms that convert organically can seed paid campaigns; terms that convert in paid can justify new content. Treat the two as one learning loop instead of two competing departments.",
+      },
+      {
+        type: "p",
+        text: "The goal is not a perfect attribution model. It is a shared, honest view that helps the business decide where the next dollar should go.",
+      },
+    ],
+  },
+  {
+    slug: "service-page-rebuild-notes",
+    title: "Case notes: rebuilding a service page around buyer questions",
+    excerpt:
+      "A repeatable process for turning a generic service page into one that answers real questions and gives sales something to send.",
+    category: "Case notes",
+    date: "2026-09-12",
+    read: "7 min",
+    author: "Digimark Editorial",
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "Most service pages are written for the company that offers the service. They list capabilities, mention years of experience and end with a contact form. Buyers arrive with a different set of questions, and the page rarely answers them in order.",
+      },
+      { type: "h2", text: "Collect the questions before writing" },
+      {
+        type: "p",
+        text: "Pull the last fifty sales emails, chat transcripts and search queries. Group them into themes: fit, process, cost, timing, risk and proof. Those themes become the page structure. If a question appears repeatedly in sales, it belongs on the page.",
+      },
+      { type: "h2", text: "Put scope and cost in plain language" },
+      {
+        type: "p",
+        text: "Buyers do not need a fixed quote before a conversation, but they do need a range and a description of what changes it. State what is included, what is not and what the client has to provide. Clear boundaries build more trust than confidence.",
+      },
+      { type: "h2", text: "Show the work, not just the outcome" },
+      {
+        type: "p",
+        text: "A process section with real steps, owners and deliverables is more convincing than a wall of logos. Explain what happens in the first two weeks, how decisions are made and how progress is reported. That is the information a buyer needs to feel safe.",
+      },
+      { type: "h2", text: "Give sales a page worth sending" },
+      {
+        type: "p",
+        text: "The rebuilt page should replace three follow-up emails. If a prospect asks how the engagement works, the answer should be one link and one sentence. That is a useful test of whether the page is doing its job.",
+      },
+      {
+        type: "p",
+        text: "We run this rebuild for one priority service at a time. It is slower than rewriting everything at once, but it produces a page the team actually uses and a template the rest of the site can follow.",
+      },
+    ],
+  },
+  {
+    slug: "social-proof-in-ai-answers",
+    title: "Social proof that survives an AI answer",
+    excerpt:
+      "Your best testimonials may never be seen if they only live in a carousel. Here is how to make proof legible to people and machines.",
+    category: "Social media",
+    date: "2026-09-02",
+    read: "6 min",
+    author: "Digimark Editorial",
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "Social proof is usually trapped in images, video and third-party platforms. That is fine for a human scrolling a feed and useless for a search engine trying to understand whether your claims are credible. The fix is not to abandon visual proof; it is to publish a text version alongside it.",
+      },
+      { type: "h2", text: "Write the proof down" },
+      {
+        type: "p",
+        text: "For each testimonial, publish the customer's role, the service used and the specific change they noticed. Keep it accurate and get permission. A short written quote with context outperforms a wall of anonymous logos.",
+      },
+      { type: "h2", text: "Keep proof near the claim" },
+      {
+        type: "p",
+        text: "If a page says you respond within one business day, put the evidence next to that promise. If it says you work with a particular industry, show a relevant example nearby. Proof loses power when it is separated from the thing it supports.",
+      },
+      { type: "h2", text: "Make third-party signals consistent" },
+      {
+        type: "p",
+        text: "Review platforms, directories and professional profiles should tell the same story as your site. A model or a buyer who finds conflicting descriptions will trust the more consistent source. Update the profiles you control before chasing new ones.",
+      },
+      { type: "h2", text: "Do not manufacture certainty" },
+      {
+        type: "p",
+        text: "Invented statistics and vague 'industry-leading' claims are easy to detect and expensive to recover from. If the evidence is thin, say what you know and what you are still testing. Honest limits are more persuasive than perfect-sounding claims.",
+      },
+      {
+        type: "p",
+        text: "The test is simple: can a stranger repeat your proof accurately after reading it once? If not, it is decoration, not evidence.",
+      },
+    ],
+  },
+  {
+    slug: "core-web-vitals-content-sites",
+    title: "Core Web Vitals for content sites: where the milliseconds actually go",
+    excerpt:
+      "A field-first way to find the template that is slowing you down, without rebuilding the whole site for a lab score.",
+    category: "Web & CRO",
+    date: "2026-08-24",
+    read: "8 min",
+    author: "Digimark Editorial",
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "A green lab score is not the goal. The goal is a page that becomes usable quickly for real people on real devices. Field data, segmented by template, is the only reliable way to find where that is failing.",
+      },
+      { type: "h2", text: "Find the template, not the page" },
+      {
+        type: "p",
+        text: "Group URLs by template: article, category, product, location and so on. One heavy template usually explains most of the poor URLs. Fixing it once is cheaper and more effective than optimising individual pages.",
+      },
+      { type: "h2", text: "Separate loading from interaction" },
+      {
+        type: "p",
+        text: "Largest Contentful Paint is usually an image, font or hero component. Interaction to Next Paint is usually JavaScript on the main thread. Treat them as different problems with different owners. Adding another plugin rarely fixes either.",
+      },
+      { type: "h2", text: "Cut the work before the content" },
+      {
+        type: "p",
+        text: "Third-party tags, chat widgets and consent tools often load before the article does. Defer what can wait, lazy-load what is below the fold and remove what nobody uses. Measure the cost of each tag; the results are often surprising.",
+      },
+      { type: "h2", text: "Design for the slow case" },
+      {
+        type: "p",
+        text: "Reserve space for images and embeds, use system fonts as a fallback and avoid layout shifts caused by late banners. A page that looks calm while it loads feels faster than a prettier page that jumps around.",
+      },
+      {
+        type: "p",
+        text: "Set a budget, assign an owner and check field data monthly. Performance is a maintenance habit, not a one-off project.",
+      },
+    ],
+  },
 ];
 
 export const homeFaqs = [

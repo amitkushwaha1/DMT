@@ -5,7 +5,6 @@ import { Starfield } from "@/components/site/Starfield";
 import { Sparkles } from "@/components/site/Sparkles";
 import { LazyMount } from "@/components/site/LazyMount";
 import { AuditFormCard } from "@/components/site/AuditFormCard";
-import { NewsletterForm } from "@/components/site/NewsletterForm";
 
 const checks = [
   "Full SEO and AI visibility read",
@@ -72,20 +71,6 @@ export function GetStartedForm() {
         <div className="reveal" data-delay="80">
           <LazyMount minHeight={560}>
             <AuditFormCard />
-          </LazyMount>
-        </div>
-      </div>
-
-      <div className="shell relative mt-10">
-        <div className="reveal flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-[0.95rem] font-semibold text-navy-900">Stay ahead of the algorithm</p>
-            <p className="mt-1 text-[0.8rem] text-muted">
-              Weekly SEO and AI-search notes. No filler, unsubscribe anytime.
-            </p>
-          </div>
-          <LazyMount minHeight={40}>
-            <NewsletterForm />
           </LazyMount>
         </div>
       </div>

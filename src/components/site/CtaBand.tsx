@@ -6,12 +6,12 @@ import { PlanVisual } from "@/components/site/PlanVisual";
 
 const accents = [
   { bg: "rgba(63,114,175,0.14)", fg: "#35649b" },
-  { bg: "rgba(217,160,91,0.18)", fg: "#a96b2c" },
-  { bg: "rgba(62,142,138,0.16)", fg: "#2f6f6b" },
+  { bg: "rgba(17,45,78,0.10)", fg: "#112d4e" },
+  { bg: "rgba(63,114,175,0.08)", fg: "#3f72af" },
 ];
 
 export function CtaBand({
-  eyebrow = "Next step",
+  eyebrow = "Start with clarity",
   title = "Find out what is actually holding your growth back.",
   body = "A clear read on your search and AI visibility, plus a plan you keep whether or not you work with us.",
   primary = { label: "Request a free audit", href: "/contact" },
@@ -35,7 +35,7 @@ export function CtaBand({
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-32 -right-24 h-[320px] w-[320px] rounded-full bg-[#D9A05B]/20 blur-[90px]"
+          className="pointer-events-none absolute -bottom-32 -right-24 h-[320px] w-[320px] rounded-full bg-blue-300/25 blur-[90px]"
           aria-hidden="true"
         />
 

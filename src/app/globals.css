@@ -926,7 +926,7 @@ section::after {
   width: 14px;
   height: 14px;
   pointer-events: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23d9a05b' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%233f72af' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -962,7 +962,7 @@ section:nth-of-type(3n + 2)::before {
 }
 
 section:nth-of-type(3n + 2)::after {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23d9a05b' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%233f72af' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
 }
 
 @media (max-width: 640px) {
@@ -1025,7 +1025,7 @@ h4,
   width: 0.46em;
   height: 0.46em;
   opacity: 0.65;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23d9a05b' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%233f72af' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
 }
 
 .h2::after {
@@ -1120,7 +1120,7 @@ h4,
   height: 0.62em;
   margin-right: 0.5em;
   vertical-align: -0.04em;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23d9a05b' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%233f72af' d='M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z'/></svg>");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -1140,12 +1140,7 @@ h4,
   .ai-visual-float { animation: none; }
 }
 
-/* ---------- Depth: 3D surfaces + a little colour ---------- */
-:root {
-  --accent-amber: #d9a05b;
-  --accent-teal: #3e8e8a;
-  --accent-coral: #c4645a;
-}
+/* ---------- Depth: 3D surfaces ---------- */
 
 /* Cards get a moulded surface: top highlight, soft bottom shade and a
    colour-tinted lift so they sit above the page instead of on it. */
@@ -1157,8 +1152,8 @@ main [class*="rounded-3xl"][class*="border-line"] {
     inset 0 -1px 0 rgba(17, 45, 78, 0.04),
     0 2px 4px rgba(17, 45, 78, 0.05),
     0 16px 28px -24px rgba(63, 114, 175, 0.55),
-    0 24px 44px -28px rgba(217, 160, 91, 0.42),
-    0 30px 56px -32px rgba(196, 100, 90, 0.34);
+    0 24px 44px -28px rgba(17, 45, 78, 0.28),
+    0 30px 56px -32px rgba(63, 114, 175, 0.30);
   transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.3s ease,
     border-color 0.3s ease;
 }
@@ -1171,8 +1166,8 @@ main [class*="rounded-3xl"][class*="border-line"] {
       inset 0 1px 0 rgba(249, 247, 247, 1),
       0 6px 12px rgba(17, 45, 78, 0.07),
       0 24px 40px -26px rgba(63, 114, 175, 0.6),
-      0 34px 60px -32px rgba(217, 160, 91, 0.5),
-      0 44px 78px -38px rgba(196, 100, 90, 0.4);
+      0 34px 60px -32px rgba(17, 45, 78, 0.32),
+      0 44px 78px -38px rgba(63, 114, 175, 0.34);
   }
 }
 

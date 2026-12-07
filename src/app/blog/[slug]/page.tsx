@@ -55,7 +55,10 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const related = [
+    ...posts.filter((p) => p.slug !== post.slug && p.category === post.category),
+    ...posts.filter((p) => p.slug !== post.slug && p.category !== post.category),
+  ].slice(0, 3);
   const body = post.body as Block[];
 
   const articleSchema = {

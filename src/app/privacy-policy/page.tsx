@@ -25,7 +25,6 @@ const sections = [
     title: "2. What we collect",
     list: [
       "Information you give us: name, work email, company, phone number, budget range, project details and any files you upload through our enquiry forms.",
-      "Newsletter data: your email address and subscription status.",
       "Technical data: IP address, browser and device type, pages viewed, referring URL and approximate location, collected through analytics.",
       "Marketing attribution: UTM parameters and, where applicable, advertising click identifiers, so we can understand which campaigns generated an enquiry.",
       "Client engagement data: material you share with us during a project, including analytics access, brand assets and business information.",
@@ -37,7 +36,6 @@ const sections = [
     list: [
       "To respond to enquiries and prepare proposals.",
       "To deliver services under a contract and communicate about the work.",
-      "To send the newsletter you asked for, with one-click unsubscribe in every email.",
       "To improve the website and understand which content is useful.",
       "To measure marketing performance in aggregate.",
       "To meet legal, tax and accounting obligations.",
@@ -71,7 +69,7 @@ const sections = [
     id: "retention",
     title: "7. Retention",
     body: [
-      "Enquiry data is kept for up to 24 months from the last contact, unless you ask us to delete it sooner. Newsletter data is kept until you unsubscribe. Client and financial records are kept for the period required by applicable tax and company law.",
+      "Enquiry data is kept for up to 24 months from the last contact, unless you ask us to delete it sooner. Client and financial records are kept for the period required by applicable tax and company law.",
     ],
   },
   {
