@@ -11,9 +11,21 @@
   src: url("/fonts/dm-sans-latin.woff2") format("woff2");
 }
 
+/* Mobile gets the no-swap variant: on a slow 4G first visit the web font is
+   not allowed to replace the already-painted fallback, which removes the
+   font-swap layout shift entirely. Cached/repeat visits still use DM Sans. */
+@font-face {
+  font-family: "DM Sans Mobile";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: optional;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+}
+
 @font-face {
   font-family: "DM Sans Fallback";
-  src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto"), local("Noto Sans"),
+    local("Liberation Sans"), local("DejaVu Sans");
   ascent-override: 94.9%;
   descent-override: 29.66%;
   line-gap-override: 0%;
@@ -23,6 +35,13 @@
 :root {
   --font-body: "DM Sans", "DM Sans Fallback", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Arial, sans-serif;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --font-body: "DM Sans Mobile", "DM Sans Fallback", ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", Arial, sans-serif;
+  }
 }
 
 @theme {

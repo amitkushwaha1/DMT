@@ -164,6 +164,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
+          media="(min-width: 1024px)"
         />
       </head>
       <body id="top">
