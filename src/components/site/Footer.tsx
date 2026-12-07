@@ -51,16 +51,16 @@ export function Footer() {
             <div className="mt-4 space-y-1.5 text-[0.8rem] text-[#DBE2EF]">
               <a
                 href={`mailto:${site.email}`}
-                className="flex items-center gap-2 transition-colors hover:text-[#3F72AF]"
+                className="flex items-center gap-2 transition-colors hover:text-white"
               >
-                <Icon name="mail" size={13} className="text-[#3F72AF]" />
+                <Icon name="mail" size={13} className="text-[#F5A623]" />
                 {site.email}
               </a>
               <a
                 href={`tel:${site.phoneIN.replace(/[^\d+]/g, "")}`}
-                className="flex items-center gap-2 transition-colors hover:text-[#3F72AF]"
+                className="flex items-center gap-2 transition-colors hover:text-white"
               >
-                <Icon name="phone" size={13} className="text-[#3F72AF]" />
+                <Icon name="phone" size={13} className="text-[#F5A623]" />
                 {site.phoneIN}
               </a>
             </div>
@@ -71,7 +71,7 @@ export function Footer() {
               </p>
               <Link
                 href="/contact"
-                className="mt-3 inline-flex h-9 items-center justify-center rounded bg-[#3F72AF] px-4 text-[0.76rem] font-semibold text-navy-900 transition-colors hover:bg-[#DBE2EF]"
+                className="mt-3 inline-flex h-9 items-center justify-center rounded-md bg-[linear-gradient(135deg,#F9C24A_0%,#F5A623_55%,#E08A1E_100%)] px-4 text-[0.76rem] font-semibold text-[#112D4E] ring-1 ring-[#FFDF9B]/70 shadow-[0_10px_22px_-14px_rgba(224,138,30,0.9)] transition-[filter] hover:brightness-105"
               >
                 Contact us
               </Link>
