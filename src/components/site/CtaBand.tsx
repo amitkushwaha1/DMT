@@ -2,6 +2,13 @@ import { Eyebrow } from "@/components/site/Eyebrow";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { Sparkles } from "@/components/site/Sparkles";
+import { PlanVisual } from "@/components/site/PlanVisual";
+
+const accents = [
+  { bg: "rgba(63,114,175,0.14)", fg: "#35649b" },
+  { bg: "rgba(217,160,91,0.18)", fg: "#a96b2c" },
+  { bg: "rgba(62,142,138,0.16)", fg: "#2f6f6b" },
+];
 
 export function CtaBand({
   eyebrow = "Next step",
@@ -20,7 +27,7 @@ export function CtaBand({
 }) {
   return (
     <section className="shell pb-16 md:pb-24">
-      <div className="reveal relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(150deg,#F9F7F7_0%,#F9F7F7_52%,#F9F7F7_100%)] px-6 py-14 text-center md:px-14 md:py-20">
+      <div className="reveal relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(145deg,#f9f7f7_0%,#eef3fa_52%,#f9f7f7_100%)] px-6 py-12 md:px-12 md:py-16">
         <div className="hairline-grid-light absolute inset-0 opacity-60" aria-hidden="true" />
         <Sparkles variant="cta" />
         <div
@@ -28,39 +35,54 @@ export function CtaBand({
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-32 -right-24 h-[320px] w-[320px] rounded-full bg-gold-100/50 blur-[90px]"
+          className="pointer-events-none absolute -bottom-32 -right-24 h-[320px] w-[320px] rounded-full bg-[#D9A05B]/20 blur-[90px]"
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto max-w-3xl">
-          <Eyebrow>{eyebrow}</Eyebrow>
+        <div className="relative grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
+          <div>
+            <Eyebrow>{eyebrow}</Eyebrow>
 
-          <h2 className="h2 mt-4 text-navy-900">{title}</h2>
+            <h2 className="h2 mt-4 max-w-[560px] text-navy-900">{title}</h2>
 
-          <p className="lead mx-auto mt-4 max-w-xl">{body}</p>
+            <p className="lead mt-4 max-w-[540px]">{body}</p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href={primary.href} className="btn btn-primary w-full sm:w-auto">
-              {primary.label}
-              <Icon name="arrow-right" size={15} />
-            </Link>
-            <Link href={secondary.href} className="btn btn-outline w-full sm:w-auto">
-              {secondary.label}
-            </Link>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href={primary.href} className="btn btn-primary">
+                {primary.label}
+                <Icon name="arrow-right" size={15} />
+              </Link>
+              <Link href={secondary.href} className="btn btn-outline">
+                {secondary.label}
+              </Link>
+            </div>
+
+            {points.length > 0 && (
+              <ul className="mt-8 grid gap-2.5 sm:grid-cols-3">
+                {points.slice(0, 3).map((point, i) => {
+                  const accent = accents[i % accents.length];
+                  return (
+                    <li
+                      key={point}
+                      className="flex items-center gap-2 rounded-xl border border-line bg-white/80 px-3 py-2.5 text-[0.78rem] font-medium text-navy-900 shadow-[0_10px_22px_-18px_rgba(17,45,78,0.55)]"
+                    >
+                      <span
+                        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                        style={{ background: accent.bg, color: accent.fg }}
+                      >
+                        <Icon name="check" size={11} />
+                      </span>
+                      {point}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
 
-          {points.length > 0 && (
-            <ul className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-[0.8rem] text-muted">
-              {points.map((point) => (
-                <li key={point} className="flex items-center gap-1.5">
-                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-50 text-blue-600">
-                    <Icon name="check" size={10} />
-                  </span>
-                  {point}
-                </li>
-              ))}
-            </ul>
-          )}
+          <div className="relative mx-auto w-full max-w-[470px]">
+            <PlanVisual className="h-auto w-full" />
+          </div>
         </div>
       </div>
     </section>
