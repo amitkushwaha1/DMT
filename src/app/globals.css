@@ -1,5 +1,30 @@
 @import "tailwindcss";
 
+/* Self-hosted DM Sans (latin subset, variable weight).
+   Preloaded in the root layout with matching metric fallback, so the first
+   paint uses the correct line box and the swap does not move content. */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  ascent-override: 94.9%;
+  descent-override: 29.66%;
+  line-gap-override: 0%;
+  size-adjust: 104.53%;
+}
+
+:root {
+  --font-body: "DM Sans", "DM Sans Fallback", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Arial, sans-serif;
+}
+
 @theme {
   /* Palette: four colours only — #112D4E, #3F72AF, #DBE2EF, #F9F7F7 */
   --color-navy-950: #112d4e;

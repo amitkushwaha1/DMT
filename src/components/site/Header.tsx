@@ -17,8 +17,7 @@ const megaKey: Record<string, keyof typeof megaSections> = {
   "Our Work": "work",
 };
 
-import { services } from "@/lib/services";
-import { whiteLabelPages } from "@/lib/whiteLabel";
+import { navServices, navWhiteLabel } from "@/lib/nav-data";
 import { pricingPath, servicePath, whiteLabelPath } from "@/lib/paths";
 import { site } from "@/lib/site";
 
@@ -51,7 +50,7 @@ const work: Item[] = [
 ];
 
 const whiteLabel: Item[] = [
-  ...whiteLabelPages.map((p) => ({ label: p.name, href: whiteLabelPath(p.slug) })),
+  ...navWhiteLabel.map((p) => ({ label: p.label, href: whiteLabelPath(p.slug) })),
   { label: "All White Label", href: "/white-label" },
 ];
 
@@ -273,7 +272,7 @@ export function Header() {
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen(true)}
-                className="flex h-10 w-10 items-center justify-center rounded border border-line text-navy-900 xl:hidden"
+                className="flex h-10 w-10 items-center justify-center rounded border border-white/30 text-white transition-colors hover:bg-white/10 xl:hidden"
               >
                 <Icon name="menu" size={20} />
               </button>
@@ -321,7 +320,7 @@ export function Header() {
             </Link>
 
             {[
-              { name: "Our Services", items: services.map((s) => ({ label: s.navName, href: servicePath(s.slug) })) },
+              { name: "Our Services", items: navServices.map((s) => ({ label: s.label, href: servicePath(s.slug) })) },
               { name: "White Label Partnership", items: whiteLabel },
               { name: "Company", items: company },
               { name: "AI & Technology", items: technology },

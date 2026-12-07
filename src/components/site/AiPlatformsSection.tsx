@@ -17,7 +17,7 @@ const platforms = [
   { name: "Perplexity", logo: "/logos/perplexity.svg", note: "Citations and source prominence" },
   { name: "Claude", logo: "/logos/claude.svg", note: "Mentions in research-style answers" },
   { name: "DeepSeek", logo: "/logos/deepseek.svg", note: "Visibility across DeepSeek responses" },
-  { name: "Grok", logo: "/logos/grok-official.jpg", note: "Mentions in Grok's live answers" },
+  { name: "Grok", logo: "/logos/grok-official.webp", note: "Mentions in Grok's live answers" },
   { name: "Microsoft Copilot", logo: "/logos/copilot.svg", note: "Presence in Copilot search results" },
 ];
 

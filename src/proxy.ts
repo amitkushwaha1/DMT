@@ -28,6 +28,7 @@ const knownFirst = new Set<string>([
   "contact",
   "content-status",
   "flags",
+  "fonts",
   "geo-aeo-services",
   "hire",
   "images",
@@ -103,6 +104,7 @@ const MARKDOWN_SKIP = [
   "/certs/",
   "/cities/",
   "/flags/",
+  "/fonts/",
 ];
 
 /**

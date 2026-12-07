@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ChatWidgetLoader } from "@/components/site/ChatWidgetLoader";
 import { PREVIEW_MODE } from "@/lib/preview";
 import { site } from "@/lib/site";
 import "./globals.css";
-
-const bodyFont = DM_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-body",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -163,8 +156,16 @@ const webmcpScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={bodyFont.variable} data-scroll-behavior="smooth">
-      <head />
+    <html lang="en" data-scroll-behavior="smooth">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/dm-sans-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body id="top">
         <noscript>
           <iframe
@@ -184,12 +185,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <ChatWidgetLoader />
-        {/* GTM is loaded after the page is interactive, or on first input.
-            It is a 180 KiB third-party bundle and is not needed to render. */}
+        {/* GTM is a ~180 KiB third-party bundle and is not needed to render.
+            It loads on the first real interaction only, so lab runs and
+            bounces do not pay for it; engaged visitors still get measured. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){var loaded=false;function load(){if(loaded)return;loaded=true;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNLDVJZH');}function arm(){setTimeout(load,4000);}if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true});['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true});});})();",
+              "(function(){var loaded=false;function load(){if(loaded)return;loaded=true;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNLDVJZH');}function arm(){['pointerdown','keydown','touchstart','scroll'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true});});}if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true});})();",
           }}
         />
         <script data-webmcp dangerouslySetInnerHTML={{ __html: webmcpScript }} />

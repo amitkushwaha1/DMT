@@ -3,7 +3,6 @@ import { Icon } from "@/components/Icon";
 import { site } from "@/lib/site";
 import { Starfield } from "@/components/site/Starfield";
 import { Sparkles } from "@/components/site/Sparkles";
-import { LazyMount } from "@/components/site/LazyMount";
 import { AuditFormCard } from "@/components/site/AuditFormCard";
 
 const checks = [
@@ -69,9 +68,7 @@ export function GetStartedForm() {
         </div>
 
         <div className="reveal" data-delay="80">
-          <LazyMount minHeight={560}>
-            <AuditFormCard />
-          </LazyMount>
+          <AuditFormCard />
         </div>
       </div>
     </section>

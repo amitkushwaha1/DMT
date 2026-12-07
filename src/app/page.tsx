@@ -10,7 +10,6 @@ import { Counter } from "@/components/site/Counter";
 import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Starfield } from "@/components/site/Starfield";
 import { Sparkles } from "@/components/site/Sparkles";
-import { LazyMount } from "@/components/site/LazyMount";
 
 
 
@@ -133,11 +132,11 @@ export default function HomePage() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href="/contact" className="btn btn-primary">
+              <Link href="/contact" prefetch={false} className="btn btn-primary">
                 Request a free audit
                 <Icon name="arrow-right" size={16} />
               </Link>
-              <Link href="/geo-aeo-services" className="btn btn-outline">
+              <Link href="/geo-aeo-services" prefetch={false} className="btn btn-outline">
                 Explore AI services
               </Link>
             </div>
@@ -566,9 +565,7 @@ export default function HomePage() {
           </div>
 
           <div className="reveal mx-auto mt-9 max-w-3xl" data-delay="60">
-            <LazyMount minHeight={420}>
-              <Accordion items={[...homeFaqs, usOfficeFaq]} />
-            </LazyMount>
+            <Accordion items={[...homeFaqs, usOfficeFaq]} />
           </div>
         </div>
       </section>
