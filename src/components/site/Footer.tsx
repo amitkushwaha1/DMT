@@ -187,10 +187,6 @@ export function Footer() {
               Privacy Policy
             </Link>
             <span className="text-white/25">|</span>
-            <Link href="/contact" className="transition-colors hover:text-[#3F72AF]">
-              Newsletter
-            </Link>
-            <span className="text-white/25">|</span>
             <Link href="/terms-of-service" className="transition-colors hover:text-[#3F72AF]">
               Terms of Service
             </Link>
@@ -209,12 +205,13 @@ export function Footer() {
               </span>
             ))}
           </div>
-        </div>
 
-        <p className="mt-4 border-t border-white/10 pt-4 text-center text-[0.74rem] text-[#DBE2EF]/80">
-          Copyright © 2026 <span className="font-medium text-white">Digimark Technologies®</span> | AI
-          Digital Marketing | All Rights Reserved.
-        </p>
+          <p className="text-[0.74rem] leading-relaxed text-[#DBE2EF] md:max-w-[560px] md:text-right">
+            Copyright © 2026{" "}
+            <span className="font-medium text-white">Digimark Technologies®</span> | AI Digital
+            Marketing | All Rights Reserved.
+          </p>
+        </div>
 
         <div className="pointer-events-none -mb-5 mt-6 select-none overflow-hidden" aria-hidden="true">
           <svg
