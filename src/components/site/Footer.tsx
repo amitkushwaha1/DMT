@@ -209,14 +209,11 @@ export function Footer() {
               </span>
             ))}
           </div>
-          <p className="text-[0.76rem] text-[#DBE2EF] md:pr-16">
-            {site.legalName} · AI-first digital marketing
-          </p>
         </div>
 
         <p className="mt-4 border-t border-white/10 pt-4 text-center text-[0.74rem] text-[#DBE2EF]/80">
-          Copyright © 2026 <span className="font-medium text-white">Digimark Technologies®</span> | All
-          Rights Reserved.
+          Copyright © 2026 <span className="font-medium text-white">Digimark Technologies®</span> | AI
+          Digital Marketing | All Rights Reserved.
         </p>
 
         <div className="pointer-events-none -mb-5 mt-6 select-none overflow-hidden" aria-hidden="true">
