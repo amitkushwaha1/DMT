@@ -206,10 +206,10 @@ export function Footer() {
             ))}
           </div>
 
-          <p className="text-[0.74rem] leading-relaxed text-[#DBE2EF] md:max-w-[560px] md:text-right">
+          <p className="text-center text-[0.7rem] leading-relaxed text-[#DBE2EF] md:text-right md:whitespace-nowrap">
             Copyright © 2026{" "}
-            <span className="font-medium text-white">Digimark Technologies®</span> | AI Digital
-            Marketing | All Rights Reserved.
+            <span className="font-medium text-white">Digimark Technologies®</span> | All Rights
+            Reserved | AI Digital Marketing
           </p>
         </div>
 
