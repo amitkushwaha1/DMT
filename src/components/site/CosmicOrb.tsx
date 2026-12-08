@@ -348,6 +348,7 @@ export function CosmicOrb() {
                         alt=""
                         width={p.full ? 40 : 20}
                         height={p.full ? 40 : 20}
+                        loading="eager"
                         unoptimized
                         className={
                           p.full
