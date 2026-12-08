@@ -229,6 +229,7 @@ export function Header() {
             <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
               <Link
                 href="/"
+                prefetch={false}
                 onMouseEnter={() => setOpen(null)}
                 className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
               >
@@ -274,6 +275,7 @@ export function Header() {
               </div>
               <Link
                 href="/blog"
+                prefetch={false}
                 onMouseEnter={() => setOpen(null)}
                 className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
               >

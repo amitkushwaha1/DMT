@@ -13,7 +13,7 @@ export function Logo({ variant = "light" }: { variant?: "light" | "dark" }) {
     : "0 10px 24px -14px rgba(17,45,78,0.75)";
 
   return (
-    <Link href="/" className="flex shrink-0 items-center gap-2.5">
+    <Link href="/" prefetch={false} className="flex shrink-0 items-center gap-2.5">
       <span
         className="flex h-10 w-10 items-center justify-center rounded-[13px]"
         style={{ background: badgeBg, boxShadow: `0 0 0 1px ${badgeRing}, ${badgeShadow}` }}
