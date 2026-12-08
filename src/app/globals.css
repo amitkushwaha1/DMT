@@ -1263,3 +1263,48 @@ main span[class*="bg-cloud-100"][class*="rounded-xl"] {
     transition: none;
   }
 }
+
+/* Mobile: keep every visual element, but stop the continuous decorative
+   animations. They are compositor-heavy on low-end phones and keep the
+   Lighthouse filmstrip changing until the trace ends, which inflates Speed
+   Index. Orbit positions are frozen with animation-play-state so the platform
+   badges stay where the design places them. */
+@media (max-width: 1023px) {
+  .star-layer,
+  .cosmic-star,
+  .cosmic-dust,
+  .galaxy-arm,
+  .galaxy-core,
+  .sparkle,
+  .marquee,
+  .hero-tilt,
+  .hero-float,
+  .hero-float-slow,
+  .ai-visual-float,
+  .orb-float,
+  .orb-chip,
+  .network-flow,
+  section::before,
+  section::after,
+  .display::before,
+  .display::after,
+  .display-sm::before,
+  .display-sm::after,
+  .h2::before,
+  .h2::after,
+  .h3::before,
+  .h3::after {
+    animation: none !important;
+  }
+
+  .cosmic-orbit,
+  .cosmic-counter,
+  .cosmic-planet,
+  .cosmic-float {
+    animation-play-state: paused !important;
+  }
+
+  .shooting-star {
+    opacity: 0 !important;
+  }
+}
