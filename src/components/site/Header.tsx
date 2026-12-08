@@ -2,14 +2,33 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/site/Logo";
-import { MegaMenu, PricingMenu } from "@/components/site/MegaMenu";
-import { megaSections } from "@/lib/megaMenu";
 
-const megaKey: Record<string, keyof typeof megaSections> = {
+const preloadMenus = () => {
+  void import("@/components/site/MegaMenu");
+  void import("@/components/site/MobileMega");
+};
+
+const MegaMenu = dynamic(
+  () => import("@/components/site/MegaMenu").then((mod) => mod.MegaMenu),
+  { ssr: false },
+);
+const PricingMenu = dynamic(
+  () => import("@/components/site/MegaMenu").then((mod) => mod.PricingMenu),
+  { ssr: false },
+);
+const MobileMega = dynamic(
+  () => import("@/components/site/MobileMega").then((mod) => mod.MobileMega),
+  { ssr: false },
+);
+
+type MegaKey = "services" | "white-label" | "company" | "technology" | "work";
+
+const megaKey: Record<string, MegaKey> = {
   "Our Services": "services",
   "White Label Partnership": "white-label",
   Company: "company",
@@ -59,7 +78,6 @@ export function Header() {
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
-  const [mobileCat, setMobileCat] = useState<string | null>(null);
   const [barHidden, setBarHidden] = useState(false);
   const closeTimer = useRef<number | null>(null);
 
@@ -229,7 +247,10 @@ export function Header() {
                   <button
                     key={name}
                     type="button"
-                    onMouseEnter={() => openMenu(name)}
+                    onMouseEnter={() => {
+                      preloadMenus();
+                      openMenu(name);
+                    }}
                     onClick={() => setOpen(isOpen ? null : name)}
                     aria-expanded={isOpen}
                     className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
@@ -240,7 +261,7 @@ export function Header() {
                 );
               })}
 
-              <div className="relative" onMouseEnter={() => openMenu("Pricing")}>
+              <div className="relative" onMouseEnter={() => { preloadMenus(); openMenu("Pricing"); }}>
                 <button
                   type="button"
                   onClick={() => setOpen(open === "Pricing" ? null : "Pricing")}
@@ -263,6 +284,7 @@ export function Header() {
             <div className="flex items-center gap-2">
               <Link
                 href="/contact"
+                prefetch={false}
                 className="inline-flex h-9 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#F9C24A_0%,#F5A623_55%,#E08A1E_100%)] px-3 text-[0.74rem] font-semibold text-[#112D4E] ring-1 ring-[#FFDF9B]/80 shadow-[0_10px_24px_-14px_rgba(224,138,30,0.85)] transition-[filter] hover:brightness-105 sm:h-10 sm:px-4 sm:text-[0.8rem]"
               >
                 Contact Us
@@ -271,7 +293,10 @@ export function Header() {
                 type="button"
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
-                onClick={() => setMobileOpen(true)}
+                onClick={() => {
+                  preloadMenus();
+                  setMobileOpen(true);
+                }}
                 className="flex h-10 w-10 items-center justify-center rounded border border-white/30 text-white transition-colors hover:bg-white/10 xl:hidden"
               >
                 <Icon name="menu" size={20} />
@@ -341,7 +366,10 @@ export function Header() {
                 <div key={section.name} className="border-b border-line">
                   <button
                     type="button"
-                    onClick={() => setMobileSection(isOpen ? null : section.name)}
+                    onClick={() => {
+                      preloadMenus();
+                      setMobileSection(isOpen ? null : section.name);
+                    }}
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between py-4 text-left text-[0.95rem] font-medium text-navy-900"
                   >
@@ -355,46 +383,10 @@ export function Header() {
                   {isOpen && (
                     <div className="pb-3 pl-3">
                       {megaKey[section.name] ? (
-                        <div>
-                          {megaSections[megaKey[section.name]].categories.map((cat) => {
-                            const catOpen = mobileCat === cat.name;
-                            return (
-                              <div key={cat.name} className="border-b border-line/60 last:border-0">
-                                <button
-                                  type="button"
-                                  onClick={() => setMobileCat(catOpen ? null : cat.name)}
-                                  aria-expanded={catOpen}
-                                  className="flex w-full items-center justify-between py-2.5 text-left text-[0.86rem] font-medium text-navy-900"
-                                >
-                                  <span className="flex items-center gap-2">
-                                    <Icon name={cat.icon} size={14} className="text-blue-600" />
-                                    {cat.name}
-                                  </span>
-                                  <Icon
-                                    name="chevron-down"
-                                    size={14}
-                                    className={`text-muted transition-transform ${catOpen ? "rotate-180" : ""}`}
-                                  />
-                                </button>
-                                {catOpen && (
-                                  <ul className="pb-2 pl-6">
-                                    {cat.links.map((l) => (
-                                      <li key={`${cat.name}-${l.label}`}>
-                                        <Link
-                                          href={l.href}
-                                          onClick={() => setMobileOpen(false)}
-                                          className="block py-1.5 text-[0.82rem] text-[#112D4E]"
-                                        >
-                                          {l.label}
-                                        </Link>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
+                        <MobileMega
+                          section={megaKey[section.name]}
+                          onNavigate={() => setMobileOpen(false)}
+                        />
                       ) : (
                         section.items.map((l) => (
                           <Link
@@ -423,6 +415,7 @@ export function Header() {
 
             <Link
               href="/contact"
+              prefetch={false}
               onClick={() => setMobileOpen(false)}
               className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[linear-gradient(135deg,#F9C24A_0%,#F5A623_55%,#E08A1E_100%)] text-[0.9rem] font-semibold text-[#112D4E] ring-1 ring-[#FFDF9B]/80 shadow-[0_12px_26px_-16px_rgba(224,138,30,0.8)]"
             >
