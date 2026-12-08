@@ -1,9 +1,7 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
 import { Sparkles } from "@/components/site/Sparkles";
-import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { platformLogos } from "@/lib/platform-logos";
 
 const features = [
   { label: "AI Content Optimization", icon: "pen" as const },
@@ -13,13 +11,13 @@ const features = [
 ];
 
 const platforms = [
-  { name: "ChatGPT", logo: platformLogos.chatgpt, note: "Brand mentions, cited sources and shortlist position" },
-  { name: "Gemini", logo: platformLogos.gemini, note: "Presence in AI Overviews and Gemini answers" },
-  { name: "Perplexity", logo: platformLogos.perplexity, note: "Citations and source prominence" },
-  { name: "Claude", logo: platformLogos.claude, note: "Mentions in research-style answers" },
-  { name: "DeepSeek", logo: platformLogos.deepseek, note: "Visibility across DeepSeek responses" },
-  { name: "Grok", logo: platformLogos.grok, note: "Mentions in Grok's live answers" },
-  { name: "Microsoft Copilot", logo: platformLogos.copilot, note: "Presence in Copilot search results" },
+  { name: "ChatGPT", logo: "chatgpt", note: "Brand mentions, cited sources and shortlist position" },
+  { name: "Gemini", logo: "gemini", note: "Presence in AI Overviews and Gemini answers" },
+  { name: "Perplexity", logo: "perplexity", note: "Citations and source prominence" },
+  { name: "Claude", logo: "claude", note: "Mentions in research-style answers" },
+  { name: "DeepSeek", logo: "deepseek", note: "Visibility across DeepSeek responses" },
+  { name: "Grok", logo: "grok", note: "Mentions in Grok's live answers" },
+  { name: "Microsoft Copilot", logo: "copilot", note: "Presence in Copilot search results" },
 ];
 
 const steps = [
@@ -134,14 +132,7 @@ export function AiPlatformsSection() {
                 {platforms.map((p) => (
                   <li key={p.name} className="flex items-center gap-3 py-2.5">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-white">
-                      <Image
-                        src={p.logo}
-                        alt=""
-                        width={18}
-                        height={18}
-                        unoptimized
-                        className="h-4 w-4 object-contain mix-blend-multiply"
-                      />
+                      <span className={`plogo plogo-${p.logo} h-4 w-4`} />
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="text-[0.78rem] font-semibold leading-tight text-navy-900">

@@ -1,15 +1,14 @@
 import Image from "next/image";
 import { Fragment, type CSSProperties } from "react";
-import { platformLogos } from "@/lib/platform-logos";
 
 const platforms = [
-  { name: "ChatGPT", logo: platformLogos.chatgpt, orbit: 0, delay: 0, accent: "#10A37F", full: false, dark: false, blend: false },
-  { name: "Gemini", logo: platformLogos.gemini, orbit: 0, delay: 6.29, accent: "#4285F4", full: false, dark: false, blend: false },
-  { name: "Perplexity", logo: platformLogos.perplexity, orbit: 0, delay: 12.57, accent: "#20B2AA", full: false, dark: false, blend: false },
-  { name: "Claude", logo: platformLogos.claude, orbit: 0, delay: 18.86, accent: "#D97757", full: false, dark: false, blend: false },
-  { name: "DeepSeek", logo: platformLogos.deepseek, orbit: 0, delay: 25.14, accent: "#4D6BFE", full: false, dark: false, blend: false },
-  { name: "Grok", logo: platformLogos.grok, orbit: 0, delay: 31.43, accent: "#E5E7EB", full: false, dark: false, blend: true },
-  { name: "Copilot", logo: platformLogos.copilot, orbit: 0, delay: 37.71, accent: "#2563EB", full: false, dark: false, blend: false },
+  { name: "ChatGPT", logo: "chatgpt", orbit: 0, delay: 0, accent: "#10A37F", full: false, dark: false, blend: false },
+  { name: "Gemini", logo: "gemini", orbit: 0, delay: 6.29, accent: "#4285F4", full: false, dark: false, blend: false },
+  { name: "Perplexity", logo: "perplexity", orbit: 0, delay: 12.57, accent: "#20B2AA", full: false, dark: false, blend: false },
+  { name: "Claude", logo: "claude", orbit: 0, delay: 18.86, accent: "#D97757", full: false, dark: false, blend: false },
+  { name: "DeepSeek", logo: "deepseek", orbit: 0, delay: 25.14, accent: "#4D6BFE", full: false, dark: false, blend: false },
+  { name: "Grok", logo: "grok", orbit: 0, delay: 31.43, accent: "#E5E7EB", full: false, dark: false, blend: true },
+  { name: "Copilot", logo: "copilot", orbit: 0, delay: 37.71, accent: "#2563EB", full: false, dark: false, blend: false },
 ];
 
 const SPEED = 44;
@@ -343,22 +342,14 @@ export function CosmicOrb() {
                         boxShadow: `0 0 22px -2px ${p.accent}99, 0 10px 26px -12px rgba(2,6,18,0.95)`,
                       }}
                     >
-                      <Image
-                        src={p.logo}
-                        alt=""
-                        width={p.full ? 40 : 20}
-                        height={p.full ? 40 : 20}
-                        loading="lazy"
-                        unoptimized
-                        className={
+                      <span
+                        className={`plogo plogo-${p.logo} ${
                           p.full
-                            ? "h-full w-full object-cover"
-                            : p.blend
-                              ? "h-5 w-5 object-contain mix-blend-multiply sm:h-[1.4rem] sm:w-[1.4rem]"
-                              : p.dark
-                                ? "h-[1.35rem] w-[1.35rem] object-contain sm:h-6 sm:w-6"
-                                : "h-5 w-5 object-contain sm:h-[1.4rem] sm:w-[1.4rem]"
-                        }
+                            ? "h-full w-full"
+                            : p.dark
+                              ? "h-[1.35rem] w-[1.35rem] sm:h-6 sm:w-6"
+                              : "h-5 w-5 sm:h-[1.4rem] sm:w-[1.4rem]"
+                        }`}
                       />
                     </span>
                     <span className="absolute top-full mt-0.5 whitespace-nowrap rounded-full bg-[#050a1a]/85 px-1.5 py-0 text-[0.5rem] font-medium leading-[1.35] tracking-[0.04em] text-white/90 ring-1 ring-white/10 sm:text-[0.55rem]">
