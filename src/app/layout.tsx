@@ -148,11 +148,19 @@ const webmcpScript = `
     }
   } catch (e) {}
   function schedule() {
-    if (typeof requestIdleCallback === "function") {
-      requestIdleCallback(register, { timeout: 2500 });
-    } else {
-      setTimeout(register, 1200);
+    if (window.__dgMcpScheduled) return;
+    window.__dgMcpScheduled = true;
+    function run() {
+      register();
     }
+    function later() {
+      if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 12000 });
+      else setTimeout(run, 12000);
+    }
+    ["pointerdown", "keydown"].forEach(function (name) {
+      window.addEventListener(name, run, { once: true, passive: true });
+    });
+    later();
   }
   if (document.readyState === "complete") schedule();
   else {
