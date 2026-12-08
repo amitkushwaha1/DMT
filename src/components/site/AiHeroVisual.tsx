@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { Icon, type IconName } from "@/components/Icon";
+import { platformLogos } from "@/lib/platform-logos";
 
 export type HeroScene =
   | "serp"
@@ -59,7 +61,12 @@ const typeIcon: Record<HeroScene, IconName> = {
   pricing: "tag",
 };
 
-const platforms = ["chatgpt", "gemini", "perplexity", "claude"];
+const platforms = [
+  platformLogos.chatgpt,
+  platformLogos.gemini,
+  platformLogos.perplexity,
+  platformLogos.claude,
+];
 
 const palettes = [
   { a: "#112D4E", b: "#3F72AF", c: "#3F72AF" },
@@ -293,12 +300,12 @@ export function AiHeroVisual({
               </p>
               {showPlatforms && (
                 <div className="flex -space-x-1">
-                  {platforms.map((src) => (
+                  {platforms.map((src, i) => (
                     <span
-                      key={src}
+                      key={i}
                       className="flex h-4 w-4 items-center justify-center rounded-full border border-line bg-white"
                     >
-                      <span className={`plogo plogo-${src} h-2.5 w-2.5`} />
+                      <Image src={src} alt="" width={8} height={8} />
                     </span>
                   ))}
                 </div>
