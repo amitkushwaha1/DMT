@@ -1,7 +1,13 @@
 import Image from "next/image";
 import { Icon } from "@/components/Icon";
+import { platformLogos } from "@/lib/platform-logos";
 
-const platforms = ["/logos/chatgpt.svg", "/logos/gemini.svg", "/logos/perplexity.svg", "/logos/claude.svg"];
+const platforms = [
+  platformLogos.chatgpt,
+  platformLogos.gemini,
+  platformLogos.perplexity,
+  platformLogos.claude,
+];
 
 export function CityHeroScene({ city }: { city: string }) {
   return (
@@ -68,9 +74,9 @@ export function CityHeroScene({ city }: { city: string }) {
                     <p className="text-[0.64rem] font-semibold text-navy-900">AI answer</p>
                   </div>
                   <div className="flex -space-x-1.5">
-                    {platforms.map((src) => (
+                    {platforms.map((src, i) => (
                       <span
-                        key={src}
+                        key={i}
                         className="flex h-5 w-5 items-center justify-center rounded-full border border-line bg-white"
                       >
                         <Image

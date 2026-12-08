@@ -147,10 +147,18 @@ const webmcpScript = `
       Object.defineProperty(navigator, "modelContext", { value: document.modelContext, configurable: true });
     }
   } catch (e) {}
-  register();
-  document.addEventListener("DOMContentLoaded", register);
-  window.addEventListener("load", register);
-  [0, 120, 600, 1800].forEach(function (delay) { setTimeout(register, delay); });
+  function schedule() {
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(register, { timeout: 2500 });
+    } else {
+      setTimeout(register, 1200);
+    }
+  }
+  if (document.readyState === "complete") schedule();
+  else {
+    document.addEventListener("DOMContentLoaded", schedule);
+    window.addEventListener("load", schedule);
+  }
 })();
 `;
 

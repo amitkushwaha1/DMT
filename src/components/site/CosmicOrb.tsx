@@ -1,14 +1,15 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
+import { platformLogos } from "@/lib/platform-logos";
 
 const platforms = [
-  { name: "ChatGPT", logo: "/logos/chatgpt.svg", orbit: 0, delay: 0, accent: "#10A37F", full: false, dark: false, blend: false },
-  { name: "Gemini", logo: "/logos/gemini.svg", orbit: 0, delay: 6.29, accent: "#4285F4", full: false, dark: false, blend: false },
-  { name: "Perplexity", logo: "/logos/perplexity.svg", orbit: 0, delay: 12.57, accent: "#20B2AA", full: false, dark: false, blend: false },
-  { name: "Claude", logo: "/logos/claude.svg", orbit: 0, delay: 18.86, accent: "#D97757", full: false, dark: false, blend: false },
-  { name: "DeepSeek", logo: "/logos/deepseek.svg", orbit: 0, delay: 25.14, accent: "#4D6BFE", full: false, dark: false, blend: false },
-  { name: "Grok", logo: "/logos/grok-official.webp", orbit: 0, delay: 31.43, accent: "#E5E7EB", full: false, dark: false, blend: true },
-  { name: "Copilot", logo: "/logos/copilot.svg", orbit: 0, delay: 37.71, accent: "#2563EB", full: false, dark: false, blend: false },
+  { name: "ChatGPT", logo: platformLogos.chatgpt, orbit: 0, delay: 0, accent: "#10A37F", full: false, dark: false, blend: false },
+  { name: "Gemini", logo: platformLogos.gemini, orbit: 0, delay: 6.29, accent: "#4285F4", full: false, dark: false, blend: false },
+  { name: "Perplexity", logo: platformLogos.perplexity, orbit: 0, delay: 12.57, accent: "#20B2AA", full: false, dark: false, blend: false },
+  { name: "Claude", logo: platformLogos.claude, orbit: 0, delay: 18.86, accent: "#D97757", full: false, dark: false, blend: false },
+  { name: "DeepSeek", logo: platformLogos.deepseek, orbit: 0, delay: 25.14, accent: "#4D6BFE", full: false, dark: false, blend: false },
+  { name: "Grok", logo: platformLogos.grok, orbit: 0, delay: 31.43, accent: "#E5E7EB", full: false, dark: false, blend: true },
+  { name: "Copilot", logo: platformLogos.copilot, orbit: 0, delay: 37.71, accent: "#2563EB", full: false, dark: false, blend: false },
 ];
 
 const SPEED = 44;
@@ -78,14 +79,14 @@ export function CosmicOrb() {
       <div className="cosmic-scene relative aspect-square w-full overflow-hidden rounded-[26px]">
         {/* dense star field */}
         <svg viewBox="0 0 600 600" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          {Array.from({ length: 40 }).map((_, i) => {
+          {Array.from({ length: 32 }).map((_, i) => {
             const x = (i * 137.508 + ((i * 29) % 17)) % 600;
             const y = (i * 79.31 + ((i * 53) % 31)) % 600;
             const big = i % 13 === 0;
             const mid = i % 5 === 0;
             const r = big ? 2.2 : mid ? 1.3 : 0.75;
             return (
-              <g key={i}>
+              <Fragment key={i}>
                 {big && <circle cx={x} cy={y} r={7} fill="#c7d2fe" opacity="0.16" />}
                 <circle
                   cx={x}
@@ -96,7 +97,7 @@ export function CosmicOrb() {
                   className="cosmic-star"
                   style={{ animationDelay: `${(i % 11) * 0.6}s` }}
                 />
-              </g>
+              </Fragment>
             );
           })}
         </svg>

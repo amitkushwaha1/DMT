@@ -3,6 +3,7 @@ import { Sparkles } from "@/components/site/Sparkles";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { platformLogos } from "@/lib/platform-logos";
 
 const features = [
   { label: "AI Content Optimization", icon: "pen" as const },
@@ -12,13 +13,13 @@ const features = [
 ];
 
 const platforms = [
-  { name: "ChatGPT", logo: "/logos/chatgpt.svg", note: "Brand mentions, cited sources and shortlist position" },
-  { name: "Gemini", logo: "/logos/gemini.svg", note: "Presence in AI Overviews and Gemini answers" },
-  { name: "Perplexity", logo: "/logos/perplexity.svg", note: "Citations and source prominence" },
-  { name: "Claude", logo: "/logos/claude.svg", note: "Mentions in research-style answers" },
-  { name: "DeepSeek", logo: "/logos/deepseek.svg", note: "Visibility across DeepSeek responses" },
-  { name: "Grok", logo: "/logos/grok-official.webp", note: "Mentions in Grok's live answers" },
-  { name: "Microsoft Copilot", logo: "/logos/copilot.svg", note: "Presence in Copilot search results" },
+  { name: "ChatGPT", logo: platformLogos.chatgpt, note: "Brand mentions, cited sources and shortlist position" },
+  { name: "Gemini", logo: platformLogos.gemini, note: "Presence in AI Overviews and Gemini answers" },
+  { name: "Perplexity", logo: platformLogos.perplexity, note: "Citations and source prominence" },
+  { name: "Claude", logo: platformLogos.claude, note: "Mentions in research-style answers" },
+  { name: "DeepSeek", logo: platformLogos.deepseek, note: "Visibility across DeepSeek responses" },
+  { name: "Grok", logo: platformLogos.grok, note: "Mentions in Grok's live answers" },
+  { name: "Microsoft Copilot", logo: platformLogos.copilot, note: "Presence in Copilot search results" },
 ];
 
 const steps = [

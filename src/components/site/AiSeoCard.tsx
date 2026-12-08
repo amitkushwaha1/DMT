@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { Icon, type IconName } from "@/components/Icon";
+import { platformLogos } from "@/lib/platform-logos";
 
 const platforms = [
-  "/logos/chatgpt.svg",
-  "/logos/gemini.svg",
-  "/logos/perplexity.svg",
-  "/logos/claude.svg",
+  platformLogos.chatgpt,
+  platformLogos.gemini,
+  platformLogos.perplexity,
+  platformLogos.claude,
 ];
 
 const steps: { no: string; title: string; note: string; icon: IconName }[] = [
@@ -39,9 +40,9 @@ export function AiSeoCard() {
         </div>
 
         <div className="flex items-center gap-1.5">
-          {platforms.map((logo) => (
+          {platforms.map((logo, i) => (
             <span
-              key={logo}
+              key={i}
               className="flex h-7 w-7 items-center justify-center rounded-full bg-white ring-1 ring-line shadow-[0_4px_10px_-6px_rgba(17,45,78,0.5)]"
             >
               <Image
