@@ -157,16 +157,7 @@ const webmcpScript = `
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <head>
-        <link
-          rel="preload"
-          href="/fonts/dm-sans-latin.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-          media="(min-width: 1024px)"
-        />
-      </head>
+      <head />
       <body id="top">
         <noscript>
           <iframe
