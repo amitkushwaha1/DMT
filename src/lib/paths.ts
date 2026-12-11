@@ -33,14 +33,6 @@ export const whiteLabelFlat: Record<string, string> = {
   "ai-services": "/white-label-ai-services",
 };
 
-export const pricingFlat: Record<string, string> = {
-  seo: "/seo-pricing",
-  ppc: "/ppc-pricing",
-  "social-media": "/social-media-pricing",
-  "web-development": "/web-development-pricing",
-  "mobile-app": "/mobile-app-pricing",
-};
-
 export const hireFlat: Record<string, string> = {
   "seo-expert": "/hire-seo-expert",
   "ppc-expert": "/hire-ppc-expert",
@@ -52,10 +44,6 @@ export function servicePath(slug: string): string {
 
 export function whiteLabelPath(slug: string): string {
   return whiteLabelFlat[slug] ?? `/white-label/${slug}`;
-}
-
-export function pricingPath(slug: string): string {
-  return pricingFlat[slug] ?? `/pricing/${slug}`;
 }
 
 export function locationPath(slug: string): string {

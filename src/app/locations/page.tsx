@@ -7,12 +7,18 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
 import { areaPages } from "@/lib/areas";
 import { locationPath } from "@/lib/paths";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Locations",
   description:
     "Digimark works across 20 North American markets and four continents, with senior specialists delivering local, national and multilingual search programmes.",
   alternates: { canonical: "/locations" },
+  ...share({
+    title: "Locations",
+    description: "Digimark works across 20 North American markets and four continents, with senior specialists delivering local, national and multilingual search programmes.",
+    path: "/locations",
+  }),
 };
 
 export default function LocationsPage() {

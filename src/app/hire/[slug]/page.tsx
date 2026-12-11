@@ -4,6 +4,7 @@ import { SubPage } from "@/components/site/SubPage";
 import { hireBySlug, hirePages } from "@/lib/hire";
 import { hirePath } from "@/lib/paths";
 import { usOfficeFaq } from "@/lib/faq";
+import { share } from "@/lib/metadata";
 
 type Params = { slug: string };
 
@@ -21,6 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: page.name,
     description: page.lead,
     alternates: { canonical: hirePath(page.slug) },
+    ...share({
+      title: page.name,
+      description: page.lead,
+      path: hirePath(page.slug),
+    }),
   };
 }
 

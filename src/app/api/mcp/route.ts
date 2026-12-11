@@ -1,7 +1,7 @@
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
-import { pricingPath, servicePath } from "@/lib/paths";
-import { planPages } from "@/lib/planPages";
+import { servicePath } from "@/lib/paths";
+import { plans, addOns } from "@/lib/pricing";
 import { areaPages } from "@/lib/areas";
 import { industryPages } from "@/lib/industryPages";
 import { homeFaqs } from "@/lib/content";
@@ -27,7 +27,7 @@ const tools = [
     name: "get_pricing",
     title: "Get published pricing",
     description:
-      "Return the exact published prices for SEO, PPC, social media, web development and mobile app plans.",
+      "Return the exact published retainer prices and fixed-scope project fees.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -50,16 +50,22 @@ const tools = [
   },
 ];
 
-const pricing = Object.values(planPages).map((page) => ({
-  vertical: page.heroTitle.replace(/ Pricing$/, ""),
-  url: `${site.url}${pricingPath(page.slug)}`,
-  plans: page.plans.map((plan) => ({
+const pricing = {
+  url: `${site.url}/pricing`,
+  currency: "USD",
+  retainers: plans.map((plan) => ({
     name: plan.name,
     price: plan.price,
-    cadence: plan.cadence ?? null,
-    summary: plan.summary ?? null,
+    cadence: plan.cadence,
+    summary: plan.summary,
+    includes: plan.includes,
   })),
-}));
+  projects: addOns.map((addOn) => ({
+    name: addOn.name,
+    price: addOn.price,
+    note: addOn.note,
+  })),
+};
 
 function runTool(name: string) {
   switch (name) {
@@ -156,7 +162,7 @@ export async function POST(request: Request) {
           version: "1.0.0",
         },
         instructions:
-          "Read-only tools for Digimark Technologies. Use get_pricing for exact plan prices and get_company for contact details.",
+          "Read-only tools for Digimark Technologies. Use get_pricing for exact retainer prices and get_company for contact details.",
       });
     case "notifications/initialized":
       return new Response(null, { status: 202, headers: corsHeaders() });

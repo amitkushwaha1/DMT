@@ -7,12 +7,18 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Icon, type IconName } from "@/components/Icon";
 import { posts } from "@/lib/content";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Digital marketing insights | AI search, SEO & paid media",
   description:
     "Original thinking on AI search, SEO, AEO and GEO, technical content, paid media and conversion — written by the team doing the work.",
   alternates: { canonical: "/blog" },
+  ...share({
+    title: "Digital marketing insights | AI search, SEO & paid media",
+    description: "Original thinking on AI search, SEO, AEO and GEO, technical content, paid media and conversion — written by the team doing the work.",
+    path: "/blog",
+  }),
 };
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", {

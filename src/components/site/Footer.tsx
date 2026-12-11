@@ -193,13 +193,12 @@ export function Footer() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-4 md:justify-self-center">
+          <div
+            className="flex items-center gap-4 text-[#DBE2EF]/55 md:justify-self-center"
+            aria-hidden="true"
+          >
             {(["linkedin", "x", "instagram", "youtube"] as const).map((icon) => (
-              <span
-                key={icon}
-                title={`${icon} profile pending verification`}
-                className="cursor-default text-[#F5A623] transition-colors hover:text-[#FFD98A]"
-              >
+              <span key={icon} title="Profile link not published yet">
                 <Icon name={icon} size={17} />
               </span>
             ))}

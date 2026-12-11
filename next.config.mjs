@@ -30,14 +30,6 @@ const whiteLabelFlat = {
   "ai-services": "/white-label-ai-services",
 };
 
-const pricingFlat = {
-  seo: "/seo-pricing",
-  ppc: "/ppc-pricing",
-  "social-media": "/social-media-pricing",
-  "web-development": "/web-development-pricing",
-  "mobile-app": "/mobile-app-pricing",
-};
-
 const hireFlat = {
   "seo-expert": "/hire-seo-expert",
   "ppc-expert": "/hire-ppc-expert",
@@ -75,15 +67,19 @@ const whiteLabelRewrites = Object.entries(whiteLabelFlat).map(([slug, path]) => 
   destination: `/white-label/${slug}`,
 }));
 
-const pricingRewrites = Object.entries(pricingFlat).map(([slug, path]) => ({
-  source: path,
-  destination: `/pricing/${slug}`,
-}));
-
 const hireRewrites = Object.entries(hireFlat).map(([slug, path]) => ({
   source: path,
   destination: `/hire/${slug}`,
 }));
+
+// The single-channel plan pages were retired; keep their equity on /pricing.
+const legacyPricingRedirects = [
+  "/seo-pricing",
+  "/ppc-pricing",
+  "/social-media-pricing",
+  "/web-development-pricing",
+  "/mobile-app-pricing",
+].map((path) => ({ source: path, destination: "/pricing", permanent: true }));
 
 const cityRedirects = citySlugs.map((slug) => ({
   source: `/${slug}-seo-company`,
@@ -99,6 +95,7 @@ const cityRewrites = citySlugs.map((slug) => ({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
+  poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
 
@@ -113,7 +110,6 @@ const nextConfig = {
       ...cityRewrites,
       ...serviceRewrites,
       ...whiteLabelRewrites,
-      ...pricingRewrites,
       ...hireRewrites,
     ];
   },
@@ -139,11 +135,7 @@ const nextConfig = {
         destination: path,
         permanent: true,
       })),
-      ...Object.entries(pricingFlat).map(([slug, path]) => ({
-        source: `/pricing/${slug}`,
-        destination: path,
-        permanent: true,
-      })),
+      ...legacyPricingRedirects,
       ...Object.entries(hireFlat).map(([slug, path]) => ({
         source: `/hire/${slug}`,
         destination: path,
@@ -166,6 +158,18 @@ const nextConfig = {
             value:
               '</llms.txt>; rel="llms"; type="text/plain", </api/markdown>; rel="alternate"; type="text/markdown"',
           },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains",
+          },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=()",
+          },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
         ],
       },
     ];

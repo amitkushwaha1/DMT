@@ -6,12 +6,18 @@ import { SchemaGenerator } from "@/components/site/SchemaGenerator";
 import { Accordion } from "@/components/site/Accordion";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Free schema generator",
   description:
     "Generate valid Organization, LocalBusiness or Service JSON-LD in seconds. Copy it or download the file — no email required.",
   alternates: { canonical: "/tools/schema-generator" },
+  ...share({
+    title: "Free schema generator",
+    description: "Generate valid Organization, LocalBusiness or Service JSON-LD in seconds. Copy it or download the file — no email required.",
+    path: "/tools/schema-generator",
+  }),
 };
 
 const faqs = [

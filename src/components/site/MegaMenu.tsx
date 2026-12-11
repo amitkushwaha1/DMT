@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { plans } from "@/lib/pricing";
 import { megaSections, megaTrust } from "@/lib/megaMenu";
 
 const gridCols: Record<number, string> = {
@@ -153,21 +154,27 @@ export function MegaMenu({
   );
 }
 
-const pricingLinks = [
-  { label: "SEO Pricing", note: "Keywords, backlinks and AI visibility tiers", href: "/seo-pricing", icon: "search" as const },
-  { label: "PPC Pricing", note: "Ad budget, targeting and reporting", href: "/ppc-pricing", icon: "target" as const },
-  { label: "Social Media Pricing", note: "Content, community and paid social", href: "/social-media-pricing", icon: "share" as const },
-  { label: "Web Development Pricing", note: "Landing pages to e-commerce builds", href: "/web-development-pricing", icon: "code" as const },
-  { label: "Mobile App Pricing", note: "iOS, Android and cross-platform apps", href: "/mobile-app-pricing", icon: "bolt" as const },
-];
+const planNotes: Record<string, string> = {
+  Foundation: "One channel, run properly",
+  Growth: "Search, AI, content and PR together",
+  Enterprise: "Multi-market, multi-brand programmes",
+};
+
+const pricingLinks = plans.map((plan) => ({
+  label: plan.name,
+  price: plan.cadence === "per month" ? `${plan.price} / month` : `${plan.price} · ${plan.cadence}`,
+  note: planNotes[plan.name] ?? plan.summary,
+  href: "/pricing",
+  icon: "chart" as const,
+}));
 
 export function PricingMenu({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="mega-panel w-full max-w-[980px] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_40px_90px_-40px_rgba(17,45,78,0.55)]">
-      <div className="grid gap-3 p-3 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid gap-3 p-3 sm:grid-cols-2 xl:grid-cols-3">
         {pricingLinks.map((p) => (
           <Link
-            key={p.href}
+            key={p.label}
             href={p.href}
             onClick={onNavigate}
             className="group flex flex-col rounded-xl border border-line bg-white p-3.5 transition-colors hover:border-blue-200 hover:bg-cloud-50"
@@ -178,9 +185,10 @@ export function PricingMenu({ onNavigate }: { onNavigate?: () => void }) {
             <span className="mt-2.5 text-[0.78rem] font-semibold leading-tight text-navy-900 group-hover:text-blue-600">
               {p.label}
             </span>
+            <span className="mt-1 text-[0.8rem] font-semibold text-navy-900">{p.price}</span>
             <span className="mt-1 text-[0.7rem] text-muted">{p.note}</span>
             <span className="mt-2 inline-flex items-center gap-1 text-[0.68rem] font-semibold text-blue-600">
-              View plans
+              View scope
               <Icon
                 name="arrow-right"
                 size={10}

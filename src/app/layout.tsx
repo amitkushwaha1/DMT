@@ -28,12 +28,19 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    locale: "en_IN",
+    locale: "en_US",
     url: site.url,
     siteName: site.name,
     title: `${site.name} — search-first growth for the AI era`,
     description: site.description,
-    images: [{ url: "/images/og-cover.png", width: 1200, height: 630 }],
+    images: [
+      {
+        url: "/images/og-cover.png",
+        width: 1200,
+        height: 630,
+        alt: "Digimark Technologies - get found on Google, get quoted by AI",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -71,7 +78,7 @@ const orgSchema = {
     "@type": "ImageObject",
     url: `${site.url}/icon.svg`,
   },
-  image: `${site.url}/opengraph-image`,
+  image: `${site.url}/images/og-cover.png`,
   address: {
     "@type": "PostalAddress",
     addressCountry: "US",

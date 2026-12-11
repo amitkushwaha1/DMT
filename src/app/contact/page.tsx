@@ -4,12 +4,18 @@ import Link from "next/link";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Icon } from "@/components/Icon";
 import { site } from "@/lib/site";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
     "Send a project enquiry to Digimark Technologies. Describe your goal and current setup, and a strategist will reply with a useful next step.",
   alternates: { canonical: "/contact" },
+  ...share({
+    title: "Contact",
+    description: "Send a project enquiry to Digimark Technologies. Describe your goal and current setup, and a strategist will reply with a useful next step.",
+    path: "/contact",
+  }),
 };
 
 export default function ContactPage() {
@@ -76,7 +82,7 @@ export default function ContactPage() {
             <ContactForm />
           </div>
 
-          <aside className="reveal space-y-4" data-delay="80">
+          <div className="reveal space-y-4" data-delay="80">
             <div className="rounded-2xl border border-line bg-white p-5">
               <p className="font-mono text-[0.6rem] tracking-[0.14em] text-muted uppercase">
                 What happens next
@@ -124,7 +130,7 @@ export default function ContactPage() {
                 <Icon name="arrow-right" size={13} />
               </Link>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
     </>

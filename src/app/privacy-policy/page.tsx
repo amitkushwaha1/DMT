@@ -2,6 +2,7 @@ import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import { site } from "@/lib/site";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Privacy policy & terms",
@@ -9,6 +10,11 @@ export const metadata: Metadata = {
     "How Digimark Technologies collects, uses and protects personal data, and the terms that apply to use of this website.",
   alternates: { canonical: "/privacy-policy" },
   robots: { index: true, follow: true },
+  ...share({
+    title: "Privacy policy & terms",
+    description: "How Digimark Technologies collects, uses and protects personal data, and the terms that apply to use of this website.",
+    path: "/privacy-policy",
+  }),
 };
 
 const sections = [

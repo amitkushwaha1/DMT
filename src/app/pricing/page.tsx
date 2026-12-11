@@ -10,15 +10,20 @@ import { PricingTable } from "@/components/site/PricingTable";
 import { Icon } from "@/components/Icon";
 import { addOns, plans, pricingFaqs } from "@/lib/pricing";
 import { pricingGuarantees, pricingProcess, planComparison } from "@/lib/pricingDetails";
-import { channelPricing } from "@/lib/channelPricing";
-import { pricingPath } from "@/lib/paths";
 import { usDeliveryFaq } from "@/lib/faq";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Transparent retainers, fixed-scope projects and white-label pods. Flat fees, no percentage of ad spend, no surprise change orders. Compare plans and channel pricing.",
+    "Transparent retainers from $2,500 a month and fixed-scope projects. Flat fees, no percentage of ad spend, and scope agreed in writing before kickoff.",
   alternates: { canonical: "/pricing" },
+  ...share({
+    title: "Pricing",
+    description:
+      "Retainers from $2,500 a month and fixed-scope projects. Flat fees, no percentage of ad spend, and scope agreed in writing before kickoff.",
+    path: "/pricing",
+  }),
 };
 
 export default function PricingPage() {
@@ -162,46 +167,6 @@ export default function PricingPage() {
             }))}
             rows={planComparison}
           />
-        </div>
-      </section>
-
-      {/* pricing by channel */}
-      <section className="border-y border-line bg-cloud-100 py-14 md:py-18">
-        <div className="shell">
-          <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow>By service</Eyebrow>
-            <h2 className="h2 mt-4 text-ink">Pricing for a single channel</h2>
-            <p className="lead mx-auto mt-3 max-w-xl">
-              Not ready for a full programme? Each channel has its own page with tiers, inclusions
-              and add-ons.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {channelPricing.map((p, i) => (
-              <Link
-                key={p.slug}
-                href={pricingPath(p.slug)}
-                className="reveal group flex flex-col rounded-2xl border border-line bg-white p-5 transition-all hover:-translate-y-1 hover:border-blue-300 hover:shadow-[var(--shadow-soft)]"
-                data-delay={i * 40}
-              >
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                  <Icon name="chart" size={16} />
-                </span>
-                <h3 className="mt-3 text-[0.94rem] font-semibold text-ink group-hover:text-blue-600">
-                  {p.name}
-                </h3>
-                <p className="mt-1 text-[0.72rem] text-muted">{p.tiers[0].cadence}</p>
-                <p className="mt-2 text-[1.25rem] font-bold tracking-tight text-ink">
-                  {p.tiers[0].price}
-                </p>
-                <span className="mt-3 inline-flex items-center gap-1 text-[0.72rem] font-semibold text-blue-600">
-                  View pricing
-                  <Icon name="arrow-right" size={12} />
-                </span>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 

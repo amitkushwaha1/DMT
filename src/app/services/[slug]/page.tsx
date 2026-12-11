@@ -14,6 +14,7 @@ import { servicePath } from "@/lib/paths";
 import { CONTENT_UPDATED } from "@/lib/authors";
 import { usDeliveryFaq } from "@/lib/faq";
 import { site } from "@/lib/site";
+import { share } from "@/lib/metadata";
 
 const heroScenes: Record<string, HeroScene> = {
   "seo-services": "serp",
@@ -78,7 +79,11 @@ export async function generateMetadata({
     title: service.name,
     description: service.short,
     alternates: { canonical: servicePath(service.slug) },
-    openGraph: { title: `${service.name} | Digimark Technologies`, description: service.short },
+    ...share({
+      title: service.name,
+      description: service.short,
+      path: servicePath(service.slug),
+    }),
   };
 }
 

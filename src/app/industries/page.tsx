@@ -5,12 +5,18 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
 import { industries } from "@/lib/content";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Industries",
   description:
     "Search and AI visibility programmes built for ecommerce, SaaS, healthcare, finance, manufacturing, education, travel and real estate.",
   alternates: { canonical: "/industries" },
+  ...share({
+    title: "Industries",
+    description: "Search and AI visibility programmes built for ecommerce, SaaS, healthcare, finance, manufacturing, education, travel and real estate.",
+    path: "/industries",
+  }),
 };
 
 const focus: Record<string, string[]> = {

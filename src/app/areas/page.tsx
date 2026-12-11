@@ -7,12 +7,18 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { usDeliveryFaq } from "@/lib/faq";
 import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Service areas",
   description:
     "Digimark works remotely with teams across India, the UK, the US, Canada, the UAE and Australia. City-level pages are published only when we have genuine local research to share.",
   alternates: { canonical: "/areas" },
+  ...share({
+    title: "Service areas",
+    description: "Digimark works remotely with teams across India, the UK, the US, Canada, the UAE and Australia. City-level pages are published only when we have genuine local research to share.",
+    path: "/areas",
+  }),
 };
 
 const regions = [

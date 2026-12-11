@@ -5,12 +5,18 @@ import { Accordion } from "@/components/site/Accordion";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Icon } from "@/components/Icon";
 import { usDeliveryFaq } from "@/lib/faq";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "AI visibility audit",
   description:
     "See how ChatGPT, Gemini, Perplexity and Google AI describe your brand — who they cite, what they get wrong, and what to fix first. Delivered in five working days.",
   alternates: { canonical: "/ai-audit" },
+  ...share({
+    title: "AI visibility audit",
+    description: "See how ChatGPT, Gemini, Perplexity and Google AI describe your brand — who they cite, what they get wrong, and what to fix first. Delivered in five working days.",
+    path: "/ai-audit",
+  }),
 };
 
 const reportItems = [

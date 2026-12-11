@@ -8,6 +8,7 @@ import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/site/JsonLd";
 import { site } from "@/lib/site";
 import { posts } from "@/lib/content";
+import { share } from "@/lib/metadata";
 
 type Params = { slug: string };
 
@@ -34,13 +35,14 @@ export async function generateMetadata({
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: {
-      type: "article",
+    ...share({
       title: post.title,
       description: post.excerpt,
+      path: `/blog/${post.slug}`,
+      type: "article",
       publishedTime: post.date,
       authors: [post.author],
-    },
+    }),
   };
 }
 

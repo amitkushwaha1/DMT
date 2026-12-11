@@ -1,7 +1,6 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { CosmicOrb } from "@/components/site/CosmicOrb";
+import Link from "next/link";import { CosmicOrb } from "@/components/site/CosmicOrb";
 import { AeoGeo } from "@/components/site/AeoGeo";
 import { AiPlatformsSection } from "@/components/site/AiPlatformsSection";
 import { Recognition } from "@/components/site/Recognition";
@@ -19,6 +18,7 @@ import { usOfficeFaq } from "@/lib/faq";
 
 import { services } from "@/lib/services";
 import { servicePath } from "@/lib/paths";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: {
@@ -27,12 +27,12 @@ export const metadata: Metadata = {
   description:
     "Digimark is a digital marketing agency in the USA delivering SEO, PPC, web design and AI search (GEO & AEO) that turns visibility into qualified pipeline.",
   alternates: { canonical: "/" },
-  openGraph: {
+  ...share({
     title: "Digital Marketing Agency in USA | SEO, PPC & Web Design - Digimark",
     description:
       "SEO, PPC, web design and AI search visibility for businesses across the United States. One team for Google rankings, AI citations and pipeline.",
-    url: "/",
-  },
+    path: "/",
+  }),
 };
 
 const faqSchema = {
@@ -107,7 +107,7 @@ export default function HomePage() {
               AI search, SEO and paid media
             </p>
 
-            <h1 className="font-hero mt-4 max-w-[660px] text-[1.6rem] font-semibold leading-[1.15] tracking-[-0.02em] text-navy-900 sm:text-[1.85rem] lg:text-[2.05rem]">
+            <h1 className="font-hero mt-4 max-w-[660px] text-[2.1rem] font-semibold leading-[1.12] tracking-[-0.025em] text-navy-900 sm:text-[2.25rem] lg:text-[2.5rem]">
               AEO, GEO, SEO &amp;
               <br />
               Digital Marketing Strategies

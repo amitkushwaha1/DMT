@@ -9,6 +9,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
 import { industryPageBySlug, industryPages } from "@/lib/industryPages";
 import { usDeliveryFaq } from "@/lib/faq";
+import { share } from "@/lib/metadata";
 
 type Params = { slug: string };
 
@@ -26,6 +27,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: `${page.name} SEO & growth`,
     description: page.lead,
     alternates: { canonical: `/industries/${page.slug}` },
+    ...share({
+      title: `${page.name} SEO & growth`,
+      description: page.lead,
+      path: `/industries/${page.slug}`,
+    }),
   };
 }
 

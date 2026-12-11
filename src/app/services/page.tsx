@@ -11,12 +11,19 @@ import { serviceCategories, services } from "@/lib/services";
 import { usDeliveryFaq } from "@/lib/faq";
 import { platforms } from "@/lib/content";
 import { servicePath } from "@/lib/paths";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
     "SEO, AI search optimisation, paid media, content, social, digital PR, local SEO and web engineering — delivered by one senior team on one roadmap.",
   alternates: { canonical: "/services" },
+  ...share({
+    title: "Services",
+    description:
+      "SEO, AI search optimisation, paid media, content, social, digital PR, local SEO and web engineering, delivered by one senior team.",
+    path: "/services",
+  }),
 };
 
 const engagementModels = [

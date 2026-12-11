@@ -6,12 +6,18 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
 import { pods, values } from "@/lib/site";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "About",
   description:
     "How Digimark Technologies works: evidence-led search strategy, senior delivery roles, transparent pricing and published editorial standards.",
   alternates: { canonical: "/about-us" },
+  ...share({
+    title: "About",
+    description: "How Digimark Technologies works: evidence-led search strategy, senior delivery roles, transparent pricing and published editorial standards.",
+    path: "/about-us",
+  }),
 };
 
 export default function AboutPage() {

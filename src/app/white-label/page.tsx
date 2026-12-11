@@ -11,12 +11,18 @@ import { whiteLabelPoints } from "@/lib/content";
 import { whiteLabelPages } from "@/lib/whiteLabel";
 import { usDeliveryFaq } from "@/lib/faq";
 import { whiteLabelPath } from "@/lib/paths";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "White label partnership",
   description:
     "Resell SEO, AI search, content, paid media and web development under your own brand. Senior-only delivery pods, 48-hour brief turnaround, no poaching.",
   alternates: { canonical: "/white-label" },
+  ...share({
+    title: "White label partnership",
+    description: "Resell SEO, AI search, content, paid media and web development under your own brand. Senior-only delivery pods, 48-hour brief turnaround, no poaching.",
+    path: "/white-label",
+  }),
 };
 
 const pods = [

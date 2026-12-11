@@ -50,7 +50,7 @@ export const hirePages: HirePage[] = [
     related: [
       { label: "SEO services", href: "/search-engine-optimization-services" },
       { label: "White label SEO", href: "/white-label-seo-services" },
-      { label: "SEO pricing", href: "/seo-pricing" },
+      { label: "SEO pricing", href: "/pricing" },
     ],
   },
   {
@@ -89,7 +89,7 @@ export const hirePages: HirePage[] = [
     related: [
       { label: "PPC services", href: "/ppc-services" },
       { label: "White label PPC", href: "/white-label-ppc-services" },
-      { label: "PPC pricing", href: "/ppc-pricing" },
+      { label: "PPC pricing", href: "/pricing" },
     ],
   },
 ];

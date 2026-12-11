@@ -1,13 +1,12 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { services, servicesBySlug } from "@/lib/services";
-import { planPages } from "@/lib/planPages";
 import { whiteLabelPages, whiteLabelBySlug } from "@/lib/whiteLabel";
 import { industryPageBySlug } from "@/lib/industryPages";
 import { areaPages, areaBySlug } from "@/lib/areas";
 import { hirePages, hireBySlug } from "@/lib/hire";
 import { posts } from "@/lib/content";
-import { hirePath, pricingPath, servicePath, whiteLabelPath } from "@/lib/paths";
+import { hirePath, servicePath, whiteLabelPath } from "@/lib/paths";
 
 const postSlugs = new Set(posts.map((post) => post.slug));
 
@@ -34,8 +33,12 @@ const knownFirst = new Set<string>([
   "industries",
   "locations",
   "logos",
-  "opengraph-image",
   "pricing",
+  "seo-pricing",
+  "ppc-pricing",
+  "social-media-pricing",
+  "web-development-pricing",
+  "mobile-app-pricing",
   "privacy-policy",
   "services",
   "signal-ai-system",
@@ -46,7 +49,6 @@ const knownFirst = new Set<string>([
   "_next",
   ...services.map((s) => servicePath(s.slug).split("/")[1]),
   ...whiteLabelPages.map((p) => whiteLabelPath(p.slug).split("/")[1]),
-  ...Object.keys(planPages).map((slug) => pricingPath(slug).split("/")[1]),
   ...hirePages.map((p) => hirePath(p.slug).split("/")[1]),
   ...areaPages.flatMap((a) => [
     `${a.slug}-digital-marketing-agency`,
@@ -72,8 +74,6 @@ function isKnownSlug(prefix: string, slug: string): boolean | null {
   switch (prefix) {
     case "services":
       return Boolean(servicesBySlug[slug]);
-    case "pricing":
-      return Boolean(planPages[slug]);
     case "white-label":
       return Boolean(whiteLabelBySlug[slug]);
     case "industries":

@@ -4,12 +4,18 @@ import { notFound } from "next/navigation";
 import { ProductView } from "@/components/site/ProductView";
 import { Icon } from "@/components/Icon";
 import { productBySlug } from "@/lib/products";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "GEO & AEO services",
   description:
     "Generative and answer engine optimisation across ChatGPT, Gemini, Perplexity and Google AI. Entity clarity, quotable content and citation building.",
   alternates: { canonical: "/geo-aeo-services" },
+  ...share({
+    title: "GEO & AEO services",
+    description: "Generative and answer engine optimisation across ChatGPT, Gemini, Perplexity and Google AI. Entity clarity, quotable content and citation building.",
+    path: "/geo-aeo-services",
+  }),
 };
 
 const metrics = [

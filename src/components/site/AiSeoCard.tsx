@@ -32,7 +32,7 @@ export function AiSeoCard() {
           </span>
           <div>
             <p className="text-[0.84rem] font-semibold text-navy-900">AI SEO visibility</p>
-            <p className="flex items-center gap-1 text-[0.54rem] text-muted">
+            <p className="flex items-center gap-1 text-[0.72rem] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
               Live model
             </p>
@@ -61,15 +61,15 @@ export function AiSeoCard() {
       {/* chart */}
       <div className="relative mt-4 rounded-2xl border border-line bg-white p-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[0.55rem] font-medium uppercase tracking-[0.12em] text-muted">
+          <p className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-muted">
             Visibility trend
           </p>
           <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1 text-[0.52rem] text-muted">
+            <span className="flex items-center gap-1 text-[0.72rem] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
               Organic
             </span>
-            <span className="flex items-center gap-1 text-[0.52rem] text-muted">
+            <span className="flex items-center gap-1 text-[0.72rem] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
               AI citations
               <Icon name="arrow-up" size={8} className="text-gold-600" />
@@ -124,7 +124,7 @@ export function AiSeoCard() {
           <circle cx="320" cy="10" r="3.2" fill="#112D4E" />
         </svg>
 
-        <div className="mt-1 flex justify-between px-0.5 font-mono text-[0.46rem] text-muted/70">
+        <div className="mt-1 flex justify-between px-0.5 font-mono text-[0.7rem] text-muted">
           {["Jan", "Feb", "Mar", "Apr", "May", "Jun"].map((m) => (
             <span key={m}>{m}</span>
           ))}
@@ -139,23 +139,23 @@ export function AiSeoCard() {
               <span className="flex h-5 w-5 items-center justify-center rounded-md bg-blue-50 text-blue-600">
                 <Icon name={s.icon} size={10} />
               </span>
-              <span className="font-mono text-[0.42rem] text-muted/70">{s.no}</span>
+              <span className="font-mono text-[0.7rem] text-muted">{s.no}</span>
             </div>
-            <p className="mt-1.5 text-[0.63rem] font-semibold text-navy-900">{s.title}</p>
-            <p className="text-[0.52rem] text-muted">{s.note}</p>
+            <p className="mt-1.5 text-[0.8rem] font-semibold text-navy-900">{s.title}</p>
+            <p className="text-[0.72rem] text-muted">{s.note}</p>
           </div>
         ))}
       </div>
 
       {/* what you get */}
       <div className="mt-2.5 flex flex-wrap items-center gap-1.5 rounded-xl border border-line bg-cloud-50 px-2.5 py-2">
-        <span className="text-[0.48rem] font-semibold uppercase tracking-[0.1em] text-muted">
+        <span className="text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-muted">
           What you get
         </span>
         {["AI visibility", "Citations", "Pipeline"].map((x) => (
           <span
             key={x}
-            className="rounded-full bg-white px-1.5 py-0.5 text-[0.54rem] font-medium text-navy-900 ring-1 ring-line"
+            className="rounded-full bg-white px-1.5 py-0.5 text-[0.72rem] font-medium text-navy-900 ring-1 ring-line"
           >
             {x}
           </span>

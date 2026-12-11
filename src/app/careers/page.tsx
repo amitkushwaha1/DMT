@@ -4,12 +4,18 @@ import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Work with us",
   description:
     "Roles we hire for at Digimark Technologies and how to introduce yourself. No fabricated job listings — only real openings are posted.",
   alternates: { canonical: "/careers" },
+  ...share({
+    title: "Work with us",
+    description: "Roles we hire for at Digimark Technologies and how to introduce yourself. No fabricated job listings — only real openings are posted.",
+    path: "/careers",
+  }),
 };
 
 const disciplines = [

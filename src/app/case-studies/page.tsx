@@ -4,12 +4,18 @@ import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "How engagements work",
   description:
     "The three engagement shapes we run: a search foundation sprint, a growth retainer and a site build. Scope, deliverables and timelines, without invented case studies.",
   alternates: { canonical: "/case-studies" },
+  ...share({
+    title: "How engagements work",
+    description: "The three engagement shapes we run: a search foundation sprint, a growth retainer and a site build. Scope, deliverables and timelines, without invented case studies.",
+    path: "/case-studies",
+  }),
 };
 
 const patterns = [

@@ -158,8 +158,8 @@ export function AiHeroVisual({
             <Icon name="search" size={11} className="shrink-0 text-muted" />
             <span className="flex-1 truncate text-[0.78rem] text-muted">{query}</span>
             <span
-              className="rounded px-1 py-0.5 text-[0.7rem] font-semibold"
-              style={{ background: `${p.c}22`, color: p.c }}
+              className="rounded px-1 py-0.5 text-[0.7rem] font-semibold text-navy-900"
+              style={{ background: `${p.c}22` }}
             >
               {type === "pricing" ? "Live" : "#1"}
             </span>
