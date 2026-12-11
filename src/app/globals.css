@@ -1423,25 +1423,29 @@ main span[class*="bg-cloud-100"][class*="rounded-xl"] {
   box-shadow: none !important;
 }
 
-/* Decorative loops stopped. */
-.marquee,
+/* Decorative loops stopped. The capabilities marquee and the hero galaxy are
+   the two intentional exceptions. */
 .hero-tilt,
 .hero-float,
 .hero-float-slow,
 .orb-float,
 .orb-chip,
 .ai-visual-float,
-.cosmic-orbit,
-.cosmic-counter,
-.cosmic-dust,
-.shooting-star,
-.galaxy-arm,
-.galaxy-core,
-.cosmic-star,
-.star-layer,
 .sparkle {
   animation: none !important;
 }
-.marquee {
-  transform: none !important;
+
+/* Capabilities: one slow, seamless band that pauses on hover. */
+.marquee-capabilities {
+  animation-duration: 70s;
+  will-change: transform;
+}
+.marquee-capabilities:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-capabilities {
+    animation: none !important;
+    transform: none !important;
+  }
 }

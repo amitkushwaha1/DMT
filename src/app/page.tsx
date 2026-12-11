@@ -1,7 +1,7 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AiHeroVisual } from "@/components/site/AiHeroVisual";
+import { CosmicOrb } from "@/components/site/CosmicOrb";
 import { AeoGeo } from "@/components/site/AeoGeo";
 import { AiPlatformsSection } from "@/components/site/AiPlatformsSection";
 import { Recognition } from "@/components/site/Recognition";
@@ -44,6 +44,24 @@ const faqSchema = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
+
+const capabilities = [
+  "SEO services",
+  "AI search & GEO",
+  "Local SEO",
+  "Paid media & PPC",
+  "Social media",
+  "Content & editorial",
+  "Digital PR & links",
+  "Web design & engineering",
+  "Ecommerce SEO",
+  "Enterprise SEO",
+  "Conversion optimisation",
+  "Analytics & GA4",
+  "Email marketing",
+  "Mobile marketing",
+  "Digital marketing",
+];
 
 const reasons = [
   {
@@ -89,8 +107,12 @@ export default function HomePage() {
               AI search, SEO and paid media
             </p>
 
-            <h1 className="font-hero mt-4 max-w-[660px] text-[1.8rem] font-semibold leading-[1.15] tracking-[-0.02em] text-navy-900 sm:text-[2rem] lg:text-[2.2rem]">
-              SEO, AEO and GEO for brands across the United States
+            <h1 className="font-hero mt-4 max-w-[660px] text-[1.6rem] font-semibold leading-[1.15] tracking-[-0.02em] text-navy-900 sm:text-[1.85rem] lg:text-[2.05rem]">
+              AEO, GEO, SEO &amp;
+              <br />
+              Digital Marketing Strategies
+              <br />
+              <span className="text-blue-500">Built to Generate Real Results</span>
             </h1>
 
             <p className="mt-5 max-w-[540px] text-[1rem] leading-relaxed text-muted">
@@ -131,24 +153,7 @@ export default function HomePage() {
           </div>
 
           <div className="reveal relative" data-delay="100">
-            <AiHeroVisual
-              seed="digimark-home"
-              type="chat"
-              label="AI visibility"
-              context={{
-                title: "AI visibility",
-                query: "seo agency usa",
-                points: [
-                  { title: "Technical SEO", detail: "Crawl, render and indexation" },
-                  { title: "Answer engine optimisation", detail: "Citations and entity facts" },
-                  { title: "Paid media", detail: "Demand capture and retargeting" },
-                ],
-                stats: [
-                  { value: "12+", label: "Markets served" },
-                  { value: "7X", label: "Pipeline growth" },
-                ],
-              }}
-            />
+            <CosmicOrb />
           </div>
         </div>
       </section>
@@ -182,21 +187,29 @@ export default function HomePage() {
           {/* divider */}
           <div className="my-6 h-px w-full bg-line" aria-hidden="true" />
 
-          {/* capabilities */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-8">
-            <span className="hidden w-44 shrink-0 text-[0.75rem] font-medium text-muted sm:block">
-              Capabilities
-            </span>
-            <div className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-2">
-              {services.map((s) => (
-                <span
-                  key={s.slug}
-                  className="flex items-center gap-4 text-[0.92rem] font-medium text-[#112D4E]"
-                >
-                  {s.navName}
-                  <span className="h-1 w-1 rounded-full bg-line" aria-hidden="true" />
-                </span>
-              ))}
+          {/* capabilities marquee */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
+            <span className="w-44 shrink-0 text-[0.75rem] font-medium text-muted">Capabilities</span>
+            <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#112D4E_8%,#112D4E_92%,transparent)]">
+              <div className="marquee marquee-capabilities">
+                {[0, 1].map((copy) => (
+                  <div
+                    key={copy}
+                    className="flex shrink-0 items-center"
+                    aria-hidden={copy === 1 || undefined}
+                  >
+                    {capabilities.map((item) => (
+                      <span
+                        key={item}
+                        className="flex shrink-0 items-center gap-3 pr-9 text-[0.95rem] font-medium tracking-[-0.01em] text-[#112D4E]"
+                      >
+                        {item}
+                        <span className="h-1 w-1 rounded-full bg-[#C9D3E2]" aria-hidden="true" />
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
