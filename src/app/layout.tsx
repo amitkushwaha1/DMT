@@ -65,8 +65,9 @@ const orgSchema = {
   description: site.description,
   email: site.email,
   telephone: site.phoneUS.replace(/[^\d+]/g, ""),
-  // External profiles that confirm this entity. Add social/directory URLs here.
-  sameAs: [site.url, ...site.profiles],
+  // External profiles that confirm this entity. Add real social/directory URLs
+  // to site.profiles; until then, omit sameAs rather than point at ourselves.
+  ...(site.profiles.length ? { sameAs: site.profiles } : {}),
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
