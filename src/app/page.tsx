@@ -1,14 +1,13 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CosmicOrb } from "@/components/site/CosmicOrb";
+import { AiHeroVisual } from "@/components/site/AiHeroVisual";
 import { AeoGeo } from "@/components/site/AeoGeo";
 import { AiPlatformsSection } from "@/components/site/AiPlatformsSection";
 import { Recognition } from "@/components/site/Recognition";
 import { Accordion } from "@/components/site/Accordion";
 import { Counter } from "@/components/site/Counter";
 import { GetStartedForm } from "@/components/site/GetStartedForm";
-import { Starfield } from "@/components/site/Starfield";
 import { Sparkles } from "@/components/site/Sparkles";
 
 
@@ -84,51 +83,29 @@ export default function HomePage() {
     <>
       {/* ---------------- HERO ---------------- */}
       <section className="relative overflow-hidden bg-cloud-50">
-        <Starfield />
-        <div className="hairline-grid-light absolute inset-0 opacity-70" aria-hidden="true" />
-        <div
-          className="pointer-events-none absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-gold-100/20 blur-[110px]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute right-1/4 top-24 h-[320px] w-[320px] rounded-full bg-blue-100/55 blur-[120px]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-gold-100/60 blur-[120px]"
-          aria-hidden="true"
-        />
-
-        <Sparkles variant="hero" />
-
         <div className="shell relative grid items-center gap-12 pb-14 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-20 lg:pt-16">
           <div className="reveal">
-            <span className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-3.5 py-1.5 text-[0.76rem] font-medium text-white shadow-[0_10px_24px_-14px_rgba(63,114,175,0.9)]">
-              <Icon name="sparkles" size={14} />
-              AI-Powered
-            </span>
-
-            <h1 className="font-hero mt-6 max-w-[660px] text-[1.6rem] font-bold leading-[1.12] tracking-[-0.03em] text-navy-900 sm:text-[1.85rem] lg:text-[2.05rem]">
-              AEO, GEO, SEO &amp;
-              <br />
-              Digital Marketing Strategies
-              <br />
-              <span className="text-blue-500">Built to Generate Real Results</span>
-            </h1>
-
-            <p className="mt-6 max-w-[540px] text-[1.02rem] leading-relaxed text-muted">
-              SEO, AEO and GEO under one roof. We combine technical search, answer-engine
-              optimisation, editorial content and performance media so brands across the United
-              States are found on Google, quoted by ChatGPT and measured on pipeline — not vanity
-              traffic.
+            <p className="text-[0.78rem] font-medium text-muted">
+              AI search, SEO and paid media
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.6rem] tracking-[0.14em] text-muted uppercase">
-              <span>AI-powered SEO</span>
+            <h1 className="font-hero mt-4 max-w-[660px] text-[1.8rem] font-semibold leading-[1.15] tracking-[-0.02em] text-navy-900 sm:text-[2rem] lg:text-[2.2rem]">
+              SEO, AEO and GEO for brands across the United States
+            </h1>
+
+            <p className="mt-5 max-w-[540px] text-[1rem] leading-relaxed text-muted">
+              One team runs technical SEO, answer-engine optimisation and paid media. The work is
+              measured on qualified pipeline, not sessions.
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.78rem] text-muted">
+              <span>Technical SEO</span>
               <span className="text-line">/</span>
-              <span>GEO &amp; AEO ready</span>
+              <span>Answer engines</span>
               <span className="text-line">/</span>
-              <span>Results-driven</span>
+              <span>Paid media</span>
+              <span className="text-line">/</span>
+              <span>Analytics</span>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -141,25 +118,37 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.8rem] text-muted">
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.8rem] text-muted">
               <span className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-100 text-gold-600">
-                  <Icon name="check" size={11} />
-                </span>
+                <Icon name="check" size={14} className="text-muted" />
                 Reply within one business day
               </span>
               <span className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-100 text-gold-600">
-                  <Icon name="check" size={11} />
-                </span>
+                <Icon name="check" size={14} className="text-muted" />
                 90-day initial term
               </span>
-
             </div>
           </div>
 
           <div className="reveal relative" data-delay="100">
-            <CosmicOrb />
+            <AiHeroVisual
+              seed="digimark-home"
+              type="chat"
+              label="AI visibility"
+              context={{
+                title: "AI visibility",
+                query: "seo agency usa",
+                points: [
+                  { title: "Technical SEO", detail: "Crawl, render and indexation" },
+                  { title: "Answer engine optimisation", detail: "Citations and entity facts" },
+                  { title: "Paid media", detail: "Demand capture and retargeting" },
+                ],
+                stats: [
+                  { value: "12+", label: "Markets served" },
+                  { value: "7X", label: "Pipeline growth" },
+                ],
+              }}
+            />
           </div>
         </div>
       </section>
@@ -193,23 +182,21 @@ export default function HomePage() {
           {/* divider */}
           <div className="my-6 h-px w-full bg-line" aria-hidden="true" />
 
-          {/* capabilities marquee */}
-          <div className="flex items-center gap-8">
-            <span className="hidden w-44 shrink-0 font-mono text-[0.6rem] font-medium uppercase tracking-[0.16em] text-muted sm:block">
+          {/* capabilities */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-8">
+            <span className="hidden w-44 shrink-0 text-[0.75rem] font-medium text-muted sm:block">
               Capabilities
             </span>
-            <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#112D4E_6%,#112D4E_94%,transparent)]">
-              <div className="marquee items-center gap-10">
-                {[...services, ...services].map((s, i) => (
-                  <span
-                    key={`${s.slug}-${i}`}
-                    className="flex items-center gap-10 whitespace-nowrap text-[0.98rem] font-semibold tracking-tight text-[#112D4E]"
-                  >
-                    {s.navName}
-                    <span className="h-1 w-1 rounded-full bg-blue-300" aria-hidden="true" />
-                  </span>
-                ))}
-              </div>
+            <div className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-2">
+              {services.map((s) => (
+                <span
+                  key={s.slug}
+                  className="flex items-center gap-4 text-[0.92rem] font-medium text-[#112D4E]"
+                >
+                  {s.navName}
+                  <span className="h-1 w-1 rounded-full bg-line" aria-hidden="true" />
+                </span>
+              ))}
             </div>
           </div>
         </div>
@@ -239,7 +226,7 @@ export default function HomePage() {
                 className="reveal rounded-2xl border border-line bg-white p-6 transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-[var(--shadow-lift)]"
                 data-delay={i * 40}
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-gold-500 text-white">
+                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy-900 text-white">
                   <Icon name={r.icon} size={20} />
                 </span>
                 <h3 className="mt-5 text-[1rem] font-semibold tracking-tight text-navy-900">

@@ -266,7 +266,7 @@ export function Header() {
               <Link
                 href="/contact"
                 prefetch={false}
-                className="inline-flex h-9 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#F9C24A_0%,#F5A623_55%,#E08A1E_100%)] px-3 text-[0.74rem] font-semibold text-[#112D4E] ring-1 ring-[#FFDF9B]/80 shadow-[0_10px_24px_-14px_rgba(224,138,30,0.85)] transition-[filter] hover:brightness-105 sm:h-10 sm:px-4 sm:text-[0.8rem]"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-[#F5A623] px-3 text-[0.74rem] font-semibold text-[#112D4E] transition-colors hover:bg-[#E08A1E] sm:h-10 sm:px-4 sm:text-[0.8rem]"
               >
                 Contact Us
               </Link>
@@ -427,7 +427,7 @@ export function Header() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[linear-gradient(135deg,#F9C24A_0%,#F5A623_55%,#E08A1E_100%)] text-[0.9rem] font-semibold text-[#112D4E] ring-1 ring-[#FFDF9B]/80 shadow-[0_12px_26px_-16px_rgba(224,138,30,0.8)]"
+              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F5A623] text-[0.9rem] font-semibold text-[#112D4E]"
             >
               Contact Us
               <Icon name="arrow-right" size={16} />

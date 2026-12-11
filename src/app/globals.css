@@ -1308,3 +1308,140 @@ main span[class*="bg-cloud-100"][class*="rounded-xl"] {
     opacity: 0 !important;
   }
 }
+
+/* ---------- Design pass: quiet chrome, one accent ---------- */
+/* Sentence-case micro labels instead of code-style caps. */
+.uppercase {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.font-mono {
+  letter-spacing: 0 !important;
+}
+
+/* Headings use one weight and no glow. */
+h1,
+h2,
+h3,
+h4,
+.display,
+.display-sm,
+.h1,
+.h2,
+.h3,
+.font-hero {
+  text-shadow: none !important;
+}
+h1,
+.display,
+.display-sm,
+.font-hero,
+.h2 {
+  font-weight: 600 !important;
+}
+
+/* Decorative corner sparkles are gone. */
+section::before,
+section::after,
+.h2::before,
+.h2::after,
+.h3::before,
+.h3::after,
+.display::before,
+.display::after,
+.display-sm::before,
+.display-sm::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Quiet label pills. */
+.eyebrow {
+  background: #ffffff !important;
+  border-color: var(--color-line) !important;
+  color: var(--color-muted) !important;
+  box-shadow: none !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+.eyebrow-light,
+.on-dark .eyebrow {
+  background: transparent !important;
+  border-color: rgba(249, 247, 247, 0.22) !important;
+  color: #dbe2ef !important;
+}
+
+/* Solid actions, no bevels or hue gradients. */
+.btn {
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.btn-primary {
+  background: #112d4e !important;
+  border-color: #112d4e !important;
+  color: #f9f7f7 !important;
+}
+.btn-primary:hover {
+  background: #1b3e68 !important;
+  border-color: #1b3e68 !important;
+}
+.btn-outline {
+  background: transparent !important;
+  border-color: var(--color-line) !important;
+}
+.btn-outline:hover {
+  background: transparent !important;
+  border-color: #112d4e !important;
+  color: #112d4e !important;
+}
+
+/* Cards sit on a hairline and a neutral shadow, no colour casts or tilt. */
+main [class*="rounded-2xl"][class*="border-line"],
+main [class*="rounded-3xl"][class*="border-line"] {
+  background-image: none !important;
+  box-shadow:
+    0 1px 2px rgba(17, 45, 78, 0.04),
+    0 16px 32px -28px rgba(17, 45, 78, 0.32) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  main a[class*="rounded-2xl"][class*="border-line"]:hover,
+  main a[class*="rounded-3xl"][class*="border-line"]:hover {
+    transform: none !important;
+    box-shadow:
+      0 1px 2px rgba(17, 45, 78, 0.05),
+      0 22px 44px -32px rgba(17, 45, 78, 0.4) !important;
+  }
+}
+
+main span[class*="bg-blue-50"][class*="rounded-xl"],
+main span[class*="bg-cloud-100"][class*="rounded-xl"] {
+  box-shadow: none !important;
+}
+
+.chip {
+  box-shadow: none !important;
+}
+
+/* Decorative loops stopped. */
+.marquee,
+.hero-tilt,
+.hero-float,
+.hero-float-slow,
+.orb-float,
+.orb-chip,
+.ai-visual-float,
+.cosmic-orbit,
+.cosmic-counter,
+.cosmic-dust,
+.shooting-star,
+.galaxy-arm,
+.galaxy-core,
+.cosmic-star,
+.star-layer,
+.sparkle {
+  animation: none !important;
+}
+.marquee {
+  transform: none !important;
+}

@@ -1,15 +1,8 @@
-export function Starfield({
-  tone = "light",
-  className = "",
-}: {
-  tone?: "light" | "dark";
-  className?: string;
-}) {
-  return (
-    <div className={`starfield ${tone === "dark" ? "starfield--dark" : ""} ${className}`} aria-hidden="true">
-      <span className="star-layer star-layer--1" />
-      <span className="star-layer star-layer--2" />
-      <span className="star-layer star-layer--3" />
-    </div>
-  );
+/**
+ * Decorative star fields were removed in the design pass. The component stays
+ * so pages keep their existing markup and spacing without any extra DOM.
+ */
+export function Starfield(props: { tone?: "light" | "dark"; className?: string }) {
+  void props;
+  return null;
 }

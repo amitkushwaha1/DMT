@@ -72,7 +72,7 @@ export function Footer() {
               <Link
                 href="/contact"
                 prefetch={false}
-                className="mt-3 inline-flex h-9 items-center justify-center rounded-md bg-[linear-gradient(135deg,#F9C24A_0%,#F5A623_55%,#E08A1E_100%)] px-4 text-[0.76rem] font-semibold text-[#112D4E] ring-1 ring-[#FFDF9B]/70 shadow-[0_10px_22px_-14px_rgba(224,138,30,0.9)] transition-[filter] hover:brightness-105"
+                className="mt-3 inline-flex h-9 items-center justify-center rounded-md bg-[#F5A623] px-4 text-[0.76rem] font-semibold text-[#112D4E] transition-colors hover:bg-[#E08A1E]"
               >
                 Contact us
               </Link>

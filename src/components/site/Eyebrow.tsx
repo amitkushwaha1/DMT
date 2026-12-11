@@ -124,8 +124,6 @@ function toText(node: React.ReactNode): string {
   return "";
 }
 
-const accents = ["#3f72af", "#112d4e", "#35649b", "#3f72af"];
-
 export function Eyebrow({
   children,
   light = false,
@@ -144,13 +142,9 @@ export function Eyebrow({
     rules.find(([test]) => test.test(label))?.[1] ??
     "sparkles";
 
-  const accent = light
-    ? "#dbe2ef"
-    : accents[[...label].reduce((sum, char) => sum + char.charCodeAt(0), 0) % accents.length];
-
   return (
     <span className={`eyebrow${light ? " eyebrow-light" : ""}${className ? " " + className : ""}`}>
-      <Icon name={resolved} size={14} className="shrink-0" style={{ color: accent }} />
+      <Icon name={resolved} size={14} className="shrink-0" />
       {children}
     </span>
   );

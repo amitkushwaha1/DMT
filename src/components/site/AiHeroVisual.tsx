@@ -132,96 +132,33 @@ export function AiHeroVisual({
 
   return (
     <div className={`relative mx-auto w-full max-w-[430px] ${className}`} aria-hidden="true">
-      {/* glow bed */}
-      <div
-        className="pointer-events-none absolute -inset-6 rounded-[36px] blur-[60px]"
-        style={{ background: `linear-gradient(140deg, ${p.a}38, ${p.b}22, transparent 70%)` }}
-      />
-
-      {/* orbit ring behind the card */}
-      <svg
-        viewBox="0 0 400 300"
-        className="pointer-events-none absolute -inset-4 h-[calc(100%+2rem)] w-[calc(100%+2rem)]"
-        fill="none"
-      >
-        <ellipse cx="200" cy="150" rx="180" ry="86" stroke={p.a} strokeOpacity="0.18" transform="rotate(-18 200 150)" />
-        <ellipse cx="200" cy="150" rx="150" ry="120" stroke={p.b} strokeOpacity="0.12" transform="rotate(26 200 150)" />
-        {[
-          [46, 74],
-          [356, 108],
-          [310, 246],
-          [70, 226],
-        ].map(([x, y], i) => (
-          <g key={i}>
-            <circle cx={x} cy={y} r="7" fill={[p.a, p.b, p.c][i % 3]} opacity="0.18" />
-            <circle cx={x} cy={y} r="2.4" fill={[p.a, p.b, p.c][i % 3]} opacity="0.85" />
-          </g>
-        ))}
-      </svg>
-
-      {/* sparkles */}
-      {[
-        { top: "-6%", left: "8%", size: 13, color: p.c },
-        { top: "18%", right: "-4%", size: 10, color: p.a },
-        { bottom: "-6%", right: "18%", size: 12, color: p.b },
-        { bottom: "16%", left: "-5%", size: 8, color: p.a },
-      ].map((s, i) => (
-        <span
-          key={i}
-          className="sparkle pointer-events-none absolute"
-          style={{
-            top: s.top,
-            bottom: s.bottom,
-            left: s.left,
-            right: s.right,
-            width: s.size,
-            height: s.size,
-            color: s.color,
-            animationDelay: `${i * -1.7}s`,
-          }}
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" className="h-full w-full">
-            <path d="M12 1.6c.7 5.1 2.7 7.1 7.8 7.8-5.1.7-7.1 2.7-7.8 7.8-.7-5.1-2.7-7.1-7.8-7.8 5.1-.7 7.1-2.7 7.8-7.8Z" />
-          </svg>
-        </span>
-      ))}
-
-      {/* gradient border frame */}
-      <div
-        className="relative rounded-[28px] p-[1.5px] shadow-[0_40px_80px_-44px_rgba(17,45,78,0.55)]"
-        style={{ background: `linear-gradient(150deg, ${p.a}cc, ${p.b}66, ${p.c}aa)` }}
-      >
-        <div className="rounded-[26.5px] bg-white/95 p-4 backdrop-blur-xl">
+      {/* product preview frame */}
+      <div className="relative rounded-[20px] border border-line bg-white shadow-[0_24px_60px_-42px_rgba(17,45,78,0.45)]">
+        <div className="rounded-[19px] bg-white p-4">
           {/* header */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
-              <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_10px_20px_-10px_rgba(17,45,78,0.6)]"
-                style={{ background: `linear-gradient(135deg, ${p.a}, ${p.b})` }}
-              >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy-900 text-white">
                 <Icon name={typeIcon[type]} size={14} />
               </span>
               <div className="min-w-0">
-                <p className="truncate text-[0.66rem] font-bold leading-tight tracking-[-0.02em] text-navy-900">
+                <p className="truncate text-[0.85rem] font-semibold leading-tight tracking-[-0.01em] text-navy-900">
                   {title}
                 </p>
-                <p className="mt-0.5 text-[0.4rem] text-muted">Digimark Technologies</p>
+                <p className="mt-0.5 text-[0.7rem] text-muted">Digimark Technologies</p>
               </div>
             </div>
-            <span
-              className="shrink-0 rounded-full px-2 py-0.5 text-[0.36rem] font-semibold uppercase tracking-[0.08em]"
-              style={{ background: `${p.a}12`, color: p.a }}
-            >
+            <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[0.7rem] font-medium text-muted">
               {typeLabel[type]}
             </span>
           </div>
 
           {/* query bar */}
           <div className="mt-3 flex items-center gap-1.5 rounded-xl border border-line bg-cloud-50 px-2.5 py-2">
-            <Icon name="search" size={9} className="shrink-0 text-muted" />
-            <span className="flex-1 truncate text-[0.44rem] text-muted">{query}</span>
+            <Icon name="search" size={11} className="shrink-0 text-muted" />
+            <span className="flex-1 truncate text-[0.78rem] text-muted">{query}</span>
             <span
-              className="rounded px-1 py-0.5 text-[0.36rem] font-semibold"
+              className="rounded px-1 py-0.5 text-[0.7rem] font-semibold"
               style={{ background: `${p.c}22`, color: p.c }}
             >
               {type === "pricing" ? "Live" : "#1"}
@@ -239,12 +176,12 @@ export function AiHeroVisual({
                     color: i === 1 ? p.b : p.a,
                   }}
                 >
-                  <Icon name="check" size={8} />
+                  <Icon name="check" size={10} />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-[0.46rem] font-semibold text-navy-900">{point.title}</p>
+                  <p className="truncate text-[0.82rem] font-semibold text-navy-900">{point.title}</p>
                   {point.detail && (
-                    <p className="mt-0.5 line-clamp-2 text-[0.38rem] leading-snug text-muted">
+                    <p className="mt-0.5 line-clamp-2 text-[0.7rem] leading-snug text-muted">
                       {point.detail}
                     </p>
                   )}
@@ -255,7 +192,7 @@ export function AiHeroVisual({
 
           {/* chart + stats */}
           <div className="mt-3 flex items-end justify-between gap-3 border-t border-line pt-2.5">
-            <svg viewBox="0 0 144 34" className="h-8 flex-1" fill="none">
+            <svg viewBox="0 0 144 34" className="h-10 flex-1" fill="none">
               <defs>
                 <linearGradient id={`hv-${h}`} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor={p.a} stopOpacity="0.28" />
@@ -273,10 +210,10 @@ export function AiHeroVisual({
             </svg>
             {stats.map((stat) => (
               <div key={stat.label} className="text-right">
-                <p className="text-[0.62rem] font-bold leading-none tracking-[-0.02em]" style={{ color: p.a }}>
+                <p className="text-[0.9rem] font-bold leading-none tracking-[-0.02em]" style={{ color: p.a }}>
                   {stat.value}
                 </p>
-                <p className="mt-0.5 text-[0.34rem] text-muted">{stat.label}</p>
+                <p className="mt-0.5 text-[0.7rem] text-muted">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -287,7 +224,7 @@ export function AiHeroVisual({
               {prices.slice(0, 4).map((plan) => (
                 <span
                   key={plan.name}
-                  className="rounded-full border border-line bg-white px-1.5 py-0.5 text-[0.36rem] text-muted"
+                  className="rounded-full border border-line bg-white px-1.5 py-0.5 text-[0.7rem] text-muted"
                 >
                   {plan.name} <span className="font-semibold text-navy-900">{plan.price}</span>
                 </span>
@@ -295,7 +232,7 @@ export function AiHeroVisual({
             </div>
           ) : (
             <div className="mt-2.5 flex items-center justify-between gap-2">
-              <p className="truncate text-[0.36rem] text-muted">
+              <p className="truncate text-[0.7rem] text-muted">
                 {showPlatforms ? "Tracked across 6 AI engines" : "One senior delivery pod"}
               </p>
               {showPlatforms && (
@@ -303,9 +240,9 @@ export function AiHeroVisual({
                   {platforms.map((src, i) => (
                     <span
                       key={i}
-                      className="flex h-4 w-4 items-center justify-center rounded-full border border-line bg-white"
+                      className="flex h-5 w-5 items-center justify-center rounded-full border border-line bg-white"
                     >
-                      <Image src={src} alt="" width={8} height={8} />
+                      <Image src={src} alt="" width={12} height={12} />
                     </span>
                   ))}
                 </div>
@@ -313,17 +250,6 @@ export function AiHeroVisual({
             </div>
           )}
         </div>
-      </div>
-
-      {/* floating quote / result chip */}
-      <div className="hero-float absolute -right-3 -top-3 z-20 rounded-xl border border-white/70 bg-white/90 px-2.5 py-1.5 shadow-[0_18px_36px_-22px_rgba(17,45,78,0.5)] backdrop-blur">
-        <p className="flex items-center gap-1 text-[0.4rem] font-semibold text-navy-900">
-          <Icon name={typeIcon[type]} size={9} style={{ color: p.b }} />
-          {type === "pricing" ? "Fixed fee" : "Cited source"}
-        </p>
-        <p className="mt-0.5 text-[0.32rem] text-muted">
-          {type === "pricing" ? "No % of ad spend" : "Answer-ready content"}
-        </p>
       </div>
     </div>
   );
