@@ -242,7 +242,7 @@ export function AiHeroVisual({
                       key={i}
                       className="flex h-5 w-5 items-center justify-center rounded-full border border-line bg-white"
                     >
-                      <Image src={src} alt="" width={12} height={12} />
+                      <Image src={src} alt="" width={12} height={12} loading="eager" />
                     </span>
                   ))}
                 </div>
