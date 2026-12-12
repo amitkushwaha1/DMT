@@ -77,7 +77,9 @@ const orgSchema = {
   },
   logo: {
     "@type": "ImageObject",
-    url: `${site.url}/icon.svg`,
+    url: `${site.url}/brand/digimark-logo.png`,
+    width: 1200,
+    height: 264,
   },
   image: `${site.url}/images/og-cover.png`,
   address: {

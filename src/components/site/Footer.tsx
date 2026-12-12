@@ -41,7 +41,7 @@ export function Footer() {
         <div className="grid gap-9 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.3fr_0.95fr_1fr_1.3fr_0.95fr_1.1fr]">
           {/* brand */}
           <div>
-            <Logo variant="dark" />
+            <Logo variant="dark" size="lg" />
             <p className="mt-4 max-w-[300px] text-[0.82rem] leading-relaxed text-[#E2D8C9]">
               Digimark Technologies is an AI-first digital marketing agency helping brands earn
               visibility on Google and inside AI answers. We combine technical search, editorial
