@@ -168,9 +168,9 @@ export default function HomePage() {
             </span>
             <div className="flex flex-1 flex-wrap items-center gap-x-8 gap-y-4">
               {[
-                { value: 12, suffix: "+", label: "Countries served", tone: "text-[#35649B]" },
-                { value: 1100, suffix: "+", label: "Projects delivered", tone: "text-[#112D4E]" },
-                { value: 7, suffix: "X", label: "Revenue growth", tone: "text-[#3F72AF]" },
+                { value: 12, suffix: "+", label: "Countries served", tone: "text-[#9C2B08]" },
+                { value: 1100, suffix: "+", label: "Projects delivered", tone: "text-[#111111]" },
+                { value: 7, suffix: "X", label: "Revenue growth", tone: "text-[#B8340C]" },
               ].map((s) => (
                 <div key={s.label} className="flex items-baseline gap-2.5">
                   <Counter
@@ -190,7 +190,7 @@ export default function HomePage() {
           {/* capabilities marquee */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
             <span className="w-44 shrink-0 text-[0.75rem] font-medium text-muted">Capabilities</span>
-            <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#112D4E_8%,#112D4E_92%,transparent)]">
+            <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#111111_8%,#111111_92%,transparent)]">
               <div className="marquee marquee-capabilities">
                 {[0, 1].map((copy) => (
                   <div
@@ -201,10 +201,10 @@ export default function HomePage() {
                     {capabilities.map((item) => (
                       <span
                         key={item}
-                        className="flex shrink-0 items-center gap-3 pr-9 text-[0.95rem] font-medium tracking-[-0.01em] text-[#112D4E]"
+                        className="flex shrink-0 items-center gap-3 pr-9 text-[0.95rem] font-medium tracking-[-0.01em] text-[#111111]"
                       >
                         {item}
-                        <span className="h-1 w-1 rounded-full bg-[#C9D3E2]" aria-hidden="true" />
+                        <span className="h-1 w-1 rounded-full bg-[#D8CDBC]" aria-hidden="true" />
                       </span>
                     ))}
                   </div>
@@ -284,10 +284,10 @@ export default function HomePage() {
                 <span
                   className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors group-hover:text-white ${
                     [
-                      "bg-[#3F72AF]/12 text-[#35649B] group-hover:bg-[#3F72AF]",
-                      "bg-[#112D4E]/10 text-[#112D4E] group-hover:bg-[#112D4E]",
-                      "bg-[#3F72AF]/10 text-[#3F72AF] group-hover:bg-[#3F72AF]",
-                      "bg-[#DBE2EF] text-[#112D4E] group-hover:bg-[#3F72AF]",
+                      "bg-[#B8340C]/12 text-[#9C2B08] group-hover:bg-[#B8340C]",
+                      "bg-[#111111]/10 text-[#111111] group-hover:bg-[#111111]",
+                      "bg-[#B8340C]/10 text-[#B8340C] group-hover:bg-[#B8340C]",
+                      "bg-[#E2D8C9] text-[#111111] group-hover:bg-[#B8340C]",
                     ][i % 4]
                   }`}
                 >

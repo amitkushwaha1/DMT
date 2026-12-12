@@ -45,20 +45,20 @@ export function PricingTable({
         <tbody>
           {rows.map((row, i) => (
             <tr key={row.label} className={i % 2 === 1 ? "bg-cloud-50/60" : ""}>
-              <th className="px-5 py-3.5 text-left text-[0.83rem] font-medium text-[#112D4E]">
+              <th className="px-5 py-3.5 text-left text-[0.83rem] font-medium text-[#111111]">
                 {row.label}
               </th>
               {row.values.map((value, j) => (
                 <td
                   key={j}
-                  className={`px-5 py-3.5 text-[0.82rem] text-[#112D4E] ${
+                  className={`px-5 py-3.5 text-[0.82rem] text-[#111111] ${
                     tiers[j]?.featured ? "bg-blue-50/40" : ""
                   }`}
                 >
                   {value === true ? (
                     <Icon name="check" size={16} className="text-blue-600" />
                   ) : value === false ? (
-                    <Icon name="minus" size={14} className="text-[#DBE2EF]" />
+                    <Icon name="minus" size={14} className="text-[#E2D8C9]" />
                   ) : (
                     value
                   )}

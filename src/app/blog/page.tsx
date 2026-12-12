@@ -193,7 +193,7 @@ export default function BlogPage() {
                   className="reveal group flex items-start gap-3 rounded-2xl border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[var(--shadow-soft)]"
                   data-delay={i * 30}
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-[#3F72AF] group-hover:text-white">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-[#B8340C] group-hover:text-white">
                     <Icon name={topic.icon} size={17} />
                   </span>
                   <span>
@@ -234,7 +234,7 @@ export default function BlogPage() {
               className="reveal group flex flex-col overflow-hidden rounded-lg border border-line bg-white transition-all hover:-translate-y-1 hover:border-blue-400 hover:shadow-[var(--shadow-soft)]"
               data-delay={i * 40}
             >
-              <div className="relative h-28 overflow-hidden bg-[linear-gradient(135deg,#112D4E_0%,#3F72AF_100%)]">
+              <div className="relative h-28 overflow-hidden bg-[linear-gradient(135deg,#111111_0%,#B8340C_100%)]">
                 <div className="hairline-grid absolute inset-0 opacity-20" aria-hidden="true" />
                 <Icon
                   name={topics.find((t) => t.name === p.category)?.icon ?? "pen"}

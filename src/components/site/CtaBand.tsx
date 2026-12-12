@@ -5,9 +5,9 @@ import { Sparkles } from "@/components/site/Sparkles";
 import { PlanVisual } from "@/components/site/PlanVisual";
 
 const accents = [
-  { bg: "rgba(63,114,175,0.14)", fg: "#35649b" },
-  { bg: "rgba(17,45,78,0.10)", fg: "#112d4e" },
-  { bg: "rgba(63,114,175,0.08)", fg: "#3f72af" },
+  { bg: "rgba(207, 59, 15,0.14)", fg: "#9C2B08" },
+  { bg: "rgba(17, 17, 17,0.10)", fg: "#111111" },
+  { bg: "rgba(207, 59, 15,0.08)", fg: "#B8340C" },
 ];
 
 export function CtaBand({
@@ -27,7 +27,7 @@ export function CtaBand({
 }) {
   return (
     <section className="shell pb-16 md:pb-24">
-      <div className="reveal relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(145deg,#f9f7f7_0%,#eef3fa_52%,#f9f7f7_100%)] px-6 py-12 md:px-12 md:py-16">
+      <div className="reveal relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(145deg,#FFFDF8_0%,#F7E3D9_52%,#F5F1EA_100%)] px-6 py-12 md:px-12 md:py-16">
         <div className="hairline-grid-light absolute inset-0 opacity-60" aria-hidden="true" />
         <Sparkles variant="cta" />
         <div
@@ -64,7 +64,7 @@ export function CtaBand({
                   return (
                     <li
                       key={point}
-                      className="flex items-center gap-2 rounded-xl border border-line bg-white/80 px-3 py-2.5 text-[0.78rem] font-medium text-navy-900 shadow-[0_10px_22px_-18px_rgba(17,45,78,0.55)]"
+                      className="flex items-center gap-2 rounded-xl border border-line bg-white/80 px-3 py-2.5 text-[0.78rem] font-medium text-navy-900 shadow-[0_10px_22px_-18px_rgba(17, 17, 17,0.55)]"
                     >
                       <span
                         className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"

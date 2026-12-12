@@ -159,7 +159,7 @@ export default function ServicesPage() {
                       {s.deliverables.slice(0, 3).map((d) => (
                         <li
                           key={d.title}
-                          className="flex items-start gap-2 text-[0.8rem] text-[#112D4E]"
+                          className="flex items-start gap-2 text-[0.8rem] text-[#111111]"
                         >
                           <Icon name="check" size={13} className="mt-0.5 shrink-0 text-blue-500" />
                           {d.title}
@@ -257,7 +257,7 @@ export default function ServicesPage() {
             {platforms.map((p) => (
               <div
                 key={p}
-                className="flex min-h-[74px] items-center justify-center bg-white px-3 py-4 text-center text-[0.78rem] font-medium text-[#112D4E]"
+                className="flex min-h-[74px] items-center justify-center bg-white px-3 py-4 text-center text-[0.78rem] font-medium text-[#111111]"
               >
                 {p}
               </div>

@@ -240,7 +240,7 @@ export default function AiAuditPage() {
                 "You already invest in SEO and content",
                 "You sell a considered purchase, not an impulse buy",
               ].map((i) => (
-                <li key={i} className="flex items-start gap-2.5 text-[0.86rem] text-[#112D4E]">
+                <li key={i} className="flex items-start gap-2.5 text-[0.86rem] text-[#111111]">
                   <Icon name="check" size={14} className="mt-0.5 shrink-0 text-gold-600" />
                   {i}
                 </li>

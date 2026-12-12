@@ -114,7 +114,7 @@ export default function WorkPage() {
                 <div className="mt-5 h-px w-full bg-line" />
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                   {p.deliverables.map((d) => (
-                    <li key={d} className="flex items-start gap-2 text-[0.82rem] text-[#112D4E]">
+                    <li key={d} className="flex items-start gap-2 text-[0.82rem] text-[#111111]">
                       <Icon name="check" size={13} className="mt-0.5 shrink-0 text-blue-600" />
                       {d}
                     </li>
@@ -123,7 +123,7 @@ export default function WorkPage() {
               </div>
               <div className="rounded-2xl bg-white p-5">
                 {p.body.map((para) => (
-                  <p key={para} className="mb-3 text-[0.85rem] leading-relaxed text-[#112D4E] last:mb-0">
+                  <p key={para} className="mb-3 text-[0.85rem] leading-relaxed text-[#111111] last:mb-0">
                     {para}
                   </p>
                 ))}

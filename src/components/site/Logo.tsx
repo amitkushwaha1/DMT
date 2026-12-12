@@ -2,15 +2,15 @@ import Link from "next/link";
 
 export function Logo({ variant = "light" }: { variant?: "light" | "dark" }) {
   const onDark = variant === "dark";
-  const wordInk = onDark ? "#F9F7F7" : "#112D4E";
-  const sub = onDark ? "#DBE2EF" : "#112D4E";
-  const badgeBg = onDark ? "#F9F7F7" : "#112D4E";
-  const markInk = onDark ? "#112D4E" : "#F9F7F7";
-  const markAccent = onDark ? "#3F72AF" : "#DBE2EF";
-  const badgeRing = onDark ? "rgba(245,166,35,0.75)" : "rgba(219,226,239,0.7)";
+  const wordInk = onDark ? "#F5F1EA" : "#111111";
+  const sub = onDark ? "#E2D8C9" : "#111111";
+  const badgeBg = onDark ? "#F5F1EA" : "#111111";
+  const markInk = onDark ? "#111111" : "#F5F1EA";
+  const markAccent = onDark ? "#B8340C" : "#E2D8C9";
+  const badgeRing = onDark ? "rgba(245,166,35,0.75)" : "rgba(226, 216, 201,0.7)";
   const badgeShadow = onDark
     ? "0 10px 24px -14px rgba(0,0,0,0.65)"
-    : "0 10px 24px -14px rgba(17,45,78,0.75)";
+    : "0 10px 24px -14px rgba(17, 17, 17,0.75)";
 
   return (
     <Link href="/" prefetch={false} className="flex shrink-0 items-center gap-2.5">

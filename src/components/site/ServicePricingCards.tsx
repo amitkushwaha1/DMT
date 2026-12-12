@@ -26,22 +26,22 @@ export function ServicePricingCards() {
         return (
           <article
             key={page.slug}
-            className="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-line bg-[linear-gradient(180deg,#F9F7F7_0%,#FFFFFF_34%)] p-5 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#C3D2E6] hover:shadow-[0_28px_60px_-38px_rgba(17,45,78,0.5)] sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)] xl:w-[calc(20%-0.8rem)]"
+            className="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-line bg-[linear-gradient(180deg,#F5F1EA_0%,#FFFFFF_34%)] p-5 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#DDB9A5] hover:shadow-[0_28px_60px_-38px_rgba(17, 17, 17,0.5)] sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)] xl:w-[calc(20%-0.8rem)]"
           >
             <span
-              className="absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#112D4E,#3F72AF)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              className="absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#CF3B0F,#DE6A43)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               aria-hidden="true"
             />
 
             <Link
               href={href}
               aria-label={`${page.name} — view pricing`}
-              className="absolute inset-0 z-10 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-[#3F72AF] focus-visible:ring-offset-2"
+              className="absolute inset-0 z-10 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-[#B8340C] focus-visible:ring-offset-2"
             />
 
             <div className="flex items-start justify-between gap-2">
               <span
-                className="flex h-11 w-11 items-center justify-center rounded-xl bg-[linear-gradient(150deg,#3F72AF_0%,#112D4E_100%)] text-white shadow-[0_10px_22px_-14px_rgba(17,45,78,0.8)]"
+                className="flex h-11 w-11 items-center justify-center rounded-xl bg-[linear-gradient(150deg,#CF3B0F_0%,#9C2B08_100%)] text-white shadow-[0_10px_22px_-14px_rgba(17, 17, 17,0.8)]"
                 aria-hidden="true"
               >
                 <Icon name={icons[page.slug] ?? "chart"} size={18} />
@@ -68,14 +68,14 @@ export function ServicePricingCards() {
 
             <ul className="mt-4 flex-1 space-y-2">
               {entry.includes.slice(0, 3).map((item) => (
-                <li key={item} className="flex items-start gap-2 text-[0.78rem] leading-snug text-[#112D4E]">
-                  <Icon name="check" size={13} className="mt-0.5 shrink-0 text-[#3F72AF]" />
+                <li key={item} className="flex items-start gap-2 text-[0.78rem] leading-snug text-[#111111]">
+                  <Icon name="check" size={13} className="mt-0.5 shrink-0 text-[#B8340C]" />
                   {item}
                 </li>
               ))}
             </ul>
 
-            <span className="mt-5 inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-[#112D4E] transition-colors group-hover:text-[#3F72AF]">
+            <span className="mt-5 inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-[#111111] transition-colors group-hover:text-[#B8340C]">
               View pricing
               <Icon
                 name="arrow-right"
