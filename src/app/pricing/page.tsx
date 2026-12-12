@@ -6,13 +6,18 @@ import { PageHero } from "@/components/site/PageHero";
 import { AiHeroVisual } from "@/components/site/AiHeroVisual";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Accordion } from "@/components/site/Accordion";
-import { PricingTable } from "@/components/site/PricingTable";
 import { ServicePricingCards } from "@/components/site/ServicePricingCards";
 import { Icon } from "@/components/Icon";
 import { addOns, plans, pricingFaqs } from "@/lib/pricing";
-import { pricingGuarantees, pricingProcess, planComparison } from "@/lib/pricingDetails";
+import { pricingGuarantees, pricingProcess } from "@/lib/pricingDetails";
+import { channelPricing } from "@/lib/channelPricing";
 import { usDeliveryFaq } from "@/lib/faq";
 import { share } from "@/lib/metadata";
+
+const planPrices = channelPricing.map((page) =>
+  Number(page.tiers[0].price.replace(/[^0-9]/g, "")),
+);
+const lowestPlan = `$${Math.min(...planPrices).toLocaleString("en-US")}`;
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -40,34 +45,34 @@ export default function PricingPage() {
         }
         lead="Every engagement is quoted in writing before kickoff. No open-ended hours, no percentage of ad spend, and no line item you did not approve."
         crumbs={[{ label: "Pricing" }]}
-        meta="Retainers · Projects · White label"
+        meta="Service plans · Projects · Retainers"
         visual={
           <AiHeroVisual
             seed="pricing"
             type="pricing"
             label="Pricing"
-            prices={plans.map((plan) => ({
-              name: plan.name,
-              price: plan.price,
-              cadence: plan.cadence,
+            prices={channelPricing.slice(0, 4).map((page) => ({
+              name: page.name.replace(" pricing", ""),
+              price: page.tiers[0].price,
+              cadence: page.tiers[0].cadence,
             }))}
             context={{
               title: "Pricing",
-              items: plans.slice(0, 3).map((plan) => plan.name),
-              points: plans.slice(0, 3).map((plan) => ({
-                title: plan.name,
-                detail: `${plan.price} ${plan.cadence}`,
+              items: channelPricing.slice(0, 3).map((page) => page.name.replace(" pricing", "")),
+              points: channelPricing.slice(0, 3).map((page) => ({
+                title: page.name.replace(" pricing", ""),
+                detail: `${page.tiers[0].price} ${page.tiers[0].cadence}`,
               })),
               stats: [
-                { value: plans[0]?.price ?? "$2,500", label: "Starting retainer" },
-                { value: "3", label: "Engagement models" },
+                { value: lowestPlan, label: "Starting plan" },
+                { value: `${channelPricing.length}`, label: "Services priced" },
               ],
             }}
           />
         }
       >
         <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3.5 py-1.5 text-[0.72rem] font-semibold text-navy-900">
-          Retainers from {plans[0]?.price}
+          Service plans from {lowestPlan}
           <span className="font-normal text-muted">per month</span>
         </p>
         <Link href="/contact" className="btn btn-primary">
@@ -76,103 +81,8 @@ export default function PricingPage() {
         </Link>
       </PageHero>
 
-      {/* plans */}
-      <section className="bg-cloud-50 pb-4 pt-14 md:pt-18">
-        <div className="shell">
-          <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow>Retainers</Eyebrow>
-            <h2 className="h2 mt-4 text-ink">Three engagement models</h2>
-            <p className="lead mx-auto mt-3 max-w-xl">
-              Every plan includes a named strategist, a live dashboard and the same reporting
-              standard. The difference is scope, not seniority.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {plans.map((p, i) => (
-              <div
-                key={p.name}
-                className={`reveal relative flex flex-col rounded-3xl border p-7 transition-shadow ${
-                  p.featured
-                    ? "border-blue-500 bg-white shadow-[var(--shadow-lift)]"
-                    : "border-line bg-white hover:shadow-[var(--shadow-soft)]"
-                }`}
-                data-delay={i * 50}
-              >
-                {p.featured && (
-                  <span className="absolute -top-3 left-7 rounded-full bg-blue-500 px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-white">
-                    Most chosen
-                  </span>
-                )}
-
-                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-blue-600">
-                  {p.best}
-                </p>
-                <h3 className="mt-2 text-[1.35rem] font-semibold tracking-tight text-ink">{p.name}</h3>
-
-                <div className="mt-4 flex items-baseline gap-2">
-                  <span className="text-[2.5rem] font-bold leading-none tracking-[-0.04em] text-ink">
-                    {p.price}
-                  </span>
-                  <span className="text-[0.72rem] text-muted">{p.cadence}</span>
-                </div>
-
-                <p className="mt-4 min-h-[4.2rem] text-[0.86rem] leading-relaxed text-muted">
-                  {p.summary}
-                </p>
-
-                <ul className="mt-5 flex-1 space-y-2.5 border-t border-line pt-5">
-                  {p.includes.map((inc) => (
-                    <li key={inc} className="flex items-start gap-2.5 text-[0.84rem] text-[#112D4E]">
-                      <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-600" />
-                      {inc}
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  href="/contact"
-                  className={`btn mt-6 w-full ${p.featured ? "btn-primary" : "btn-outline"}`}
-                >
-                  {p.price === "Custom" ? "Contact us" : "Start here"}
-                  <Icon name="arrow-right" size={14} />
-                </Link>
-              </div>
-            ))}
-          </div>
-          <p className="mt-5 text-center text-[0.72rem] text-muted">
-            Indicative pricing. Final quotes depend on scope, market and turnaround.
-          </p>
-        </div>
-      </section>
-
-      {/* comparison */}
-      <section className="bg-cloud-50 py-14 md:py-18">
-        <div className="shell">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <Eyebrow>Compare</Eyebrow>
-              <h2 className="h2 mt-3 text-ink">What changes between plans</h2>
-            </div>
-            <p className="max-w-sm text-[0.84rem] text-muted">
-              Same team, same reporting. Scope and cadence scale with the plan.
-            </p>
-          </div>
-          <p className="mb-3 text-[0.72rem] text-muted md:hidden">Swipe the table to compare →</p>
-          <PricingTable
-            tiers={plans.map((p) => ({
-              name: p.name,
-              price: p.price,
-              cadence: p.cadence,
-              featured: p.featured,
-            }))}
-            rows={planComparison}
-          />
-        </div>
-      </section>
-
       {/* service pricing */}
-      <section className="border-y border-line bg-white py-16 md:py-20">
+      <section className="border-b border-line bg-white py-16 md:py-20">
         <div className="shell">
           <div className="mx-auto max-w-2xl text-center">
             <Eyebrow>By service</Eyebrow>
@@ -189,9 +99,35 @@ export default function PricingPage() {
           </div>
 
           <p className="mt-7 text-center text-[0.75rem] text-muted">
-            Service plans are single-channel and billed monthly. Programme retainers, which cover
-            several services on one roadmap, start at {plans[0]?.price} a month.
+            Indicative pricing. Final quotes depend on scope, market and turnaround.
           </p>
+        </div>
+      </section>
+
+      {/* retainers */}
+      <section className="border-b border-line bg-cloud-50 py-10 md:py-12">
+        <div className="shell">
+          <div className="flex flex-col gap-5 rounded-3xl border border-line bg-white p-6 shadow-[var(--shadow-soft)] sm:flex-row sm:items-center sm:justify-between md:p-7">
+            <div className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-white">
+                <Icon name="users" size={18} />
+              </span>
+              <div>
+                <h2 className="text-[1.02rem] font-semibold tracking-[-0.01em] text-ink">
+                  Need several services on one roadmap?
+                </h2>
+                <p className="mt-1 max-w-xl text-[0.86rem] leading-relaxed text-muted">
+                  Programme retainers start at {plans[0]?.price} a month: one channel run properly,
+                  or search, AI, content and PR together with a named strategist and a monthly
+                  written review.
+                </p>
+              </div>
+            </div>
+            <Link href="/contact" className="btn btn-primary shrink-0">
+              Request a proposal
+              <Icon name="arrow-right" size={14} />
+            </Link>
+          </div>
         </div>
       </section>
 
