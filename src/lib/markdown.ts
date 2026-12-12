@@ -1,8 +1,9 @@
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
-import { servicePath, whiteLabelPath, locationPath } from "@/lib/paths";
+import { servicePath, whiteLabelPath, pricingPath, locationPath } from "@/lib/paths";
 import { whiteLabelPages } from "@/lib/whiteLabel";
 import { plans, addOns } from "@/lib/pricing";
+import { planPages } from "@/lib/planPages";
 import { areaPages } from "@/lib/areas";
 import { industryPages } from "@/lib/industryPages";
 import { homeFaqs, posts } from "@/lib/content";
@@ -39,15 +40,25 @@ function servicesList() {
 function pricingList() {
   return [
     "## Pricing",
-    "Fixed monthly retainers. Prices are published, not quoted on request.",
+    "Fixed monthly fees. Prices are published, not quoted on request.",
     "",
+    "### Programme retainers",
     ...plans.flatMap((plan) => [
-      `### ${plan.name} — ${plan.price} ${plan.cadence}`,
-      plan.summary,
-      ...plan.includes.map((item) => `- ${item}`),
+      `- ${plan.name} — ${plan.price} ${plan.cadence}`,
+      `  ${plan.summary}`,
+    ]),
+    "",
+    "### Service plans",
+    ...Object.values(planPages).flatMap((page) => [
+      `#### ${page.heroTitle}`,
+      ...page.plans.map(
+        (plan) =>
+          `- ${plan.name}: ${plan.price}${plan.cadence ? ` ${plan.cadence}` : ""}`,
+      ),
+      `Full detail: ${site.url}${pricingPath(page.slug)}`,
       "",
     ]),
-    "## Fixed-scope project work",
+    "### Fixed-scope project work",
     ...addOns.map((addOn) => `- ${addOn.name}: ${addOn.price} — ${addOn.note}`),
     "",
     `Full detail: ${site.url}/pricing`,
@@ -170,18 +181,37 @@ function whiteLabelMarkdown(slug?: string) {
   ].join("\n");
 }
 
-function pricingMarkdown() {
+function pricingMarkdown(slug?: string) {
+  if (!slug) {
+    return [
+      `# Pricing — ${site.name}`,
+      "> Published, fixed pricing. No percentage of ad spend.",
+      "",
+      pricingList(),
+      "",
+      "## What every engagement includes",
+      "- A named strategist, editor and technical specialist.",
+      "- A shared workspace and live dashboard.",
+      "- Monthly written review with next actions.",
+      "- Month-to-month after the first 90 days.",
+      "",
+      footer(),
+    ].join("\n");
+  }
+  const page = planPages[slug];
+  if (!page) return null;
   return [
-    `# Pricing — ${site.name}`,
-    "> Published, fixed pricing. No percentage of ad spend.",
+    `# ${page.heroTitle} — ${site.name}`,
+    `> ${page.heroLead}`,
     "",
-    pricingList(),
-    "",
-    "## What every engagement includes",
-    "- A named strategist, editor and technical specialist.",
-    "- A shared workspace and live dashboard.",
-    "- Monthly written review with next actions.",
-    "- Month-to-month after the first 90 days.",
+    "## Plans",
+    ...page.plans.flatMap((plan) => [
+      `### ${plan.name} — ${plan.price}${plan.cadence ? ` ${plan.cadence}` : ""}`,
+      plan.summary ?? "",
+      ...plan.features.map((f) => `- ${f.label}${f.value ? `: ${f.value}` : ""}`),
+      "",
+    ]),
+    page.faqs ? faqList(page.faqs) : "",
     "",
     footer(),
   ].join("\n");
@@ -285,7 +315,14 @@ export function markdownForPath(rawPath: string): string | null {
     if (md) return md;
   }
 
-  if (path === "/pricing") return pricingMarkdown();
+  if (path === "/pricing") return pricingMarkdown() ?? "";
+  const pricingSlug = path.startsWith("/pricing/")
+    ? path.split("/").pop()
+    : Object.keys(planPages).map((slug) => ({ slug, path: pricingPath(slug) })).find((p) => p.path === path)?.slug;
+  if (pricingSlug) {
+    const md = pricingMarkdown(pricingSlug);
+    if (md) return md;
+  }
 
   if (path === "/white-label") return whiteLabelMarkdown() ?? "";
   const wlSlug = path.startsWith("/white-label/")

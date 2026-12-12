@@ -7,6 +7,7 @@ import { AiHeroVisual } from "@/components/site/AiHeroVisual";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Accordion } from "@/components/site/Accordion";
 import { PricingTable } from "@/components/site/PricingTable";
+import { ServicePricingCards } from "@/components/site/ServicePricingCards";
 import { Icon } from "@/components/Icon";
 import { addOns, plans, pricingFaqs } from "@/lib/pricing";
 import { pricingGuarantees, pricingProcess, planComparison } from "@/lib/pricingDetails";
@@ -16,12 +17,12 @@ import { share } from "@/lib/metadata";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Transparent retainers from $2,500 a month and fixed-scope projects. Flat fees, no percentage of ad spend, and scope agreed in writing before kickoff.",
+    "Retainers from $2,500 a month, single-service plans from $299, and fixed-scope projects. Flat fees, no percentage of ad spend, scope agreed in writing.",
   alternates: { canonical: "/pricing" },
   ...share({
     title: "Pricing",
     description:
-      "Retainers from $2,500 a month and fixed-scope projects. Flat fees, no percentage of ad spend, and scope agreed in writing before kickoff.",
+      "Retainers from $2,500 a month, single-service plans from $299, and fixed-scope projects. Flat fees, no percentage of ad spend.",
     path: "/pricing",
   }),
 };
@@ -167,6 +168,30 @@ export default function PricingPage() {
             }))}
             rows={planComparison}
           />
+        </div>
+      </section>
+
+      {/* service pricing */}
+      <section className="border-y border-line bg-white py-16 md:py-20">
+        <div className="shell">
+          <div className="mx-auto max-w-2xl text-center">
+            <Eyebrow>By service</Eyebrow>
+            <h2 className="h2 mt-4 text-ink">Explore our service pricing</h2>
+            <p className="lead mx-auto mt-3 max-w-2xl">
+              Not ready for a full programme? Each service has its own published tiers, inclusions
+              and add-ons, so you can price SEO, PPC, social media, web development or a mobile app
+              on its own.
+            </p>
+          </div>
+
+          <div className="mt-10">
+            <ServicePricingCards />
+          </div>
+
+          <p className="mt-7 text-center text-[0.75rem] text-muted">
+            Service plans are single-channel and billed monthly. Programme retainers, which cover
+            several services on one roadmap, start at {plans[0]?.price} a month.
+          </p>
         </div>
       </section>
 

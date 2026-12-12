@@ -18,8 +18,8 @@ const megaKey: Record<string, keyof typeof megaSections> = {
 };
 
 import { navServices, navWhiteLabel } from "@/lib/nav-data";
-import { servicePath, whiteLabelPath } from "@/lib/paths";
-import { plans } from "@/lib/pricing";
+import { pricingPath, servicePath, whiteLabelPath } from "@/lib/paths";
+import { channelPricing } from "@/lib/channelPricing";
 import { site } from "@/lib/site";
 
 type Item = { label: string; href: string };
@@ -331,13 +331,13 @@ export function Header() {
               { name: "Our Work", items: work },
               {
                 name: "Pricing",
-                items: plans.map((plan) => ({
-                  label:
-                    plan.cadence === "per month"
-                      ? `${plan.name} — ${plan.price}/mo`
-                      : `${plan.name} — ${plan.price}`,
-                  href: "/pricing",
-                })),
+                items: [
+                  { label: "All pricing", href: "/pricing" },
+                  ...channelPricing.map((page) => ({
+                    label: page.name,
+                    href: pricingPath(page.slug),
+                  })),
+                ],
               },
             ].map((section) => {
               const isOpen = mobileSection === section.name;

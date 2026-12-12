@@ -4,10 +4,11 @@ import { services } from "@/lib/services";
 import { posts } from "@/lib/content";
 import { whiteLabelPages } from "@/lib/whiteLabel";
 
+import { channelPricing } from "@/lib/channelPricing";
 import { hirePages } from "@/lib/hire";
 import { industryPages } from "@/lib/industryPages";
 import { areaPages } from "@/lib/areas";
-import { hirePath, locationPath, servicePath, whiteLabelPath } from "@/lib/paths";
+import { hirePath, locationPath, pricingPath, servicePath, whiteLabelPath } from "@/lib/paths";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
@@ -66,6 +67,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.6,
+    })),
+    ...channelPricing.map((p) => ({
+      url: `${base}${pricingPath(p.slug)}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     ...hirePages.map((p) => ({
       url: `${base}${hirePath(p.slug)}`,

@@ -30,6 +30,14 @@ const whiteLabelFlat = {
   "ai-services": "/white-label-ai-services",
 };
 
+const pricingFlat = {
+  seo: "/seo-pricing",
+  ppc: "/ppc-pricing",
+  "social-media": "/social-media-pricing",
+  "web-development": "/web-development-pricing",
+  "mobile-app": "/mobile-app-pricing",
+};
+
 const hireFlat = {
   "seo-expert": "/hire-seo-expert",
   "ppc-expert": "/hire-ppc-expert",
@@ -72,14 +80,10 @@ const hireRewrites = Object.entries(hireFlat).map(([slug, path]) => ({
   destination: `/hire/${slug}`,
 }));
 
-// The single-channel plan pages were retired; keep their equity on /pricing.
-const legacyPricingRedirects = [
-  "/seo-pricing",
-  "/ppc-pricing",
-  "/social-media-pricing",
-  "/web-development-pricing",
-  "/mobile-app-pricing",
-].map((path) => ({ source: path, destination: "/pricing", permanent: true }));
+const pricingRewrites = Object.entries(pricingFlat).map(([slug, path]) => ({
+  source: path,
+  destination: `/pricing/${slug}`,
+}));
 
 const cityRedirects = citySlugs.map((slug) => ({
   source: `/${slug}-seo-company`,
@@ -110,6 +114,7 @@ const nextConfig = {
       ...cityRewrites,
       ...serviceRewrites,
       ...whiteLabelRewrites,
+      ...pricingRewrites,
       ...hireRewrites,
     ];
   },
@@ -135,7 +140,11 @@ const nextConfig = {
         destination: path,
         permanent: true,
       })),
-      ...legacyPricingRedirects,
+      ...Object.entries(pricingFlat).map(([slug, path]) => ({
+        source: `/pricing/${slug}`,
+        destination: path,
+        permanent: true,
+      })),
       ...Object.entries(hireFlat).map(([slug, path]) => ({
         source: `/hire/${slug}`,
         destination: path,
