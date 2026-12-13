@@ -43,9 +43,6 @@ const technology: Item[] = [
 ];
 
 const work: Item[] = [
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Our Clients", href: "/case-studies" },
-  { label: "Testimonials", href: "/case-studies" },
   { label: "Industries", href: "/industries" },
   { label: "Service Areas", href: "/areas" },
 ];
@@ -143,13 +140,15 @@ export function Header() {
   return (
     <>
       <header
-        className="sticky top-0 z-50 bg-white"
+        className={`sticky top-0 z-50 bg-white transition-shadow ${
+          scrolled ? "shadow-[0_12px_30px_-26px_rgba(17,17,17,0.45)]" : ""
+        }`}
         onMouseLeave={scheduleClose}
         onMouseEnter={cancelClose}
       >
         {/* utility bar */}
         <div
-          className={`hidden overflow-hidden border-b border-line/70 bg-[linear-gradient(90deg,#F3F5F8_0%,#F3F5F8_55%,#F3F5F8_100%)] transition-all duration-300 md:block ${
+          className={`hidden overflow-hidden border-b border-line/70 bg-white transition-all duration-300 md:block ${
             barHidden ? "max-h-0 border-transparent opacity-0" : "max-h-12 opacity-100"
           }`}
         >
@@ -196,25 +195,21 @@ export function Header() {
         </div>
       </div>
 
-        {/* floating nav bar */}
-        <div className="relative px-2 pb-2 pt-2 sm:px-4 sm:pb-3">
+        {/* nav row */}
+        <div className="relative">
           <div
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
-            className={`mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 rounded-xl bg-[#111111] px-3 ring-1 ring-white/15 sm:px-5 ${
-              scrolled
-                ? "shadow-[0_18px_44px_-22px_rgba(17, 17, 17,0.6)]"
-                : "shadow-[0_12px_34px_-24px_rgba(17, 17, 17,0.5)]"
-            }`}
+            className="mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6"
           >
-            <Logo variant="dark" />
+            <Logo variant="light" />
 
             <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
               <Link
                 href="/"
                 prefetch={false}
                 onMouseEnter={() => setOpen(null)}
-                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
+                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-[#3f3f3f] transition-colors hover:text-[#111111]"
               >
                 Home
               </Link>
@@ -234,7 +229,7 @@ export function Header() {
                     onMouseEnter={() => openMenu(name)}
                     onClick={() => setOpen(isOpen ? null : name)}
                     aria-expanded={isOpen}
-                    className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
+                    className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-[#3f3f3f] transition-colors hover:text-[#111111]"
                   >
                     {name}
                     {caret(name)}
@@ -247,7 +242,7 @@ export function Header() {
                   type="button"
                   onClick={() => setOpen(open === "Pricing" ? null : "Pricing")}
                   aria-expanded={open === "Pricing"}
-                  className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
+                  className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-[#3f3f3f] transition-colors hover:text-[#111111]"
                 >
                   Pricing
                   {caret("Pricing")}
@@ -257,7 +252,7 @@ export function Header() {
                 href="/blog"
                 prefetch={false}
                 onMouseEnter={() => setOpen(null)}
-                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
+                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-[#3f3f3f] transition-colors hover:text-[#111111]"
               >
                 Blogs
               </Link>
@@ -276,7 +271,7 @@ export function Header() {
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen(true)}
-                className="flex h-10 w-10 items-center justify-center rounded border border-white/30 text-white transition-colors hover:bg-white/10 xl:hidden"
+                className="flex h-10 w-10 items-center justify-center rounded border border-line text-[#111111] transition-colors hover:bg-[#F3F5F8] xl:hidden"
               >
                 <Icon name="menu" size={20} />
               </button>
