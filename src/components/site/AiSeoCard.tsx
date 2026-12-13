@@ -88,12 +88,12 @@ export function AiSeoCard() {
               <stop offset="1" stopColor="#111111" />
             </linearGradient>
             <linearGradient id="lineViolet" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#E2D8C9" />
+              <stop offset="0" stopColor="#DDE3EC" />
               <stop offset="1" stopColor="#111111" />
             </linearGradient>
           </defs>
 
-          <g stroke="#F5F1EA" strokeWidth="1">
+          <g stroke="#F3F5F8" strokeWidth="1">
             <line x1="0" y1="24" x2="320" y2="24" />
             <line x1="0" y1="56" x2="320" y2="56" />
             <line x1="0" y1="88" x2="320" y2="88" />

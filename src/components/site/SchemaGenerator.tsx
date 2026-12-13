@@ -73,7 +73,7 @@ export function SchemaGenerator() {
   return (
     <div className="grid border border-line lg:grid-cols-[0.9fr_1.1fr]">
       {/* form */}
-      <div className="border-b border-line bg-[#F5F1EA] p-6 sm:p-8 lg:min-w-0 lg:border-b-0 lg:border-r">
+      <div className="border-b border-line bg-[#F3F5F8] p-6 sm:p-8 lg:min-w-0 lg:border-b-0 lg:border-r">
         <div>
           <p className="field-label">Schema type</p>
           <div className="grid grid-cols-3 border border-line">
@@ -223,7 +223,7 @@ export function SchemaGenerator() {
           </div>
         </div>
 
-        <pre className="min-w-0 flex-1 overflow-auto p-5 font-mono text-[0.74rem] leading-relaxed text-[#E2D8C9]">
+        <pre className="min-w-0 flex-1 overflow-auto p-5 font-mono text-[0.74rem] leading-relaxed text-[#DDE3EC]">
           <code>{json}</code>
         </pre>
 

@@ -84,7 +84,7 @@ export function MegaMenu({
         ))}
 
         {/* promo */}
-        <div className="flex flex-col rounded-xl border border-line bg-[linear-gradient(180deg,#F5F1EA_0%,#F5F1EA_70%)] p-4">
+        <div className="flex flex-col rounded-xl border border-line bg-[linear-gradient(180deg,#F3F5F8_0%,#F3F5F8_70%)] p-4">
           <div className="flex items-center justify-between gap-2">
             <span
               className={`flex h-8 w-8 items-center justify-center rounded-lg border border-line shadow-[var(--shadow-soft)] ${accentTile}`}

@@ -37,15 +37,15 @@ export function PlanVisual({ className = "" }: { className?: string }) {
         width="464"
         height="500"
         rx="28"
-        fill="#F5F1EA"
-        stroke="#E2D8C9"
+        fill="#F3F5F8"
+        stroke="#DDE3EC"
         strokeWidth="1.5"
         filter="url(#planShadow)"
       />
 
       {/* header */}
       <circle cx="84" cy="88" r="11" fill="#111111" />
-      <path d="M79 88h10M84 83v10" stroke="#F5F1EA" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M79 88h10M84 83v10" stroke="#F3F5F8" strokeWidth="1.6" strokeLinecap="round" />
       <text x="106" y="93" fontSize="17" fontWeight="700" fill="#111111">
         Scoped plan
       </text>
@@ -74,13 +74,13 @@ export function PlanVisual({ className = "" }: { className?: string }) {
         );
       })}
 
-      <line x1="84" y1="334" x2="476" y2="334" stroke="#E2D8C9" strokeWidth="1" />
+      <line x1="84" y1="334" x2="476" y2="334" stroke="#DDE3EC" strokeWidth="1" />
 
       {/* chart */}
       <text x="84" y="362" fontSize="10" letterSpacing="1.4" fill="#111111" fillOpacity="0.62">
         FORECAST VISIBILITY
       </text>
-      <path d="M84 446h392" stroke="#E2D8C9" strokeWidth="1" />
+      <path d="M84 446h392" stroke="#DDE3EC" strokeWidth="1" />
       <path
         d="M84 430l66-14 66 5 66-28 66 6 66-34 56-16V446H84Z"
         fill="url(#planArea)"
@@ -93,17 +93,17 @@ export function PlanVisual({ className = "" }: { className?: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="470" cy="349" r="5.5" fill="#B8340C" stroke="#F5F1EA" strokeWidth="2.5" />
+      <circle cx="470" cy="349" r="5.5" fill="#B8340C" stroke="#F3F5F8" strokeWidth="2.5" />
 
       {/* timeline */}
-      <line x1="104" y1="492" x2="456" y2="492" stroke="#E2D8C9" strokeWidth="2" strokeLinecap="round" />
+      <line x1="104" y1="492" x2="456" y2="492" stroke="#DDE3EC" strokeWidth="2" strokeLinecap="round" />
       {[
         { x: 104, label: "30 days" },
         { x: 280, label: "60 days" },
         { x: 456, label: "90 days" },
       ].map((point) => (
         <g key={point.label}>
-          <circle cx={point.x} cy="492" r="6" fill="#111111" stroke="#F5F1EA" strokeWidth="2.5" />
+          <circle cx={point.x} cy="492" r="6" fill="#111111" stroke="#F3F5F8" strokeWidth="2.5" />
           <text x={point.x} y="516" fontSize="10.5" textAnchor="middle" fill="#111111" fillOpacity="0.62">
             {point.label}
           </text>
@@ -112,7 +112,7 @@ export function PlanVisual({ className = "" }: { className?: string }) {
 
       {/* floating chips */}
       <g filter="url(#planShadow)">
-        <rect x="40" y="552" width="150" height="38" rx="12" fill="#F5F1EA" stroke="#E2D8C9" />
+        <rect x="40" y="552" width="150" height="38" rx="12" fill="#F3F5F8" stroke="#DDE3EC" />
         <circle cx="62" cy="571" r="7" fill="rgba(207, 59, 15,0.16)" />
         <path d="M59 571l2.4 2.5L66 568" fill="none" stroke="#9C2B08" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         <text x="76" y="575" fontSize="12" fontWeight="600" fill="#111111">
@@ -121,7 +121,7 @@ export function PlanVisual({ className = "" }: { className?: string }) {
       </g>
 
       <g filter="url(#planShadow)">
-        <rect x="398" y="236" width="150" height="38" rx="12" fill="#F5F1EA" stroke="#E2D8C9" />
+        <rect x="398" y="236" width="150" height="38" rx="12" fill="#F3F5F8" stroke="#DDE3EC" />
         <circle cx="420" cy="255" r="7" fill="rgba(207, 59, 15,0.12)" />
         <path d="M417 255l2.4 2.5L424 252" fill="none" stroke="#B8340C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         <text x="434" y="259" fontSize="12" fontWeight="600" fill="#111111">

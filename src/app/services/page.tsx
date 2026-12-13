@@ -289,7 +289,7 @@ export default function ServicesPage() {
       <CtaBand
         title="Tell us your target. We will scope the shortest path"
         primary={{ label: "Get a proposal", href: "/contact" }}
-        secondary={{ label: "See case studies", href: "/case-studies" }}
+        secondary={{ label: "How we work", href: "/about-us" }}
       />
       <GetStartedForm />
     </>

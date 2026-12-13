@@ -60,7 +60,7 @@ export function TestimonialSlider() {
           <figure
             key={t.name}
             data-card
-            className="flex w-[86%] shrink-0 snap-start flex-col justify-between border border-line bg-[#F5F1EA] p-6 sm:w-[62%] lg:w-[calc((100%-40px)/3)]"
+            className="flex w-[86%] shrink-0 snap-start flex-col justify-between border border-line bg-[#F3F5F8] p-6 sm:w-[62%] lg:w-[calc((100%-40px)/3)]"
           >
             <div>
               <div className="flex items-start justify-between gap-4 border-b border-line pb-4">

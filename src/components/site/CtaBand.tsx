@@ -15,7 +15,7 @@ export function CtaBand({
   title = "Find out what is actually holding your growth back.",
   body = "A clear read on your search and AI visibility, plus a plan you keep whether or not you work with us.",
   primary = { label: "Request a free audit", href: "/contact" },
-  secondary = { label: "See our work", href: "/case-studies" },
+  secondary = { label: "How we work", href: "/about-us" },
   points = ["Written scope", "Plan you keep", "No lock-in"],
 }: {
   eyebrow?: string;
@@ -27,7 +27,7 @@ export function CtaBand({
 }) {
   return (
     <section className="shell pb-16 md:pb-24">
-      <div className="reveal relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(145deg,#FFFDF8_0%,#F7E3D9_52%,#F5F1EA_100%)] px-6 py-12 md:px-12 md:py-16">
+      <div className="reveal relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(145deg,#FFFFFF_0%,#E9EDF3_52%,#F3F5F8_100%)] px-6 py-12 md:px-12 md:py-16">
         <div className="hairline-grid-light absolute inset-0 opacity-60" aria-hidden="true" />
         <Sparkles variant="cta" />
         <div

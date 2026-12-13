@@ -58,7 +58,7 @@ export function PricingTable({
                   {value === true ? (
                     <Icon name="check" size={16} className="text-blue-600" />
                   ) : value === false ? (
-                    <Icon name="minus" size={14} className="text-[#E2D8C9]" />
+                    <Icon name="minus" size={14} className="text-[#DDE3EC]" />
                   ) : (
                     value
                   )}

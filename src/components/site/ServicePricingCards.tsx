@@ -16,20 +16,30 @@ const icons: Record<string, IconName> = {
  * the same source the dedicated pricing pages render, so the cards cannot drift
  * from the pages they link to.
  */
+const tones = [
+  { from: "#1e7a6e", to: "#11564d" },
+  { from: "#3d5c8c", to: "#2a4163" },
+  { from: "#c9892d", to: "#94601a" },
+  { from: "#7c4a63", to: "#5a3447" },
+  { from: "#e24706", to: "#a62f0b" },
+];
+
 export function ServicePricingCards() {
   return (
     <div className="flex flex-wrap justify-center gap-4">
-      {channelPricing.map((page) => {
+      {channelPricing.map((page, index) => {
         const entry = page.tiers[0];
         const href = pricingPath(page.slug);
+        const tone = tones[index % tones.length];
 
         return (
           <article
             key={page.slug}
-            className="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-line bg-[linear-gradient(180deg,#F5F1EA_0%,#FFFFFF_34%)] p-5 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#DDB9A5] hover:shadow-[0_28px_60px_-38px_rgba(17, 17, 17,0.5)] sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)] xl:w-[calc(20%-0.8rem)]"
+            className="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-line bg-[linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_34%)] p-5 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#C9D4E2] hover:shadow-[0_28px_60px_-38px_rgba(17, 17, 17,0.5)] sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)] xl:w-[calc(20%-0.8rem)]"
           >
             <span
-              className="absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#CF3B0F,#DE6A43)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              className="absolute inset-x-0 top-0 h-[3px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              style={{ background: `linear-gradient(90deg, ${tone.from}, ${tone.to})` }}
               aria-hidden="true"
             />
 
@@ -41,7 +51,8 @@ export function ServicePricingCards() {
 
             <div className="flex items-start justify-between gap-2">
               <span
-                className="flex h-11 w-11 items-center justify-center rounded-xl bg-[linear-gradient(150deg,#CF3B0F_0%,#9C2B08_100%)] text-white shadow-[0_10px_22px_-14px_rgba(17, 17, 17,0.8)]"
+                className="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-[0_10px_22px_-14px_rgba(17, 17, 17,0.8)]"
+                style={{ backgroundImage: `linear-gradient(150deg, ${tone.from}, ${tone.to})` }}
                 aria-hidden="true"
               >
                 <Icon name={icons[page.slug] ?? "chart"} size={18} />

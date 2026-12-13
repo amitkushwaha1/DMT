@@ -194,7 +194,7 @@ export const products: ProductPage[] = [
     related: [
       { label: "Analytics & GA4", href: "/analytics-services" },
       { label: "Pricing", href: "/pricing" },
-      { label: "Case studies", href: "/case-studies" },
+      { label: "How we work", href: "/about-us" },
     ],
   },
 ];

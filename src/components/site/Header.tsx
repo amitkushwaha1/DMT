@@ -149,7 +149,7 @@ export function Header() {
       >
         {/* utility bar */}
         <div
-          className={`hidden overflow-hidden border-b border-line/70 bg-[linear-gradient(90deg,#F5F1EA_0%,#F5F1EA_55%,#F5F1EA_100%)] transition-all duration-300 md:block ${
+          className={`hidden overflow-hidden border-b border-line/70 bg-[linear-gradient(90deg,#F3F5F8_0%,#F3F5F8_55%,#F3F5F8_100%)] transition-all duration-300 md:block ${
             barHidden ? "max-h-0 border-transparent opacity-0" : "max-h-12 opacity-100"
           }`}
         >
@@ -267,7 +267,7 @@ export function Header() {
               <Link
                 href="/contact"
                 prefetch={false}
-                className="inline-flex h-9 items-center justify-center rounded-lg bg-[#CF3B0F] px-3 text-[0.74rem] font-semibold text-[#FFFDF8] transition-colors hover:bg-[#A62F0B] sm:h-10 sm:px-4 sm:text-[0.8rem]"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-[#CF3B0F] px-3 text-[0.74rem] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#A62F0B] sm:h-10 sm:px-4 sm:text-[0.8rem]"
               >
                 Contact Us
               </Link>
@@ -428,7 +428,7 @@ export function Header() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#CF3B0F] text-[0.9rem] font-semibold text-[#FFFDF8]"
+              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#CF3B0F] text-[0.9rem] font-semibold text-[#FFFFFF]"
             >
               Contact Us
               <Icon name="arrow-right" size={16} />

@@ -18,7 +18,7 @@ export function AiOrb() {
 
       {/* connectors */}
       <svg viewBox="0 0 500 500" className="absolute inset-0 h-full w-full" aria-hidden="true">
-        <g stroke="#E2D8C9" strokeWidth="1" strokeDasharray="4 7" fill="none" opacity="0.5">
+        <g stroke="#DDE3EC" strokeWidth="1" strokeDasharray="4 7" fill="none" opacity="0.5">
           <path d="M250 250 L90 120" />
           <path d="M250 250 L408 92" />
           <path d="M250 250 L48 262" />
@@ -30,7 +30,7 @@ export function AiOrb() {
 
       {/* sphere */}
       <div className="orb-float absolute inset-[11%]">
-        <div className="relative h-full w-full overflow-hidden rounded-full bg-[radial-gradient(circle_at_34%_28%,#E2D8C9_0%,#E2D8C9_24%,#B8340C_50%,#B8340C_74%,#111111_100%)] shadow-[inset_-30px_-40px_80px_rgba(5,20,55,0.5),inset_18px_20px_60px_rgba(235,244,255,0.45),0_60px_90px_-50px_rgba(17, 17, 17,0.6)]">
+        <div className="relative h-full w-full overflow-hidden rounded-full bg-[radial-gradient(circle_at_34%_28%,#DDE3EC_0%,#DDE3EC_24%,#B8340C_50%,#B8340C_74%,#111111_100%)] shadow-[inset_-30px_-40px_80px_rgba(5,20,55,0.5),inset_18px_20px_60px_rgba(235,244,255,0.45),0_60px_90px_-50px_rgba(17, 17, 17,0.6)]">
           {/* dotted texture */}
           <div
             className="absolute inset-0 rounded-full opacity-30 [background-image:radial-gradient(#111111_1px,transparent_1.4px)] [background-size:17px_17px] [mask-image:radial-gradient(circle_at_38%_34%,#111111_30%,transparent_72%)]"
@@ -39,7 +39,7 @@ export function AiOrb() {
           {/* longitude rings */}
           <div className="absolute inset-[6%] rounded-full border border-[#111111]/25 [transform:rotate(-18deg)_scaleY(0.42)]" aria-hidden="true" />
           <div className="absolute inset-[2%] rounded-full border border-[#111111]/20 [transform:rotate(16deg)_scaleY(0.58)]" aria-hidden="true" />
-          <div className="absolute inset-[18%] rounded-full border border-[#E2D8C9]/25 [transform:rotate(-8deg)_scaleY(0.7)]" aria-hidden="true" />
+          <div className="absolute inset-[18%] rounded-full border border-[#DDE3EC]/25 [transform:rotate(-8deg)_scaleY(0.7)]" aria-hidden="true" />
           {/* highlight */}
           <div className="absolute left-[20%] top-[14%] h-[24%] w-[30%] rounded-full bg-white/35 blur-2xl" aria-hidden="true" />
         </div>

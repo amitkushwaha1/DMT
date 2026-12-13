@@ -28,9 +28,7 @@ const companyLinks = [
 ];
 
 const workLinks = [
-  { label: "Engagement Patterns", href: "/case-studies" },
   { label: "Blogs", href: "/blog" },
-  { label: "Service Areas", href: "/areas" },
 ];
 
 export function Footer() {
@@ -42,13 +40,13 @@ export function Footer() {
           {/* brand */}
           <div>
             <Logo variant="dark" size="lg" />
-            <p className="mt-4 max-w-[300px] text-[0.82rem] leading-relaxed text-[#E2D8C9]">
+            <p className="mt-4 max-w-[300px] text-[0.82rem] leading-relaxed text-[#DDE3EC]">
               Digimark Technologies is an AI-first digital marketing agency helping brands earn
               visibility on Google and inside AI answers. We combine technical search, editorial
               content, performance media and web engineering to turn visibility into revenue.
             </p>
 
-            <div className="mt-4 space-y-1.5 text-[0.8rem] text-[#E2D8C9]">
+            <div className="mt-4 space-y-1.5 text-[0.8rem] text-[#DDE3EC]">
               <a
                 href={`mailto:${site.email}`}
                 className="flex items-center gap-2 transition-colors hover:text-white"
@@ -72,7 +70,7 @@ export function Footer() {
               <Link
                 href="/contact"
                 prefetch={false}
-                className="mt-3 inline-flex h-9 items-center justify-center rounded-md bg-[#CF3B0F] px-4 text-[0.76rem] font-semibold text-[#FFFDF8] transition-colors hover:bg-[#A62F0B]"
+                className="mt-3 inline-flex h-9 items-center justify-center rounded-md bg-[#CF3B0F] px-4 text-[0.76rem] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#A62F0B]"
               >
                 Contact us
               </Link>
@@ -89,7 +87,7 @@ export function Footer() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-[0.79rem] leading-snug text-[#E2D8C9] transition-colors hover:text-[#DE6A43]"
+                    className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
                   >
                     {l.label}
                   </Link>
@@ -106,7 +104,7 @@ export function Footer() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-[0.79rem] leading-snug text-[#E2D8C9] transition-colors hover:text-[#DE6A43]"
+                    className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
                   >
                     {l.label}
                   </Link>
@@ -116,7 +114,7 @@ export function Footer() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-[0.79rem] leading-snug text-[#E2D8C9] transition-colors hover:text-[#DE6A43]"
+                    className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
                   >
                     {l.label}
                   </Link>
@@ -135,7 +133,7 @@ export function Footer() {
                     <li key={a.slug}>
                       <Link
                         href={locationPath(a.slug)}
-                        className="text-[0.76rem] leading-snug text-[#E2D8C9] transition-colors hover:text-[#DE6A43]"
+                        className="text-[0.76rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
                       >
                         {a.city}
                       </Link>
@@ -154,7 +152,7 @@ export function Footer() {
                 <li key={ind.slug}>
                   <Link
                     href={`/industries/${ind.slug}`}
-                    className="text-[0.79rem] leading-snug text-[#E2D8C9] transition-colors hover:text-[#DE6A43]"
+                    className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
                   >
                     {ind.name}
                   </Link>
@@ -171,7 +169,7 @@ export function Footer() {
                 <li key={p.slug}>
                   <Link
                     href={whiteLabelPath(p.slug)}
-                    className="text-[0.79rem] leading-snug text-[#E2D8C9] transition-colors hover:text-[#DE6A43]"
+                    className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
                   >
                     {p.name}
                   </Link>
@@ -183,7 +181,7 @@ export function Footer() {
 
         {/* bottom */}
         <div className="mt-9 grid gap-5 border-t border-white/12 pt-5 md:grid-cols-[1fr_auto_1fr] md:items-center">
-          <div className="flex flex-wrap items-center gap-3 text-[0.78rem] text-[#E2D8C9] md:justify-self-start">
+          <div className="flex flex-wrap items-center gap-3 text-[0.78rem] text-[#DDE3EC] md:justify-self-start">
             <Link href="/privacy-policy" className="transition-colors hover:text-[#DE6A43]">
               Privacy Policy
             </Link>
@@ -194,7 +192,7 @@ export function Footer() {
           </div>
 
           <div
-            className="flex items-center gap-4 text-[#E2D8C9]/55 md:justify-self-center"
+            className="flex items-center gap-4 text-[#DDE3EC]/55 md:justify-self-center"
             aria-hidden="true"
           >
             {(["linkedin", "x", "instagram", "youtube"] as const).map((icon) => (
@@ -204,7 +202,7 @@ export function Footer() {
             ))}
           </div>
 
-          <p className="text-center text-[0.7rem] leading-relaxed text-[#E2D8C9] md:justify-self-end md:text-right xl:whitespace-nowrap">
+          <p className="text-center text-[0.7rem] leading-relaxed text-[#DDE3EC] md:justify-self-end md:text-right xl:whitespace-nowrap">
             Copyright © 2026{" "}
             <span className="font-medium text-white">Digimark Technologies®</span> | All Rights
             Reserved | AI Digital Marketing
@@ -227,11 +225,11 @@ export function Footer() {
                 y2="74"
                 gradientUnits="userSpaceOnUse"
               >
-                <stop offset="0" stopColor="#F5F1EA" stopOpacity="0.62" />
-                <stop offset="0.35" stopColor="#F5F1EA" stopOpacity="0.5" />
-                <stop offset="0.65" stopColor="#F5F1EA" stopOpacity="0.3" />
-                <stop offset="0.85" stopColor="#F5F1EA" stopOpacity="0.14" />
-                <stop offset="1" stopColor="#F5F1EA" stopOpacity="0.05" />
+                <stop offset="0" stopColor="#F3F5F8" stopOpacity="0.62" />
+                <stop offset="0.35" stopColor="#F3F5F8" stopOpacity="0.5" />
+                <stop offset="0.65" stopColor="#F3F5F8" stopOpacity="0.3" />
+                <stop offset="0.85" stopColor="#F3F5F8" stopOpacity="0.14" />
+                <stop offset="1" stopColor="#F3F5F8" stopOpacity="0.05" />
               </linearGradient>
             </defs>
             <text

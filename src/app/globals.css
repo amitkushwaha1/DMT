@@ -45,45 +45,53 @@
 }
 
 @theme {
-  /* Palette: four colours only — #111111, #B8340C, #E2D8C9, #F5F1EA */
+  /* Palette: porcelain #F3F5F8, ink #111111, logo orange #E24706,
+     plus secondary accents for varied icon plates. */
   --color-navy-950: #111111;
   --color-navy-900: #111111;
   --color-navy-800: #111111;
   --color-navy-700: #111111;
 
-  --color-cloud-50: #f5f1ea;
-  --color-cloud-100: #ece1d0;
-  --color-cloud-200: #e3d6c2;
+  --color-cloud-50: #f3f5f8;
+  --color-cloud-100: #e9edf3;
+  --color-cloud-200: #dde3ec;
 
   --color-blue-700: #7a2306;
   --color-blue-600: #9c2b08;
   --color-blue-500: #b8340c;
   --color-blue-400: #cf3b0f;
   --color-blue-300: #de6a43;
-  --color-blue-200: #efc9b8;
-  --color-blue-100: #f7e3d9;
-  --color-blue-50: #fbf1ea;
+  --color-blue-200: #c9d6e8;
+  --color-blue-100: #dde5f0;
+  --color-blue-50: #eef2f8;
 
-  --color-gold-600: #9c2b08;
-  --color-gold-500: #cf3b0f;
-  --color-gold-400: #de6a43;
-  --color-gold-100: #f7e3d9;
+  --color-gold-600: #94601a;
+  --color-gold-500: #c9892d;
+  --color-gold-400: #c9892d;
+  --color-gold-100: #f7ead6;
 
-  --color-violet-500: #cf3b0f;
-  --color-violet-100: #f7e3d9;
+  --color-violet-500: #7c4a63;
+  --color-violet-100: #efe6ec;
 
-  --color-steel-400: #d8cdbc;
-  --color-steel-300: #e7dccb;
+  --color-steel-400: #d8dfe8;
+  --color-steel-300: #dde3ec;
 
-  --color-white: #fffdf8;
+  --color-white: #ffffff;
   --color-red-50: #fbede8;
-  --color-red-200: #efc9b8;
+  --color-red-200: #f3cdc5;
   --color-red-600: #b8340c;
   --color-red-700: #9c2b08;
 
-  --color-line: #e3d9c9;
+  --color-line: #d8dfe8;
   --color-ink: #111111;
-  --color-muted: rgba(17, 17, 17, 0.66);
+  --color-muted: rgba(17, 17, 17, 0.64);
+
+  /* Secondary accents used to vary icon plates and small details. */
+  --accent-teal: #1e7a6e;
+  --accent-indigo: #3d5c8c;
+  --accent-amber: #c9892d;
+  --accent-plum: #7c4a63;
+  --accent-ember: #e24706;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial,
     sans-serif;
@@ -110,7 +118,7 @@ html {
 }
 
 body {
-  background: #F5F1EA;
+  background: #F3F5F8;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -119,7 +127,7 @@ body {
 
 ::selection {
   background: var(--color-blue-500);
-  color: #F5F1EA;
+  color: #F3F5F8;
 }
 
 :focus-visible {
@@ -210,7 +218,7 @@ body {
 .on-dark .eyebrow,
 .eyebrow-light {
   background: rgba(245, 241, 234, 0.1);
-  color: #E2D8C9;
+  color: #DDE3EC;
 }
 
 .rule {
@@ -255,7 +263,7 @@ body {
 
 .btn-primary {
   background: #B8340C;
-  color: #F5F1EA;
+  color: #F3F5F8;
   border-color: #B8340C;
   box-shadow: 0 12px 26px -14px rgba(17, 17, 17, 0.45);
 }
@@ -266,20 +274,20 @@ body {
 }
 
 .btn-gold {
-  background: #E2D8C9;
+  background: #DDE3EC;
   color: #111111;
-  border-color: #E2D8C9;
+  border-color: #DDE3EC;
   box-shadow: 0 12px 26px -14px rgba(17, 17, 17, 0.35);
 }
 
 .btn-gold:hover {
-  background: #F5F1EA;
-  border-color: #F5F1EA;
+  background: #F3F5F8;
+  border-color: #F3F5F8;
 }
 
 .btn-dark {
   background: var(--color-navy-900);
-  color: #F5F1EA;
+  color: #F3F5F8;
   border-color: var(--color-navy-900);
 }
 
@@ -288,20 +296,20 @@ body {
 }
 
 .btn-light {
-  background: #F5F1EA;
+  background: #F3F5F8;
   color: var(--color-navy-900);
-  border-color: #F5F1EA;
+  border-color: #F3F5F8;
 }
 
 .btn-light:hover {
-  background: #F5F1EA;
+  background: #F3F5F8;
   border-color: var(--color-blue-50);
 }
 
 .btn-outline {
-  background: #F5F1EA;
+  background: #F3F5F8;
   color: var(--color-navy-900);
-  border-color: #E2D8C9;
+  border-color: #DDE3EC;
 }
 
 .btn-outline:hover {
@@ -312,7 +320,7 @@ body {
 .btn-ghost-dark {
   background: rgba(245, 241, 234, 0.08);
   border-color: rgba(245, 241, 234, 0.22);
-  color: #F5F1EA;
+  color: #F3F5F8;
 }
 
 .btn-ghost-dark:hover {
@@ -345,7 +353,7 @@ body {
 
 /* ---------- Surfaces ---------- */
 .card {
-  background: #F5F1EA;
+  background: #F3F5F8;
   border: 1px solid var(--color-line);
   border-radius: 16px;
   box-shadow: var(--shadow-soft);
@@ -358,7 +366,7 @@ body {
   padding: 0.36rem 0.7rem;
   border: 1px solid var(--color-line);
   border-radius: 999px;
-  background: #F5F1EA;
+  background: #F3F5F8;
   font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 500;
@@ -486,9 +494,9 @@ body {
 .field {
   width: 100%;
   height: 3.1rem;
-  border: 1px solid #E2D8C9;
+  border: 1px solid #DDE3EC;
   border-radius: 12px;
-  background: #F5F1EA;
+  background: #F3F5F8;
   padding-inline: 0.95rem;
   font-size: 0.9rem;
   color: var(--color-ink);
@@ -500,7 +508,7 @@ body {
 }
 
 .field:hover {
-  border-color: #E2D8C9;
+  border-color: #DDE3EC;
 }
 
 .field:focus {
@@ -1191,7 +1199,7 @@ h4,
    colour-tinted lift so they sit above the page instead of on it. */
 main [class*="rounded-2xl"][class*="border-line"],
 main [class*="rounded-3xl"][class*="border-line"] {
-  background-image: linear-gradient(180deg, #FFFDF8 0%, #F5F1EA 55%, #F7F3EB 100%);
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #F3F5F8 55%, #EEF2F8 100%);
   box-shadow:
     inset 0 1px 0 rgba(245, 241, 234, 0.95),
     inset 0 -1px 0 rgba(17, 17, 17, 0.04),
@@ -1234,12 +1242,12 @@ main [class*="rounded-3xl"][class*="border-line"] {
 }
 
 .btn-gold {
-  background: linear-gradient(180deg, #F5F1EA 0%, #E2D8C9 100%);
-  border-color: #E2D8C9;
+  background: linear-gradient(180deg, #F3F5F8 0%, #DDE3EC 100%);
+  border-color: #DDE3EC;
 }
 
 .btn-gold:hover {
-  background: linear-gradient(180deg, #E2D8C9 0%, #D8CDBC 100%);
+  background: linear-gradient(180deg, #DDE3EC 0%, #DDE3EC 100%);
 }
 
 /* Pills and chips get the same inset highlight at a smaller scale. */
@@ -1364,16 +1372,16 @@ section::after,
 /* Warm page base with two soft colour washes for depth. */
 body {
   background:
-    radial-gradient(1100px 560px at 88% -8%, rgba(207, 59, 15, 0.1) 0%, transparent 62%),
-    radial-gradient(900px 520px at -8% 12%, rgba(17, 17, 17, 0.05) 0%, transparent 58%),
-    #f5f1ea;
+    radial-gradient(1100px 560px at 88% -8%, rgba(226, 71, 6, 0.07) 0%, transparent 62%),
+    radial-gradient(900px 520px at -8% 12%, rgba(30, 122, 110, 0.06) 0%, transparent 58%),
+    #f3f5f8;
 }
 
 /* Label pills sit on a moulded cream plate. */
 .eyebrow {
-  background: linear-gradient(180deg, #fffdf8 0%, #f5f1ea 100%) !important;
-  border-color: #e3d9c9 !important;
-  color: rgba(17, 17, 17, 0.7) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f5f8 100%) !important;
+  border-color: #d8dfe8 !important;
+  color: rgba(17, 17, 17, 0.68) !important;
   box-shadow:
     inset 0 1px 0 #ffffff,
     0 8px 18px -14px rgba(17, 17, 17, 0.4) !important;
@@ -1384,7 +1392,7 @@ body {
 .on-dark .eyebrow {
   background: rgba(245, 241, 234, 0.06) !important;
   border-color: rgba(245, 241, 234, 0.22) !important;
-  color: #f5f1ea !important;
+  color: #F3F5F8 !important;
   box-shadow: none !important;
 }
 
@@ -1398,19 +1406,19 @@ body {
 .btn-primary {
   background: linear-gradient(180deg, #cf3b0f 0%, #a62f0b 100%) !important;
   border-color: #a62f0b !important;
-  color: #fffdf8 !important;
+  color: #FFFFFF !important;
 }
 .btn-primary:hover {
   background: linear-gradient(180deg, #b8340c 0%, #8a2706 100%) !important;
   border-color: #8a2706 !important;
 }
 .btn-outline {
-  background: linear-gradient(180deg, #fffdf8 0%, #f5f1ea 100%) !important;
-  border-color: #e3d9c9 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f5f8 100%) !important;
+  border-color: #d8dfe8 !important;
   color: #111111 !important;
 }
 .btn-outline:hover {
-  background: #fffdf8 !important;
+  background: #FFFFFF !important;
   border-color: #cf3b0f !important;
   color: #9c2b08 !important;
 }
@@ -1418,12 +1426,12 @@ body {
 /* Cards: moulded cream surfaces with a warm ember shadow. */
 main [class*="rounded-2xl"][class*="border-line"],
 main [class*="rounded-3xl"][class*="border-line"] {
-  background-image: linear-gradient(165deg, #fffdf8 0%, #f8f4ec 58%, #f1eadd 100%) !important;
+  background-image: linear-gradient(165deg, #ffffff 0%, #f8fafc 58%, #eef2f8 100%) !important;
   box-shadow:
     inset 0 1px 0 #ffffff,
     0 1px 2px rgba(17, 17, 17, 0.05),
     0 18px 36px -26px rgba(17, 17, 17, 0.38),
-    0 34px 64px -46px rgba(207, 59, 15, 0.35) !important;
+    0 34px 64px -46px rgba(226, 71, 6, 0.3) !important;
   transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s ease,
     border-color 0.3s ease !important;
 }
@@ -1443,10 +1451,37 @@ main [class*="rounded-3xl"][class*="border-line"] {
 /* Icon plates and chips get a shallow bevel. */
 main span[class*="bg-blue-50"][class*="rounded-xl"],
 main span[class*="bg-cloud-100"][class*="rounded-xl"] {
-  background-image: linear-gradient(180deg, #fffdf8 0%, #f7e3d9 100%);
+  background-image: linear-gradient(180deg, #ffffff 0%, #eef2f8 100%);
   box-shadow:
     inset 0 1px 0 #ffffff,
     0 10px 20px -14px rgba(17, 17, 17, 0.45);
+}
+
+/* Vary repeated icon plates across the palette so card grids are not monochrome. */
+main .grid > *:nth-child(5n + 1) span[class*="bg-blue-50"][class*="rounded-xl"],
+main .grid > *:nth-child(5n + 1) span[class*="bg-cloud-100"][class*="rounded-xl"] {
+  background-image: linear-gradient(150deg, #1e7a6e 0%, #11564d 100%) !important;
+  color: #ffffff !important;
+}
+main .grid > *:nth-child(5n + 2) span[class*="bg-blue-50"][class*="rounded-xl"],
+main .grid > *:nth-child(5n + 2) span[class*="bg-cloud-100"][class*="rounded-xl"] {
+  background-image: linear-gradient(150deg, #3d5c8c 0%, #2a4163 100%) !important;
+  color: #ffffff !important;
+}
+main .grid > *:nth-child(5n + 3) span[class*="bg-blue-50"][class*="rounded-xl"],
+main .grid > *:nth-child(5n + 3) span[class*="bg-cloud-100"][class*="rounded-xl"] {
+  background-image: linear-gradient(150deg, #c9892d 0%, #94601a 100%) !important;
+  color: #ffffff !important;
+}
+main .grid > *:nth-child(5n + 4) span[class*="bg-blue-50"][class*="rounded-xl"],
+main .grid > *:nth-child(5n + 4) span[class*="bg-cloud-100"][class*="rounded-xl"] {
+  background-image: linear-gradient(150deg, #7c4a63 0%, #5a3447 100%) !important;
+  color: #ffffff !important;
+}
+main .grid > *:nth-child(5n + 5) span[class*="bg-blue-50"][class*="rounded-xl"],
+main .grid > *:nth-child(5n + 5) span[class*="bg-cloud-100"][class*="rounded-xl"] {
+  background-image: linear-gradient(150deg, #e24706 0%, #a62f0b 100%) !important;
+  color: #ffffff !important;
 }
 .chip {
   box-shadow:

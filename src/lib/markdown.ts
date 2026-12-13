@@ -392,19 +392,6 @@ export function markdownForPath(rawPath: string): string | null {
     ].join("\n");
   }
 
-  if (path === "/case-studies") {
-    return [
-      `# Engagement patterns — ${site.name}`,
-      "> How our engagements are shaped.",
-      "",
-      "We publish engagement shapes rather than unverifiable client logos: retainers, project work, white-label pods and enterprise programmes.",
-      "",
-      `Details: ${site.url}/case-studies`,
-      "",
-      footer(),
-    ].join("\n");
-  }
-
   if (path === "/content-status" || path === "/privacy-policy" || path === "/terms-of-service") {
     return [
       `# ${path === "/content-status" ? "Content status" : path === "/privacy-policy" ? "Privacy policy" : "Terms of service"} — ${site.name}`,

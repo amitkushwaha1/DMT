@@ -47,7 +47,7 @@ export function AnswerConsole() {
   const report = reports[active];
 
   return (
-    <div className="w-full bg-[#F5F1EA] text-ink shadow-[0_50px_100px_-60px_rgba(0,0,0,0.75)] ring-1 ring-white/20">
+    <div className="w-full bg-[#F3F5F8] text-ink shadow-[0_50px_100px_-60px_rgba(0,0,0,0.75)] ring-1 ring-white/20">
       {/* header */}
       <div className="flex items-center justify-between border-b border-line bg-cloud-100 px-5 py-3">
         <div className="flex items-center gap-2.5">

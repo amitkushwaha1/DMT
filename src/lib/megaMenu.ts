@@ -202,9 +202,7 @@ export const megaSections: Record<string, MegaSection> = {
         icon: "star",
       accent: "amber",
         links: [
-          { label: "Case Studies", href: "/case-studies" },
           { label: "Locations", href: "/locations" },
-          { label: "Service Areas", href: "/areas" },
           { label: "Industries", href: "/industries" },
         ],
       },
@@ -216,7 +214,7 @@ export const megaSections: Record<string, MegaSection> = {
       title: "Work described by method, not adjectives",
       body: "Every engagement is documented by what we changed, what moved and what we would do differently.",
       facts: ["Baselines before claims", "Documented reviews"],
-      cta: { label: "See how we work", href: "/case-studies" },
+      cta: { label: "How we work", href: "/about-us" },
     },
   },
 };

@@ -126,6 +126,8 @@ const nextConfig = {
       { source: "/faq", destination: "/contact", permanent: true },
       { source: "/faq/:slug", destination: "/contact", permanent: true },
       { source: "/editorial-policy", destination: "/content-status", permanent: true },
+      { source: "/areas", destination: "/locations", permanent: true },
+      { source: "/case-studies", destination: "/about-us", permanent: true },
       { source: "/locations/:city", destination: "/:city-digital-marketing-agency", permanent: true },
       { source: "/areas/:city", destination: "/:city-digital-marketing-agency", permanent: true },
       { source: "/industries/:slug/:service", destination: "/industries/:slug", permanent: true },
