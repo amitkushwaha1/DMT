@@ -5,6 +5,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
 import { industries } from "@/lib/content";
+import { itemListSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -63,6 +65,12 @@ const focus: Record<string, string[]> = {
 };
 
 export default function IndustriesPage() {
+  const listLd = itemListSchema({
+    name: "Industry marketing playbooks",
+    path: "/industries",
+    items: industries.map((ind) => ({ name: ind.name, path: `/industries/${ind.slug}` })),
+  });
+
   return (
     <>
       <PageHero
@@ -158,6 +166,7 @@ export default function IndustriesPage() {
         secondary={{ label: "How we work", href: "/about-us" }}
       />
       <GetStartedForm />
+      <JsonLd data={listLd} />
     </>
   );
 }

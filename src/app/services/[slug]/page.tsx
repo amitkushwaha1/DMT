@@ -13,6 +13,7 @@ import { services, servicesBySlug } from "@/lib/services";
 import { servicePath } from "@/lib/paths";
 import { CONTENT_UPDATED } from "@/lib/authors";
 import { usDeliveryFaq } from "@/lib/faq";
+import { absoluteUrl } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { share } from "@/lib/metadata";
 
@@ -113,9 +114,10 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     name: service.name,
     serviceType: service.name,
     description: service.short,
-    url: `${site.url}${servicePath(service.slug)}`,
+    url: absoluteUrl(servicePath(service.slug)),
     provider: {
-      "@type": "Organization",
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#organization`,
       name: site.name,
       url: site.url,
     },
@@ -127,13 +129,13 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Services", item: absoluteUrl("/services") },
       {
         "@type": "ListItem",
         position: 3,
         name: service.name,
-        item: `${site.url}${servicePath(service.slug)}`,
+        item: absoluteUrl(servicePath(service.slug)),
       },
     ],
   };

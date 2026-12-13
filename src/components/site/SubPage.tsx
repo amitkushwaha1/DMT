@@ -9,6 +9,8 @@ import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
 import { AiHeroVisual, type HeroScene } from "@/components/site/AiHeroVisual";
+import { JsonLd } from "@/components/site/JsonLd";
+import { faqPageSchema, serviceSchema } from "@/lib/schema";
 
 export type SubPageProps = {
   eyebrow: string;
@@ -28,6 +30,7 @@ export type SubPageProps = {
   image?: { src: string; alt: string; caption?: string };
   heroArt?: { seed: string; type: HeroScene; label?: string; context?: { title?: string; query?: string; items?: string[]; points?: { title: string; detail?: string }[]; stats?: { value: string; label: string }[] }; whiteLabel?: boolean };
   cta?: { title?: string; body?: string; primary?: { label: string; href: string } };
+  path?: string;
   children?: React.ReactNode;
 };
 
@@ -49,8 +52,18 @@ export function SubPage({
   image,
   heroArt,
   cta,
+  path,
   children,
 }: SubPageProps) {
+  const faqLd = faqs && faqs.length ? faqPageSchema(faqs) : null;
+  const serviceLd = path
+    ? serviceSchema({
+        name: typeof title === "string" ? title : eyebrow,
+        description: lead,
+        path,
+      })
+    : null;
+
   return (
     <>
       <PageHero
@@ -246,6 +259,8 @@ export function SubPage({
         secondary={{ label: "All services", href: "/services" }}
       />
       <GetStartedForm />
+      {serviceLd && <JsonLd data={serviceLd} />}
+      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

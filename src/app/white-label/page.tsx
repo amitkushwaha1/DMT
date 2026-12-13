@@ -9,6 +9,8 @@ import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
 import { whiteLabelPoints } from "@/lib/content";
 import { whiteLabelPages } from "@/lib/whiteLabel";
+import { faqPageSchema, itemListSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
 import { usDeliveryFaq } from "@/lib/faq";
 import { whiteLabelPath } from "@/lib/paths";
 import { share } from "@/lib/metadata";
@@ -68,6 +70,17 @@ const faqs = [
 ];
 
 export default function WhiteLabelPage() {
+  const pageFaqs = [...faqs, usDeliveryFaq("white label digital marketing")];
+  const faqLd = faqPageSchema(pageFaqs);
+  const listLd = itemListSchema({
+    name: "White label digital marketing services",
+    path: "/white-label",
+    items: whiteLabelPages.map((page) => ({
+      name: page.name,
+      path: whiteLabelPath(page.slug),
+    })),
+  });
+
   return (
     <>
       <PageHero
@@ -263,7 +276,7 @@ export default function WhiteLabelPage() {
             </p>
           </div>
           <div className="reveal" data-delay="60">
-            <Accordion items={[...faqs, usDeliveryFaq("white label digital marketing")]} />
+            <Accordion items={pageFaqs} />
           </div>
         </div>
       </section>
@@ -275,6 +288,8 @@ export default function WhiteLabelPage() {
         secondary={{ label: "See our capabilities", href: "/services" }}
       />
       <GetStartedForm />
+      <JsonLd data={listLd} />
+      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

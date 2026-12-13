@@ -8,6 +8,8 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
 import { serviceCategories, services } from "@/lib/services";
+import { faqPageSchema, itemListSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
 import { usDeliveryFaq } from "@/lib/faq";
 import { platforms } from "@/lib/content";
 import { servicePath } from "@/lib/paths";
@@ -77,6 +79,14 @@ const serviceFaqs = [
 ];
 
 export default function ServicesPage() {
+  const faqs = [...serviceFaqs, usDeliveryFaq("digital marketing services")];
+  const faqLd = faqPageSchema(faqs);
+  const listLd = itemListSchema({
+    name: "Digital marketing services",
+    path: "/services",
+    items: services.map((service) => ({ name: service.name, path: servicePath(service.slug) })),
+  });
+
   return (
     <>
       <PageHero
@@ -281,7 +291,7 @@ export default function ServicesPage() {
             </p>
           </div>
           <div className="reveal" data-delay="60">
-            <Accordion items={[...serviceFaqs, usDeliveryFaq("digital marketing services")]} />
+            <Accordion items={faqs} />
           </div>
         </div>
       </section>
@@ -292,6 +302,8 @@ export default function ServicesPage() {
         secondary={{ label: "How we work", href: "/about-us" }}
       />
       <GetStartedForm />
+      <JsonLd data={listLd} />
+      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

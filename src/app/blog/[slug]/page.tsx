@@ -7,6 +7,7 @@ import { Icon } from "@/components/Icon";
 
 import { JsonLd } from "@/components/site/JsonLd";
 import { site } from "@/lib/site";
+import { absoluteUrl } from "@/lib/schema";
 import { posts } from "@/lib/content";
 import { share } from "@/lib/metadata";
 
@@ -66,22 +67,43 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": absoluteUrl(`/blog/${post.slug}`),
+    },
     headline: post.title,
     description: post.excerpt,
+    image: [`${site.url}/images/og-cover.png`],
     datePublished: post.date,
-    author: { "@type": "Person", name: post.author },
     dateModified: post.date,
+    inLanguage: "en-US",
+    author: { "@type": "Organization", name: post.author, url: absoluteUrl("/about-us") },
     reviewedBy: { "@type": "Person", name: "Sana Qureshi" },
-    publisher: { "@type": "Organization", name: "Digimark Technologies" },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      logo: {
+        "@type": "ImageObject",
+        url: `${site.url}/brand/digimark-logo.png`,
+        width: 1200,
+        height: 264,
+      },
+    },
   };
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      { "@type": "ListItem", position: 2, name: "Insights", item: `${site.url}/blog` },
-      { "@type": "ListItem", position: 3, name: post.title, item: `${site.url}/blog/${post.slug}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Insights", item: absoluteUrl("/blog") },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: absoluteUrl(`/blog/${post.slug}`),
+      },
     ],
   };
   return (

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Icon } from "@/components/Icon";
 import { site } from "@/lib/site";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -145,6 +147,16 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      <JsonLd
+        data={webPageSchema({
+          type: "ContactPage",
+          name: "Contact Digimark Technologies",
+          description:
+            "Send a project enquiry to Digimark Technologies and get a written next step from a strategist.",
+          path: "/contact",
+        })}
+      />
+      <JsonLd data={breadcrumbSchema([{ name: "Contact", path: "/contact" }])} />
     </>
   );
 }

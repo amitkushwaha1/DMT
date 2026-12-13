@@ -6,6 +6,9 @@ import { SchemaGenerator } from "@/components/site/SchemaGenerator";
 import { Accordion } from "@/components/site/Accordion";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
+import { faqPageSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
+import { site } from "@/lib/site";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -40,6 +43,20 @@ const faqs = [
 ];
 
 export default function SchemaGeneratorPage() {
+  const faqLd = faqPageSchema(faqs);
+  const appLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Schema generator",
+    url: `${site.url}/tools/schema-generator`,
+    description:
+      "Build Organization, LocalBusiness and Service structured data, then copy the JSON-LD into any CMS.",
+    applicationCategory: "SEO tool",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@id": `${site.url}/#organization` },
+  };
+
   return (
     <>
       <PageHero
@@ -121,6 +138,8 @@ export default function SchemaGeneratorPage() {
         primary={{ label: "Request a free review", href: "/contact" }}
         secondary={{ label: "AI visibility audit", href: "/ai-audit" }}
       />
+      <JsonLd data={appLd} />
+      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

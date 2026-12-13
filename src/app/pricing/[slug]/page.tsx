@@ -10,6 +10,7 @@ import { Accordion } from "@/components/site/Accordion";
 import { CtaBand } from "@/components/site/CtaBand";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Icon } from "@/components/Icon";
+import { absoluteUrl, faqPageSchema, priceValue } from "@/lib/schema";
 import { planPages } from "@/lib/planPages";
 import { pricingPath } from "@/lib/paths";
 import { site } from "@/lib/site";
@@ -48,15 +49,46 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
   const cmp = page.comparison;
   const hasValues = cmp?.groups.some((g) => g.rows.some((r) => r.values?.some(Boolean))) ?? false;
 
+  const pageUrl = absoluteUrl(pricingPath(page.slug));
+  const offers = page.plans.flatMap((plan) => {
+    const price = priceValue(plan.price);
+    return price
+      ? [
+          {
+            "@type": "Offer",
+            name: plan.name,
+            price,
+            priceCurrency: "USD",
+            url: pageUrl,
+            availability: "https://schema.org/InStock",
+          },
+        ]
+      : [];
+  });
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: page.metaTitle,
     description: page.metaDescription,
     serviceType: page.metaTitle,
-    provider: { "@type": "ProfessionalService", name: site.name, url: site.url },
-    url: `${site.url}${pricingPath(page.slug)}`,
+    provider: {
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: site.url,
+    },
+    url: pageUrl,
+    ...(offers.length ? { offers } : {}),
   };
+  const faqs = [...(page.faqs ?? []), usDeliveryFaq(page.heroTitle.replace(/ Pricing$/, ""))].map(
+    (f) => ({
+      q: f.q,
+      a:
+        f.a ??
+        "This depends on your setup. Share the details through the contact form and we will confirm the specifics in writing.",
+    }),
+  );
+  const faqLd = faqPageSchema(faqs);
 
   return (
     <>
@@ -334,14 +366,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
               </p>
             </div>
             <div className="reveal" data-delay="60">
-              <Accordion
-                items={[...page.faqs, usDeliveryFaq(page.heroTitle.replace(/ Pricing$/, ""))].map((f) => ({
-                  q: f.q,
-                  a:
-                    f.a ??
-                    "This depends on your setup. Share the details through the contact form and we will confirm the specifics in writing.",
-                }))}
-              />
+              <Accordion items={faqs} />
             </div>
           </div>
         </section>
@@ -355,6 +380,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
       />
 
       <JsonLd data={schema} />
+      {faqLd && <JsonLd data={faqLd} />}
       <GetStartedForm />
     </>
   );

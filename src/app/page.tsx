@@ -213,6 +213,10 @@ export default function HomePage() {
         </div>
       </section>
 
+      <AiPlatformsSection />
+
+      <AeoGeo />
+
       {/* ---------------- WHY ---------------- */}
       <section className="border-y border-line bg-cloud-100 py-16 md:py-24">
         <div className="shell">
@@ -542,10 +546,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <AiPlatformsSection />
-
-      <AeoGeo />
 
       <Recognition />
 

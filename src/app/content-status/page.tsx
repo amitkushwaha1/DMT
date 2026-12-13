@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   title: "Content status",
   description:
     "What is published, what was removed, and which business details are still required before this site can be indexed.",
-  robots: { index: false, follow: false },
   alternates: { canonical: "/content-status" },
 };
 

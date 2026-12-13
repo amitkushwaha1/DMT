@@ -52,6 +52,7 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
     <SubPage
       eyebrow="White label"
       title={`${page.name}: ${page.title}`}
+      path={whiteLabelPath(page.slug)}
       lead={page.lead}
       crumbs={[{ label: "White label", href: "/white-label" }, { label: page.name }]}
       primary={{ label: "Request partner pricing", href: "/contact" }}

@@ -8,7 +8,10 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Accordion } from "@/components/site/Accordion";
 import { ServicePricingCards } from "@/components/site/ServicePricingCards";
 import { Icon } from "@/components/Icon";
+import { JsonLd } from "@/components/site/JsonLd";
 import { addOns, plans, pricingFaqs } from "@/lib/pricing";
+import { faqPageSchema, offerCatalogSchema } from "@/lib/schema";
+import { pricingPath } from "@/lib/paths";
 import { pricingGuarantees, pricingProcess } from "@/lib/pricingDetails";
 import { channelPricing } from "@/lib/channelPricing";
 import { usDeliveryFaq } from "@/lib/faq";
@@ -33,6 +36,19 @@ export const metadata: Metadata = {
 };
 
 export default function PricingPage() {
+  const faqs = [...pricingFaqs, usDeliveryFaq("SEO, PPC and social media")];
+  const faqLd = faqPageSchema(faqs);
+  const catalogLd = offerCatalogSchema({
+    name: "Digimark service pricing",
+    path: "/pricing",
+    services: channelPricing.map((page) => ({
+      name: page.name,
+      description: page.lead,
+      path: pricingPath(page.slug),
+      plans: page.tiers,
+    })),
+  });
+
   return (
     <>
       <PageHero
@@ -233,6 +249,8 @@ export default function PricingPage() {
         secondary={{ label: "See what we do", href: "/services" }}
       />
       <GetStartedForm />
+      <JsonLd data={catalogLd} />
+      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

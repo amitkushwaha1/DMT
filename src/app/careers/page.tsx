@@ -4,6 +4,8 @@ import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
+import { webPageSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -131,6 +133,14 @@ export default function CareersPage() {
         body="Writers, designers and technical SEO consultants who want steady, well-briefed work — tell us what you do."
         primary={{ label: "Introduce yourself", href: "/contact" }}
         secondary={{ label: "About the practice", href: "/about-us" }}
+      />
+      <JsonLd
+        data={webPageSchema({
+          name: "Work with Digimark Technologies",
+          description:
+            "Roles Digimark hires for, how the hiring process runs and how specialists can introduce themselves.",
+          path: "/careers",
+        })}
       />
     </>
   );

@@ -5,6 +5,8 @@ import { Accordion } from "@/components/site/Accordion";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Icon } from "@/components/Icon";
 import { usDeliveryFaq } from "@/lib/faq";
+import { breadcrumbSchema, faqPageSchema, serviceSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -81,6 +83,15 @@ const faqs = [
 ];
 
 export default function AiAuditPage() {
+  const allFaqs = [...faqs, usDeliveryFaq("AI visibility audits")];
+  const faqLd = faqPageSchema(allFaqs);
+  const serviceLd = serviceSchema({
+    name: "AI visibility audit",
+    description:
+      "A fixed-scope audit of how ChatGPT, Gemini, Perplexity and Google AI answers describe your brand, with a prioritised fix list.",
+    path: "/ai-audit",
+  });
+
   return (
     <>
       {/* HERO */}
@@ -323,10 +334,13 @@ export default function AiAuditPage() {
             </p>
           </div>
           <div className="reveal" data-delay="60">
-            <Accordion items={[...faqs, usDeliveryFaq("AI visibility audits")]} />
+            <Accordion items={allFaqs} />
           </div>
         </div>
       </section>
+      <JsonLd data={serviceLd} />
+      <JsonLd data={breadcrumbSchema([{ name: "AI visibility audit", path: "/ai-audit" }])} />
+      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

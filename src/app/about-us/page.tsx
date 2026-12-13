@@ -6,6 +6,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
 import { pods, values } from "@/lib/site";
+import { webPageSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -152,6 +154,15 @@ export default function AboutPage() {
         secondary={{ label: "Read our insights", href: "/blog" }}
       />
       <GetStartedForm />
+      <JsonLd
+        data={webPageSchema({
+          type: "AboutPage",
+          name: "About Digimark Technologies",
+          description:
+            "How Digimark Technologies runs search, AI visibility and performance marketing, and the standards the team is held to.",
+          path: "/about-us",
+        })}
+      />
     </>
   );
 }

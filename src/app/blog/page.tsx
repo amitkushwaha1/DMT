@@ -7,6 +7,9 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Icon, type IconName } from "@/components/Icon";
 import { posts } from "@/lib/content";
+import { absoluteUrl, itemListSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
+import { site } from "@/lib/site";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -88,6 +91,28 @@ const topics: { name: string; icon: IconName; blurb: string }[] = [
 export default function BlogPage() {
   const featured = posts.find((p) => p.featured) ?? posts[0];
   const rest = posts.filter((p) => p.slug !== featured.slug);
+
+  const blogLd = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Digimark Insights",
+    description:
+      "Practical notes on search, AI visibility, content and paid media from the Digimark delivery team.",
+    url: absoluteUrl("/blog"),
+    publisher: { "@id": `${site.url}/#organization` },
+    blogPost: posts.slice(0, 12).map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      url: absoluteUrl(`/blog/${post.slug}`),
+      datePublished: post.date,
+      author: { "@type": "Organization", name: site.name },
+    })),
+  };
+  const listLd = itemListSchema({
+    name: "Digimark insights",
+    path: "/blog",
+    items: posts.map((post) => ({ name: post.title, path: `/blog/${post.slug}` })),
+  });
 
   const countFor = (name: string) => posts.filter((p) => p.category === name).length;
   const firstFor = (name: string) => posts.find((p) => p.category === name);
@@ -314,6 +339,8 @@ export default function BlogPage() {
         secondary={{ label: "See our services", href: "/services" }}
       />
       <GetStartedForm />
+      <JsonLd data={blogLd} />
+      <JsonLd data={listLd} />
     </>
   );
 }

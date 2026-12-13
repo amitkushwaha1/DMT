@@ -10,6 +10,8 @@ import { areaPages } from "@/lib/areas";
 import { locationPath } from "@/lib/paths";
 import { usDeliveryFaq } from "@/lib/faq";
 import { site } from "@/lib/site";
+import { faqPageSchema, itemListSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -50,6 +52,17 @@ const coverageFaqs = [
 ];
 
 export default function LocationsPage() {
+  const faqs = [...coverageFaqs, usDeliveryFaq("local digital marketing")];
+  const faqLd = faqPageSchema(faqs);
+  const listLd = itemListSchema({
+    name: "Digital marketing locations and service areas",
+    path: "/locations",
+    items: areaPages.map((area) => ({
+      name: `${area.city}, ${area.region}`,
+      path: locationPath(area.slug),
+    })),
+  });
+
   return (
     <>
       <PageHero
@@ -192,7 +205,7 @@ export default function LocationsPage() {
               and we will confirm whether we can staff it properly.
             </p>
           </div>
-          <Accordion items={[...coverageFaqs, usDeliveryFaq("local digital marketing")]} />
+          <Accordion items={faqs} />
         </div>
       </section>
 
@@ -203,6 +216,8 @@ export default function LocationsPage() {
         secondary={{ label: "See our services", href: "/services" }}
       />
       <GetStartedForm />
+      <JsonLd data={listLd} />
+      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

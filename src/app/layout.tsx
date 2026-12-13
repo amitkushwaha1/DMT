@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ChatWidgetLoader } from "@/components/site/ChatWidgetLoader";
-import { PREVIEW_MODE } from "@/lib/preview";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -48,7 +47,17 @@ export const metadata: Metadata = {
     description: site.description,
     images: ["/images/og-cover.png"],
   },
-  robots: { index: !PREVIEW_MODE, follow: !PREVIEW_MODE },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   verification: {
     google: "VWscuvI5wkJvy9PtvAyfghezbU4t3Tr_HOdp1tFVHq8",
   },
@@ -68,13 +77,24 @@ const orgSchema = {
   // External profiles that confirm this entity. Add real social/directory URLs
   // to site.profiles; until then, omit sameAs rather than point at ourselves.
   ...(site.profiles.length ? { sameAs: site.profiles } : {}),
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "sales",
-    email: site.email,
-    telephone: site.phoneIN.replace(/[^\d+]/g, ""),
-    availableLanguage: ["en"],
-  },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: site.email,
+      telephone: site.phoneIN.replace(/[^\d+]/g, ""),
+      areaServed: "IN",
+      availableLanguage: ["en", "hi"],
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: site.email,
+      telephone: site.phoneUS.replace(/[^\d+]/g, ""),
+      areaServed: "US",
+      availableLanguage: ["en"],
+    },
+  ],
   logo: {
     "@type": "ImageObject",
     url: `${site.url}/brand/digimark-logo.png`,
@@ -82,6 +102,7 @@ const orgSchema = {
     height: 264,
   },
   image: `${site.url}/images/og-cover.png`,
+  slogan: site.tagline,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.line1,
@@ -107,6 +128,7 @@ const websiteSchema = {
   "@id": `${site.url}/#website`,
   url: site.url,
   name: site.name,
+  inLanguage: "en-US",
   publisher: { "@id": `${site.url}/#organization` },
 };
 

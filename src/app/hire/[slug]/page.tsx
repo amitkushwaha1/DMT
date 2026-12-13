@@ -39,6 +39,7 @@ export default async function HirePage({ params }: { params: Promise<Params> }) 
     <SubPage
       eyebrow={page.eyebrow}
       title={`${page.name}: ${page.title}`}
+      path={hirePath(page.slug)}
       lead={page.lead}
       crumbs={[{ label: "Hire", href: "/hire-seo-expert" }, { label: page.name }]}
       meta={page.meta}
