@@ -31,9 +31,6 @@ export const site = {
   whatsapp: "",
   address: postalAddress,
   addressLine: `${postalAddress.line1}, ${postalAddress.city}, ${postalAddress.region} ${postalAddress.postalCode}`,
-  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${postalAddress.line1}, ${postalAddress.city}, ${postalAddress.region} ${postalAddress.postalCode}`,
-  )}`,
   hours: "",
   founded: 0,
 

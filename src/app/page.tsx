@@ -103,9 +103,9 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-cloud-50">
         <div className="shell relative grid items-center gap-12 pb-14 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-20 lg:pt-16">
           <div className="reveal">
-            <p className="text-[0.78rem] font-medium text-muted">
+            <Eyebrow icon="sparkles" className="eyebrow-solid">
               AI search, SEO and paid media
-            </p>
+            </Eyebrow>
 
             <h1 className="font-hero mt-4 max-w-[660px] text-[2.1rem] font-semibold leading-[1.12] tracking-[-0.025em] text-navy-900 sm:text-[2.25rem] lg:text-[2.5rem]">
               AEO, GEO, SEO &amp;

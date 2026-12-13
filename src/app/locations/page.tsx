@@ -117,15 +117,10 @@ export default function LocationsPage() {
               Head office in Sheridan, Wyoming. Delivery is remote-first, scheduled around your
               day.
             </p>
-            <a
-              href={site.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-[0.85rem] font-medium text-blue-600 underline-offset-2 hover:underline"
-            >
+            <span className="mt-4 inline-flex items-center gap-2 text-[0.85rem] font-medium text-blue-600">
               <Icon name="pin" size={14} />
               {site.addressLine}
-            </a>
+            </span>
           </div>
 
           <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
