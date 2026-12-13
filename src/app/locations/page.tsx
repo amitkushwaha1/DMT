@@ -9,6 +9,7 @@ import { Icon } from "@/components/Icon";
 import { areaPages } from "@/lib/areas";
 import { locationPath } from "@/lib/paths";
 import { usDeliveryFaq } from "@/lib/faq";
+import { site } from "@/lib/site";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ const regions = [
 const coverageFaqs = [
   {
     q: "Do you have offices in these countries?",
-    a: "Not yet. Delivery is remote-first, with communication over email and shared documents in your working hours, and office addresses will be published when they are confirmed. You can reach us directly by email or phone in the meantime.",
+    a: "Our head office is at 30 N Gould St, Sheridan, Wyoming 82801, USA. Day-to-day delivery is remote-first, with communication over email and shared documents in your working hours, and the senior team overlaps with your time zone. You can reach us directly by email or phone.",
   },
   {
     q: "Why are city pages limited?",
@@ -113,9 +114,18 @@ export default function LocationsPage() {
             <Eyebrow>Regions</Eyebrow>
             <h2 className="h2 mt-4 text-ink">Six regions, one delivery standard</h2>
             <p className="lead mt-3">
-              Remote delivery, scheduled around your day. No office claims until an address is
-              verified.
+              Head office in Sheridan, Wyoming. Delivery is remote-first, scheduled around your
+              day.
             </p>
+            <a
+              href={site.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex items-center gap-2 text-[0.85rem] font-medium text-blue-600 underline-offset-2 hover:underline"
+            >
+              <Icon name="pin" size={14} />
+              {site.addressLine}
+            </a>
           </div>
 
           <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

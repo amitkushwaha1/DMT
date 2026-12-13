@@ -6,6 +6,14 @@ const deploymentUrl =
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ??
   "https://www.digimarktechnologies.com";
 
+const postalAddress = {
+  line1: "30 N Gould St",
+  city: "Sheridan",
+  region: "WY",
+  postalCode: "82801",
+  country: "US",
+};
+
 export const site = {
   name: "Digimark Technologies",
   legalName: "Digimark Technologies",
@@ -21,7 +29,11 @@ export const site = {
   phoneUS: "+1 (202) 101 2930",
   phoneUK: "",
   whatsapp: "",
-  address: { line1: "", line2: "", country: "" },
+  address: postalAddress,
+  addressLine: `${postalAddress.line1}, ${postalAddress.city}, ${postalAddress.region} ${postalAddress.postalCode}`,
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${postalAddress.line1}, ${postalAddress.city}, ${postalAddress.region} ${postalAddress.postalCode}`,
+  )}`,
   hours: "",
   founded: 0,
 

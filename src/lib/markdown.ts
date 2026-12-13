@@ -12,6 +12,7 @@ const contact = {
   email: site.email,
   phoneUS: site.phoneUS,
   phoneIN: site.phoneIN,
+  address: site.addressLine,
   contactUrl: `${site.url}/contact`,
 };
 
@@ -21,6 +22,7 @@ function footer() {
     `- Email: ${contact.email}`,
     `- US phone: ${contact.phoneUS}`,
     `- India phone: ${contact.phoneIN}`,
+    `- Office: ${contact.address}`,
     `- Contact form: ${contact.contactUrl}`,
     "",
     `Canonical site: ${site.url}`,
@@ -386,6 +388,7 @@ export function markdownForPath(rawPath: string): string | null {
       `- Email: ${site.email}`,
       `- US phone: ${site.phoneUS}`,
       `- India phone: ${site.phoneIN}`,
+      `- Office: ${site.addressLine}`,
       `- Form: ${site.url}/contact`,
       "",
       "Your brief should cover the market, current visibility, priorities and what success looks like.",

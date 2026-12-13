@@ -89,6 +89,7 @@ function runTool(name: string) {
         email: site.email,
         phoneUS: site.phoneUS,
         phoneIN: site.phoneIN,
+        address: site.addressLine,
         services: services.length,
         markets: areaPages.length,
         contactUrl: `${site.url}/contact`,

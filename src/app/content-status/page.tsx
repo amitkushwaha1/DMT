@@ -19,7 +19,7 @@ const removed = [
   "Case studies, client results and average-lift statistics",
   "Team names, bios, credentials and author personas",
   "Awards, certifications and partner badges",
-  "Office address, phone numbers, WhatsApp, email and map",
+  "Unverified office claims and map embeds",
   "Social profiles, company history claims and newsroom items",
   "City/area landing pages with unverified local claims",
   "Industry × solution template pages",

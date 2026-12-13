@@ -61,6 +61,15 @@ export function Footer() {
                 <Icon name="phone" size={13} className="text-[#CF3B0F]" />
                 {site.phoneIN}
               </a>
+              <a
+                href={site.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-start gap-2 transition-colors hover:text-white"
+              >
+                <Icon name="pin" size={13} className="mt-0.5 shrink-0 text-[#CF3B0F]" />
+                <span>{site.addressLine}</span>
+              </a>
             </div>
 
             <div className="mt-5 rounded-lg border border-white/12 bg-white/[0.06] p-4">

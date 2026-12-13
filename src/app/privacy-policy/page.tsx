@@ -22,7 +22,7 @@ const sections = [
     id: "who-we-are",
     title: "1. Who we are",
     body: [
-      `${site.legalName} ("Digimark", "we", "us") is a search and growth agency registered in India. You can reach us at ${site.email} or ${site.phoneIN}.`,
+      `${site.legalName} ("Digimark", "we", "us") is a search and growth agency registered in India, with a US office at ${site.addressLine}. You can reach us at ${site.email} or ${site.phoneIN}.`,
       "For any question about this policy or your personal data, contact us by email or through the contact form. We aim to respond to privacy requests within 30 days.",
     ],
   },

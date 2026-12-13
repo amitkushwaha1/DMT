@@ -68,6 +68,23 @@ export default function ContactPage() {
                   </span>
                 </span>
               </a>
+              <a
+                href={site.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-start gap-3 rounded-xl border border-line bg-cloud-50 p-3 transition-colors hover:border-blue-300"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                  <Icon name="pin" size={15} />
+                </span>
+                <span>
+                  <span className="block text-[0.72rem] text-muted">Office</span>
+                  <span className="block text-[0.86rem] font-medium text-navy-900">
+                    {site.address.line1}, {site.address.city}, {site.address.region}{" "}
+                    {site.address.postalCode}
+                  </span>
+                </span>
+              </a>
             </div>
             <p className="mt-3 text-[0.78rem] leading-relaxed text-muted">
               The enquiry form is monitored and we reply within one business day.

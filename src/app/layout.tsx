@@ -84,8 +84,11 @@ const orgSchema = {
   image: `${site.url}/images/og-cover.png`,
   address: {
     "@type": "PostalAddress",
-    addressCountry: "US",
-    addressRegion: "United States",
+    streetAddress: site.address.line1,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
   },
   areaServed: ["IN", "US", "GB", "AE"],
   knowsAbout: [
