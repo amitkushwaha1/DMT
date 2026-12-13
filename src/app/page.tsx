@@ -285,11 +285,9 @@ export default function HomePage() {
                   className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors group-hover:text-white ${
                     [
                       "bg-[#E24706]/12 text-[#B8340C] group-hover:bg-[#E24706]",
-                      "bg-[#1E7A6E]/12 text-[#1E7A6E] group-hover:bg-[#1E7A6E]",
-                      "bg-[#3D5C8C]/12 text-[#3D5C8C] group-hover:bg-[#3D5C8C]",
-                      "bg-[#C9892D]/14 text-[#94601A] group-hover:bg-[#C9892D]",
-                      "bg-[#7C4A63]/12 text-[#7C4A63] group-hover:bg-[#7C4A63]",
-                    ][i % 5]
+                      "bg-[#9C2B08]/10 text-[#9C2B08] group-hover:bg-[#9C2B08]",
+                      "bg-[#111111]/8 text-[#111111] group-hover:bg-[#111111]",
+                    ][i % 3]
                   }`}
                 >
                   <Icon name={s.icon as never} size={19} />

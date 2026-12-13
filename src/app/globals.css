@@ -65,13 +65,13 @@
   --color-blue-100: #dde5f0;
   --color-blue-50: #eef2f8;
 
-  --color-gold-600: #94601a;
-  --color-gold-500: #c9892d;
-  --color-gold-400: #c9892d;
-  --color-gold-100: #f7ead6;
+  --color-gold-600: #b8340c;
+  --color-gold-500: #e24706;
+  --color-gold-400: #de6a43;
+  --color-gold-100: #fbede8;
 
-  --color-violet-500: #7c4a63;
-  --color-violet-100: #efe6ec;
+  --color-violet-500: #9c2b08;
+  --color-violet-100: #f7e6e0;
 
   --color-steel-400: #d8dfe8;
   --color-steel-300: #dde3ec;
@@ -86,12 +86,9 @@
   --color-ink: #111111;
   --color-muted: rgba(17, 17, 17, 0.64);
 
-  /* Secondary accents used to vary icon plates and small details. */
-  --accent-teal: #1e7a6e;
-  --accent-indigo: #3d5c8c;
-  --accent-amber: #c9892d;
-  --accent-plum: #7c4a63;
+  /* Related accent shades: one orange family, no second hue. */
   --accent-ember: #e24706;
+  --accent-ember-deep: #9c2b08;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial,
     sans-serif;
@@ -1457,32 +1454,18 @@ main span[class*="bg-cloud-100"][class*="rounded-xl"] {
     0 10px 20px -14px rgba(17, 17, 17, 0.45);
 }
 
-/* Vary repeated icon plates across the palette so card grids are not monochrome. */
-main .grid > *:nth-child(5n + 1) span[class*="bg-blue-50"][class*="rounded-xl"],
-main .grid > *:nth-child(5n + 1) span[class*="bg-cloud-100"][class*="rounded-xl"] {
-  background-image: linear-gradient(150deg, #1e7a6e 0%, #11564d 100%) !important;
-  color: #ffffff !important;
-}
-main .grid > *:nth-child(5n + 2) span[class*="bg-blue-50"][class*="rounded-xl"],
-main .grid > *:nth-child(5n + 2) span[class*="bg-cloud-100"][class*="rounded-xl"] {
-  background-image: linear-gradient(150deg, #3d5c8c 0%, #2a4163 100%) !important;
-  color: #ffffff !important;
-}
-main .grid > *:nth-child(5n + 3) span[class*="bg-blue-50"][class*="rounded-xl"],
-main .grid > *:nth-child(5n + 3) span[class*="bg-cloud-100"][class*="rounded-xl"] {
-  background-image: linear-gradient(150deg, #c9892d 0%, #94601a 100%) !important;
-  color: #ffffff !important;
-}
-main .grid > *:nth-child(5n + 4) span[class*="bg-blue-50"][class*="rounded-xl"],
-main .grid > *:nth-child(5n + 4) span[class*="bg-cloud-100"][class*="rounded-xl"] {
-  background-image: linear-gradient(150deg, #7c4a63 0%, #5a3447 100%) !important;
-  color: #ffffff !important;
-}
-main .grid > *:nth-child(5n + 5) span[class*="bg-blue-50"][class*="rounded-xl"],
-main .grid > *:nth-child(5n + 5) span[class*="bg-cloud-100"][class*="rounded-xl"] {
+/* Icon plates alternate between two shades of the brand orange. */
+main .grid > *:nth-child(2n + 1) span[class*="bg-blue-50"][class*="rounded-xl"],
+main .grid > *:nth-child(2n + 1) span[class*="bg-cloud-100"][class*="rounded-xl"] {
   background-image: linear-gradient(150deg, #e24706 0%, #a62f0b 100%) !important;
   color: #ffffff !important;
 }
+main .grid > *:nth-child(2n) span[class*="bg-blue-50"][class*="rounded-xl"],
+main .grid > *:nth-child(2n) span[class*="bg-cloud-100"][class*="rounded-xl"] {
+  background-image: linear-gradient(150deg, #9c2b08 0%, #6b1d05 100%) !important;
+  color: #ffffff !important;
+}
+
 .chip {
   box-shadow:
     inset 0 1px 0 #ffffff,

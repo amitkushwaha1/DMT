@@ -17,11 +17,8 @@ const icons: Record<string, IconName> = {
  * from the pages they link to.
  */
 const tones = [
-  { from: "#1e7a6e", to: "#11564d" },
-  { from: "#3d5c8c", to: "#2a4163" },
-  { from: "#c9892d", to: "#94601a" },
-  { from: "#7c4a63", to: "#5a3447" },
   { from: "#e24706", to: "#a62f0b" },
+  { from: "#9c2b08", to: "#6b1d05" },
 ];
 
 export function ServicePricingCards() {
