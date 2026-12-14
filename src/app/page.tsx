@@ -18,6 +18,9 @@ import { usOfficeFaq } from "@/lib/faq";
 
 import { services } from "@/lib/services";
 import { servicePath } from "@/lib/paths";
+import { itemListSchema, webPageSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
+import { site } from "@/lib/site";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -97,6 +100,44 @@ const reasons = [
 ];
 
 export default function HomePage() {
+  const homeLd = webPageSchema({
+    name: "Digimark Technologies — digital marketing agency",
+    description: site.description,
+    path: "/",
+  });
+  const servicesLd = itemListSchema({
+    name: "Digital marketing services",
+    path: "/services",
+    items: services.map((service) => ({ name: service.name, path: servicePath(service.slug) })),
+  });
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Digital marketing services",
+    serviceType: "Digital marketing",
+    description: site.description,
+    url: `${site.url}/services/`,
+    provider: {
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: site.url,
+    },
+    areaServed: ["United States", "India", "United Kingdom", "United Arab Emirates", "Canada"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Digital marketing services",
+      itemListElement: services.slice(0, 15).map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.name,
+          url: `${site.url}${servicePath(service.slug)}/`,
+        },
+      })),
+    },
+  };
+
   return (
     <>
       {/* ---------------- HERO ---------------- */}
@@ -569,6 +610,9 @@ export default function HomePage() {
       {/* ---------------- GET STARTED ---------------- */}
       <GetStartedForm />
 
+      <JsonLd data={homeLd} />
+      <JsonLd data={servicesLd} />
+      <JsonLd data={serviceLd} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
