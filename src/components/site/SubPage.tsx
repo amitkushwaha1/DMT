@@ -113,7 +113,7 @@ export function SubPage({
           <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div className="reveal">
               <Eyebrow>Overview</Eyebrow>
-              <h2 className="h2 mt-4 text-navy-900">What this actually involves</h2>
+              <h2 className="h2 mt-4 text-navy-900">What the engagement covers</h2>
             </div>
             <div className="reveal prose-dg max-w-none" data-delay="60">
               {intro.map((p) => (

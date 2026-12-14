@@ -181,7 +181,7 @@ export default function PricingPage() {
         <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <Eyebrow>The terms</Eyebrow>
-            <h2 className="h2 mt-4 text-ink">What you can hold us to</h2>
+            <h2 className="h2 mt-4 text-ink">Our written commitments</h2>
             <div className="mt-7 space-y-3">
               {pricingGuarantees.map((g) => (
                 <div key={g.title} className="flex gap-4 rounded-2xl border border-line bg-white p-5">

@@ -90,7 +90,7 @@ export default function SchemaGeneratorPage() {
         <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <Eyebrow>Why it matters</Eyebrow>
-            <h2 className="h2 mt-4 text-navy-900">The machine-readable version of your story</h2>
+            <h2 className="h2 mt-4 text-navy-900">Structured data, written for search engines</h2>
             <p className="lead mt-4">
               Schema does not rank a page by itself. It stops engines and assistants guessing — and
               guessing is where brands get described incorrectly.

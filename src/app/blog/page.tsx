@@ -243,7 +243,7 @@ export default function BlogPage() {
         <div className="reveal flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
             <Eyebrow>Latest articles</Eyebrow>
-            <h2 className="h2 mt-4 text-navy-900">Read the work, not the press release</h2>
+            <h2 className="h2 mt-4 text-navy-900">Read the analysis, not the press release</h2>
           </div>
           <p className="max-w-[380px] text-[0.88rem] leading-relaxed text-muted">
             Long enough to be useful, short enough to finish. Each piece ends with the decision it

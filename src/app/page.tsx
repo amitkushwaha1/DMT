@@ -264,14 +264,14 @@ export default function HomePage() {
           <div className="reveal mx-auto max-w-3xl text-center">
             <Eyebrow>Why Digimark</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">
-              One team for search, AI answers and{" "}
+              One senior team across search, AI, content and{" "}
               <span className="text-blue-600">
-                revenue
+                paid media
               </span>
             </h2>
             <p className="lead mx-auto mt-4 max-w-2xl">
-              Most agencies optimise one surface and report on it. We plan the whole journey — the
-              search result, the answer, the landing page and the pipeline behind it.
+              Full-service does not mean generalist. One senior team plans the whole journey — the
+              search result, the AI answer, the landing page and the pipeline behind it.
             </p>
           </div>
 
@@ -304,11 +304,11 @@ export default function HomePage() {
               eyebrow="What we do"
               title={
                 <>
-                  Every service you need,
+                  Full-service digital marketing,
                   <br className="hidden md:block" /> under one roof
                 </>
               }
-              lead="One growth engine, twelve connected services — search, AI answers, content, paid media and web. Pick one, or let us build the whole programme."
+              lead="Fifteen connected services across search, AI answers, content, paid media and web. Pick one, or let us run the whole programme."
             />
             <Link href="/services" className="link-arrow shrink-0">
               All services
@@ -406,7 +406,9 @@ export default function HomePage() {
         <div className="shell">
           <div className="reveal mx-auto max-w-2xl text-center">
             <Eyebrow>How we work</Eyebrow>
-            <h2 className="h2 mt-4 text-navy-900">A growth loop, not a launch</h2>
+            <h2 className="h2 mt-4 text-navy-900">
+              A structured delivery process, reviewed every 30 days
+            </h2>
             <p className="lead mt-4">
               Six stages, a named owner and a review every thirty days. The programme gets sharper
               each quarter instead of bloating.
@@ -494,7 +496,7 @@ export default function HomePage() {
           <div className="reveal">
             <Eyebrow>USA coverage</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">
-              A US digital marketing team that works on your clock
+              A US digital marketing team built around your markets
             </h2>
             <p className="lead mt-4">
               One team, US working hours and reporting built around the markets you actually sell in —

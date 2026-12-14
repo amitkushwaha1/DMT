@@ -29,8 +29,8 @@ export default function AboutPage() {
         eyebrow="About Digimark"
         title={
           <>
-            About Digimark Technologies: a digital marketing practice built on evidence, not{" "}
-            <span className="text-blue-500">assertion.</span>
+            About Digimark Technologies: a full-service digital marketing company built on
+            evidence, not <span className="text-blue-500">assertion.</span>
           </>
         }
         lead="We are an independent digital marketing practice. We publish how we work, what we charge and how we research — and we do not publish client claims, team bios or awards until they can be verified."
@@ -46,7 +46,7 @@ export default function AboutPage() {
         <div className="shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="reveal">
             <Eyebrow>The approach</Eyebrow>
-            <h2 className="h2 mt-4 text-ink">Discipline over showmanship</h2>
+            <h2 className="h2 mt-4 text-ink">Professional delivery, evidence at every step</h2>
           </div>
           <div className="prose-dg reveal max-w-none" data-delay="60">
             <p>

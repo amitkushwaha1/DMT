@@ -172,7 +172,7 @@ export default function AiAuditPage() {
       <section className="shell py-16 md:py-20">
         <div className="reveal max-w-2xl">
           <Eyebrow>What you get</Eyebrow>
-          <h2 className="h2 mt-4 text-navy-900">A diagnosis, not a dashboard</h2>
+          <h2 className="h2 mt-4 text-navy-900">A clear visibility diagnosis, not another dashboard</h2>
           <p className="lead mt-4">
             Most AI-visibility tools give you a score. Scores do not tell you what to publish on
             Monday. This does.
