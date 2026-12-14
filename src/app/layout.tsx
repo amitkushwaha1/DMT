@@ -70,6 +70,9 @@ const orgSchema = {
   "@id": `${site.url}/#organization`,
   name: site.name,
   legalName: site.legalName,
+  alternateName: ["Digimark", "Digimark Technologies Agency"],
+  disambiguatingDescription:
+    "Digimark Technologies is a US digital marketing agency at digimarktechnologies.com, headquartered in Sheridan, Wyoming. It is not affiliated with Digimark Tech Solutions (India), DigiMark Technologies Ltd (Bangladesh), Digimark (Italy) or Digimarc Corporation.",
   url: site.url,
   description: site.description,
   email: site.email,
@@ -128,6 +131,7 @@ const websiteSchema = {
   "@id": `${site.url}/#website`,
   url: site.url,
   name: site.name,
+  alternateName: ["Digimark", "Digimark Technologies Agency"],
   inLanguage: "en-US",
   publisher: { "@id": `${site.url}/#organization` },
 };

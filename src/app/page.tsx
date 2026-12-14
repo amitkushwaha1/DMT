@@ -22,10 +22,10 @@ import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Digital Marketing Agency in USA | SEO, PPC & Web Design - Digimark",
+    absolute: "Digimark Technologies | SEO, AI Search & Digital Marketing Agency USA",
   },
   description:
-    "Digimark is a digital marketing agency in the USA delivering SEO, PPC, web design and AI search (GEO & AEO) that turns visibility into qualified pipeline.",
+    "Digimark Technologies is a US digital marketing agency in Sheridan, Wyoming, delivering SEO, AI search visibility (GEO & AEO), PPC and web design that turns visibility into qualified pipeline.",
   alternates: { canonical: "/" },
   ...share({
     title: "Digital Marketing Agency in USA | SEO, PPC & Web Design - Digimark",

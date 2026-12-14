@@ -147,6 +147,27 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="border-y border-line bg-cloud-100 py-12 md:py-16">
+        <div className="shell grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-12">
+          <div>
+            <Eyebrow>Name clarification</Eyebrow>
+            <h2 className="h2 mt-3 text-navy-900">The right Digimark Technologies</h2>
+          </div>
+          <div>
+            <p className="text-[0.9rem] leading-relaxed text-muted">
+              Several unrelated companies use a similar name. Digimark Technologies is the US
+              digital marketing agency at digimarktechnologies.com, based in Sheridan, Wyoming, and
+              is not affiliated with Digimark Tech Solutions (India), DigiMark Technologies Ltd
+              (Bangladesh), Digimark (Italy) or Digimarc Corporation.
+            </p>
+            <Link href="/digimark-technologies" className="link-arrow mt-4">
+              Confirm our company details
+              <Icon name="arrow-right" size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <CtaBand
         title="Want to see whether we are a fit?"
         body="Tell us the target and the constraint. We will tell you honestly what we would do, what it takes, and whether we are the right team for it."

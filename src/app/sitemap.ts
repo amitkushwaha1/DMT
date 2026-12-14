@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/signal-ai-system", priority: 0.8, changeFrequency: "monthly" },
     { path: "/white-label", priority: 0.8, changeFrequency: "monthly" },
     { path: "/about-us", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/digimark-technologies", priority: 0.9, changeFrequency: "monthly" },
     { path: "/industries", priority: 0.7, changeFrequency: "monthly" },
     { path: "/locations", priority: 0.8, changeFrequency: "monthly" },
     { path: "/tools/schema-generator", priority: 0.7, changeFrequency: "monthly" },
