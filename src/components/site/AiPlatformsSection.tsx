@@ -1,7 +1,9 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
 import { Sparkles } from "@/components/site/Sparkles";
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { platformLogos } from "@/lib/platform-logos";
 
 const features = [
   { label: "AI Content Optimization", icon: "pen" as const },
@@ -10,14 +12,14 @@ const features = [
   { label: "LLM Visibility Optimization", icon: "sparkles" as const },
 ];
 
-const trackedPlatforms = [
-  "ChatGPT",
-  "Gemini",
-  "Perplexity",
-  "Claude",
-  "DeepSeek",
-  "Grok",
-  "Microsoft Copilot",
+const platforms = [
+  { name: "ChatGPT", logo: platformLogos.chatgpt, note: "Brand mentions, cited sources and shortlist position" },
+  { name: "Gemini", logo: platformLogos.gemini, note: "Presence in AI Overviews and Gemini answers" },
+  { name: "Perplexity", logo: platformLogos.perplexity, note: "Citations and source prominence" },
+  { name: "Claude", logo: platformLogos.claude, note: "Mentions in research-style answers" },
+  { name: "DeepSeek", logo: platformLogos.deepseek, note: "Visibility across DeepSeek responses" },
+  { name: "Grok", logo: platformLogos.grok, note: "Mentions in Grok's live answers" },
+  { name: "Microsoft Copilot", logo: platformLogos.copilot, note: "Presence in Copilot search results" },
 ];
 
 const steps = [
@@ -97,98 +99,71 @@ export function AiPlatformsSection() {
           </Link>
         </div>
 
-        {/* right: answer pipeline visual */}
+        {/* right: platform visibility card */}
         <div className="reveal relative" data-delay="80">
           <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-3 shadow-[0_30px_70px_-45px_rgba(17, 17, 17,0.45)]">
-            <div className="relative overflow-hidden rounded-2xl bg-navy-900 p-5 text-white sm:p-6">
-              <div
-                className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(226,71,6,0.32),transparent_68%)] blur-2xl"
+            <div
+              className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(207, 59, 15,0.14),transparent_70%)] blur-2xl"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -bottom-14 -left-10 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(207, 59, 15,0.12),transparent_70%)] blur-2xl"
+              aria-hidden="true"
+            />
+
+            <div className="relative overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)] p-4 ring-1 ring-line sm:p-5">
+              <span
+                className="absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#E24706_0%,#B8340C_55%,transparent_100%)]"
                 aria-hidden="true"
               />
-              <div className="relative flex items-center justify-between gap-3">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <p className="font-mono text-[0.54rem] uppercase tracking-[0.16em] text-[#DE6A43]">
-                    Answer snapshot
+                  <p className="font-mono text-[0.54rem] uppercase tracking-[0.16em] text-[#B8340C]">
+                    AI answer visibility
                   </p>
-                  <p className="mt-1 text-[0.95rem] font-semibold">How an AI answer gets built</p>
+                  <h3 className="mt-1.5 text-[1rem] font-semibold text-navy-900">
+                    AI platforms we optimise for
+                  </h3>
+                  <p className="mt-1.5 max-w-[20rem] text-[0.76rem] leading-relaxed text-muted">
+                    We monitor how your brand appears in the answer engines buyers actually use —
+                    share of voice, cited sources and prompt-level mentions, reviewed every month.
+                  </p>
                 </div>
-                <span className="shrink-0 rounded-full border border-white/20 bg-white/[0.06] px-2.5 py-1 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-[#DDE3EC]">
-                  Illustrative
+                <span className="shrink-0 self-start rounded-full bg-[#111111] px-2.5 py-1 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-white">
+                  7 engines tracked
                 </span>
               </div>
 
-              {/* buyer prompt */}
-              <div className="relative mt-5 flex items-start gap-2.5">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#CF3B0F] text-white">
-                  <Icon name="search" size={13} />
-                </span>
-                <div className="rounded-2xl rounded-tl-sm bg-white/[0.08] px-3.5 py-2.5 text-[0.76rem] leading-relaxed text-[#F3F5F8] ring-1 ring-white/10">
-                  &ldquo;Which US agency can run technical SEO and AI search together?&rdquo;
-                </div>
-              </div>
-
-              {/* retrieved signals */}
-              <div className="relative mt-4 grid gap-2 sm:grid-cols-3">
-                {[
-                  { icon: "code" as const, title: "Your pages", note: "Clear services, pricing and schema" },
-                  { icon: "link" as const, title: "Citations", note: "Editorial mentions and reviews" },
-                  { icon: "building" as const, title: "Entity data", note: "Same name, address and phone" },
-                ].map((s) => (
-                  <div key={s.title} className="rounded-xl border border-white/10 bg-white/[0.05] p-3">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#CF3B0F]/20 text-[#DE6A43]">
-                      <Icon name={s.icon} size={12} />
+              <ul className="mt-4 divide-y divide-line">
+                {platforms.map((p, i) => (
+                  <li key={p.name} className="group flex items-center gap-3 py-2.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white shadow-[0_6px_14px_-10px_rgba(17,17,17,0.55)] transition-colors group-hover:border-[#E3B7A7]">
+                      <Image
+                        src={p.logo}
+                        alt=""
+                        width={20}
+                        height={20}
+                        unoptimized
+                        className="h-[18px] w-[18px] object-contain mix-blend-multiply"
+                      />
                     </span>
-                    <p className="mt-2 text-[0.72rem] font-semibold text-white">{s.title}</p>
-                    <p className="mt-0.5 text-[0.64rem] leading-snug text-[#DDE3EC]">{s.note}</p>
-                  </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[0.78rem] font-semibold leading-tight text-navy-900">
+                        {p.name}
+                      </p>
+                      <p className="mt-0.5 text-[0.66rem] leading-snug text-muted">{p.note}</p>
+                    </div>
+                    <span className="font-mono text-[0.58rem] text-muted" aria-hidden="true">
+                      0{i + 1}
+                    </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
-              {/* composed answer */}
-              <div className="relative mt-4 rounded-xl bg-white p-4 text-[#111111] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)]">
-                <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#CF3B0F] text-white">
-                    <Icon name="sparkles" size={12} />
-                  </span>
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-muted">
-                    Answer
-                  </p>
-                </div>
-                <p className="mt-2.5 text-[0.8rem] leading-relaxed text-[#111111]">
-                  One senior team handling technical SEO, content and AI visibility —{" "}
-                  <span className="rounded bg-[#FBEDE8] px-1 py-0.5 font-medium text-[#9C2B08]">
-                    cited from yourdomain.com
-                  </span>
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-line pt-3 text-[0.62rem] text-muted">
-                  <span className="rounded-full bg-cloud-100 px-2 py-0.5">Service page</span>
-                  <span className="rounded-full bg-cloud-100 px-2 py-0.5">Pricing page</span>
-                  <span className="rounded-full bg-cloud-100 px-2 py-0.5">Independent review</span>
-                </div>
-              </div>
-
-              {/* tracked engines */}
-              <div className="relative mt-4 border-t border-white/10 pt-3.5">
-                <p className="font-mono text-[0.54rem] uppercase tracking-[0.14em] text-[#DDE3EC]">
-                  Answer engines we track
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {trackedPlatforms.map((name) => (
-                    <span
-                      key={name}
-                      className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[0.66rem] font-medium text-[#F3F5F8]"
-                    >
-                      {name}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <p className="mt-3 border-t border-line pt-3 text-[0.64rem] text-muted">
+                Prompt set, cadence and reporting scope are agreed at kickoff.
+              </p>
             </div>
-
-            <p className="px-2 pb-1 pt-3 text-center text-[0.64rem] leading-relaxed text-muted">
-              Illustrative example — not a client result. Prompt set, cadence and reporting scope
-              are agreed at kickoff.
-            </p>
           </div>
         </div>
       </div>
