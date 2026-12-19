@@ -29,10 +29,10 @@ export function NotFoundContent() {
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
               <Eyebrow light>Error 404</Eyebrow>
-              <h1 className="display mt-5 max-w-[620px]">This page isn&apos;t in the index.</h1>
+              <h1 className="display mt-5 max-w-[620px]">We couldn&apos;t find that page.</h1>
               <p className="mt-5 max-w-[540px] text-[1rem] leading-relaxed text-steel-300">
-                The link is broken, the page has moved, or it never existed. Use the shortcuts
-                below to get back to the work that matters.
+                The link may be broken, the page may have moved, or it may never have existed. Use
+                the shortcuts below to get back to the right place.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/" className="btn btn-light">
