@@ -17,7 +17,7 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const page = hireBySlug[slug];
-  if (!page) return {};
+  if (!page) notFound();
   return {
     title: page.name,
     description: page.lead,

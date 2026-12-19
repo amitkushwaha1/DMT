@@ -35,7 +35,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/tools/schema-generator", priority: 0.7, changeFrequency: "monthly" },
     { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
     { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
-    { path: "/careers", priority: 0.6, changeFrequency: "monthly" },
     { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
     { path: "/terms-of-service", priority: 0.2, changeFrequency: "yearly" },
   ];

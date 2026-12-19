@@ -76,7 +76,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const service = servicesBySlug[slug];
-  if (!service) return {};
+  if (!service) notFound();
   const snippet = serviceSnippet(service.slug, service.name, service.short);
   return {
     title: snippet.title,

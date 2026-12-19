@@ -36,7 +36,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
-  if (!post) return {};
+  if (!post) notFound();
   return {
     title: { absolute: metaTitleOverrides[post.slug] ?? post.title },
     description: post.excerpt,

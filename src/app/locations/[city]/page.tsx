@@ -25,7 +25,7 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { city } = await params;
   const area = areaBySlug[city];
-  if (!area) return {};
+  if (!area) notFound();
   const title = `Digital Marketing Agency in ${area.city} | SEO, PPC & Web Design`;
   const path = locationPath(area.slug);
   return {

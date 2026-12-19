@@ -241,13 +241,6 @@ const kb: { test: RegExp; answer: Answer }[] = [
       options: ["Pricing", "Free audit"],
     },
   },
-  {
-    test: /\b(job|career|hiring|work for you)\b/i,
-    answer: {
-      text: "We're always glad to hear from good strategists, editors and engineers.",
-      link: { label: "See open roles", href: "/careers" },
-    },
-  },
 ];
 
 const fallback: Answer = {

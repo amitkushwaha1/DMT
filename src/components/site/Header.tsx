@@ -28,7 +28,6 @@ const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
 const company: Item[] = [
   { label: "About Us", href: "/about-us" },
-  { label: "Careers", href: "/careers" },
   { label: "Locations", href: "/locations" },
 ];
 

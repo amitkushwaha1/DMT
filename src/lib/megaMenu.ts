@@ -93,7 +93,6 @@ export const megaSections: Record<string, MegaSection> = {
       accent: "violet",
         links: [
           { label: "About Us", href: "/about-us" },
-          { label: "Careers", href: "/careers" },
           { label: "Contact", href: "/contact" },
           { label: "Blog", href: "/blog" },
           { label: "Content Status", href: "/content-status" },

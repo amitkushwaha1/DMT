@@ -24,7 +24,6 @@ const serviceLinks = [
 const companyLinks = [
   { label: "About Us", href: "/about-us" },
   { label: "Company profile", href: "/digimark-technologies" },
-  { label: "Careers", href: "/careers" },
   { label: "Locations", href: "/locations" },
 ];
 
