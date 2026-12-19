@@ -19,6 +19,13 @@ import { share } from "@/lib/metadata";
 
 type Params = { slug: string };
 
+const pricingService: Record<string, { label: string; href: string }> = {
+  seo: { label: "SEO services", href: "/search-engine-optimization-services" },
+  ppc: { label: "PPC management services", href: "/ppc-services" },
+  "social-media": { label: "social media marketing services", href: "/social-media-marketing-services" },
+  "web-development": { label: "web development services", href: "/web-development-services" },
+};
+
 export const instant = false;
 
 export function generateStaticParams(): Params[] {
@@ -89,6 +96,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
     }),
   );
   const faqLd = faqPageSchema(faqs);
+  const related = pricingService[page.slug];
 
   return (
     <>
@@ -135,6 +143,15 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
             Request pricing
           </Link>
         </div>
+        {related && (
+          <p className="mt-4 text-[0.82rem] text-muted">
+            Need the full scope?{" "}
+            <Link href={related.href} className="font-semibold text-blue-600 underline">
+              Explore {related.label}
+            </Link>
+            .
+          </p>
+        )}
       </PageHero>
 
       {page.highlights && (

@@ -196,11 +196,17 @@ export const planPages: Record<string, PlanPage> = {
 
   ppc: {
     slug: "ppc",
-    metaTitle: "PPC Pricing",
+    metaTitle: "PPC Management Pricing",
     metaDescription:
-      "PPC management pricing with no percentage-of-spend fees. Ad budget, ad groups, targeting and reporting across Google, Bing, Amazon and social.",
-    heroTitle: "PPC Pricing",
+      "PPC management pricing from $299/month with flat fees and 0% of ad spend charged. Compare plans for Google Ads, Bing, LinkedIn, Meta and Amazon.",
+    heroTitle: "PPC Management Pricing",
     heroLead: "Transparent pricing. No percentage-of-spend fees. Your ad budget goes entirely to ads.",
+    highlights: [
+      "Monthly management fees from $299",
+      "0% of ad spend charged",
+      "One-off setup fee, confirmed by plan",
+      "Ad budget stays in your accounts",
+    ],
     plansHeading: "PPC Management Plans",
     plansIntro: "Transparent pricing. No percentage-of-spend fees. Your ad budget goes entirely to ads.",
     plans: [
@@ -311,6 +317,36 @@ export const planPages: Record<string, PlanPage> = {
       body: "Enterprise brands with larger budgets get tailored pricing, dedicated teams, and priority support.",
       cta: "Request pricing",
     },
+    faqs: [
+      {
+        q: "How much does PPC management cost?",
+        a: "Monthly management fees start at $299 for PPC Basic, $399 for Silver, $599 for Gold and $799 for Premium. One-off setup fees are $200, $350, $500 and $750 respectively. Custom enterprise pricing applies to larger budgets.",
+      },
+      {
+        q: "Do you charge a percentage of ad spend?",
+        a: "No. We charge a flat monthly management fee and 0% of ad spend. Your media budget is paid directly to the ad platforms and stays in your accounts.",
+      },
+      {
+        q: "Is the ad budget included in the fee?",
+        a: "No. The monthly fee is for management. Your ad budget is paid directly to Google, Bing, Meta, LinkedIn or Amazon and stays in your accounts.",
+      },
+      {
+        q: "What does the setup fee cover?",
+        a: "Account audit, structure, conversion tracking, audience research and the first campaign build. It is charged once.",
+      },
+      {
+        q: "What is included in each PPC management plan?",
+        a: "Every plan includes campaign structure, ad-group build, keyword or audience targeting, ongoing campaign optimisation and performance reporting. Higher tiers add more ad groups, larger ad-budget coverage, advanced analytics, and, on Premium, a dedicated campaign manager and priority support.",
+      },
+      {
+        q: "Which platforms are supported?",
+        a: "Google Ads, Microsoft Ads, LinkedIn, Meta, Amazon and local services ads, depending on the plan and your market.",
+      },
+      {
+        q: "Can we bring our own creative?",
+        a: "Yes. We can work with your assets or produce static, motion and UGC-style creative in-house.",
+      },
+    ],
   },
 
   "social-media": {
@@ -425,9 +461,9 @@ export const planPages: Record<string, PlanPage> = {
 
   "web-development": {
     slug: "web-development",
-    metaTitle: "Web Development Pricing",
+    metaTitle: "Web Development & Design Pricing",
     metaDescription:
-      "Web development packages with one-time project pricing, optional maintenance and full source code ownership.",
+      "Website design and development pricing from $799: landing pages, business sites, e-commerce and custom builds with one-time fees and source code ownership.",
     heroTitle: "Web Development Plans Built to Convert",
     heroLead:
       "From landing pages to full e-commerce platforms — transparent project-based and retainer pricing.",

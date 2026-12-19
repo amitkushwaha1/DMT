@@ -1,5 +1,6 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductView } from "@/components/site/ProductView";
 import { Icon } from "@/components/Icon";
@@ -54,6 +55,13 @@ export default function GeoAeoPage() {
             <p className="lead mt-3">
               You cannot manage what you never sample. Every programme runs the same prompt set
               across the major assistants, monthly, and records exactly what came back.
+            </p>
+            <p className="mt-4 text-[0.88rem] text-muted">
+              Need a one-off baseline first?{" "}
+              <Link href="/ai-audit" className="text-blue-600 underline">
+                See what our AI visibility audit covers
+              </Link>
+              .
             </p>
           </div>
 
