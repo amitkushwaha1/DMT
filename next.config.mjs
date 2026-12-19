@@ -154,13 +154,10 @@ const nextConfig = {
       })),
     ];
 
-    return [
-      { source: "/llm.txt", destination: "/llms.txt", permanent: true },
-      ...redirects.map((rule) => ({
-        ...rule,
-        destination: rule.destination.endsWith("/") ? rule.destination : `${rule.destination}/`,
-      })),
-    ];
+    return redirects.map((rule) => ({
+      ...rule,
+      destination: rule.destination.endsWith("/") ? rule.destination : `${rule.destination}/`,
+    }));
   },
   async headers() {
     return [
