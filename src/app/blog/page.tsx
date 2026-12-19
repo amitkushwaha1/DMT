@@ -13,13 +13,13 @@ import { site } from "@/lib/site";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "Digital marketing insights | AI search, SEO & paid media",
+  title: { absolute: "Insights | AI Search, SEO & Digital Marketing | Digimark" },
   description:
-    "Original thinking on AI search, SEO, AEO and GEO, technical content, paid media and conversion — written by the team doing the work.",
+    "Original thinking on AI search, SEO, AEO and GEO, technical content, paid media and conversion - written by the team doing the work.",
   alternates: { canonical: "/blog" },
   ...share({
-    title: "Digital marketing insights | AI search, SEO & paid media",
-    description: "Original thinking on AI search, SEO, AEO and GEO, technical content, paid media and conversion — written by the team doing the work.",
+    title: "Digital marketing insights | Digimark Technologies",
+    description: "Original thinking on AI search, SEO, AEO and GEO, technical content, paid media and conversion - written by the team doing the work.",
     path: "/blog",
   }),
 };

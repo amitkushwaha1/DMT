@@ -99,7 +99,7 @@ function homeMarkdown() {
     `# ${site.name}`,
     `> ${site.tagline}. ${site.description}`,
     "",
-    "Digimark Technologies is an AI-first digital marketing agency working with brands across the United States and Canada. One senior team runs technical SEO, editorial content, digital PR, paid media and AI search visibility (GEO and AEO) as a single programme.",
+    "Digimark Technologies is a full-service digital marketing company with its US office in Sheridan, Wyoming and a delivery team in India, serving clients across the United States, Canada, the UK, the UAE and Australia. One senior team runs technical SEO, editorial content, digital PR, paid media and AI search visibility (GEO and AEO) as a single programme.",
     "",
     servicesList(),
     "",

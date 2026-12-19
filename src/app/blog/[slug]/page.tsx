@@ -24,6 +24,11 @@ export function generateStaticParams(): Params[] {
   return posts.map((p) => ({ slug: p.slug }));
 }
 
+const metaTitleOverrides: Record<string, string> = {
+  "ppc-landing-page-teardown": "Five landing page problems that double your cost per lead",
+  "core-web-vitals-content-sites": "Core Web Vitals for content sites: where the time goes",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -33,7 +38,7 @@ export async function generateMetadata({
   const post = posts.find((p) => p.slug === slug);
   if (!post) return {};
   return {
-    title: post.title,
+    title: { absolute: metaTitleOverrides[post.slug] ?? post.title },
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     ...share({

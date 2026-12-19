@@ -18,22 +18,22 @@ import { usOfficeFaq } from "@/lib/faq";
 
 import { services } from "@/lib/services";
 import { servicePath } from "@/lib/paths";
-import { itemListSchema, webPageSchema } from "@/lib/schema";
+import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/site/JsonLd";
 import { site } from "@/lib/site";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Digimark Technologies | SEO, AI Search & Digital Marketing Agency USA",
+    absolute: "Digimark Technologies | Digital Marketing Agency USA",
   },
   description:
-    "Digimark Technologies is a US digital marketing agency in Sheridan, Wyoming, delivering SEO, AI search visibility (GEO & AEO), PPC and web design that turns visibility into qualified pipeline.",
+    "Digimark Technologies is a full-service digital marketing agency in Sheridan, Wyoming, delivering SEO, AI search optimisation, PPC, social media and web development.",
   alternates: { canonical: "/" },
   ...share({
-    title: "Digital Marketing Agency in USA | SEO, PPC & Web Design - Digimark",
+    title: "Digimark Technologies | Digital Marketing Agency USA",
     description:
-      "SEO, PPC, web design and AI search visibility for businesses across the United States. One team for Google rankings, AI citations and pipeline.",
+      "Full-service digital marketing agency: SEO, AI search visibility (GEO & AEO), PPC, social media and web development under one senior team.",
     path: "/",
   }),
 };
@@ -110,6 +110,7 @@ export default function HomePage() {
     path: "/services",
     items: services.map((service) => ({ name: service.name, path: servicePath(service.slug) })),
   });
+  const homeBreadcrumbLd = breadcrumbSchema([]);
   const serviceLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -147,6 +148,7 @@ export default function HomePage() {
             <Eyebrow icon="sparkles">AI search, SEO and paid media</Eyebrow>
 
             <h1 className="font-hero mt-4 max-w-[660px] text-[2.1rem] font-semibold leading-[1.12] tracking-[-0.025em] text-navy-900 sm:text-[2.25rem] lg:text-[2.5rem]">
+              <span className="sr-only">Digimark Technologies: </span>
               AEO, GEO, SEO &amp;
               <br />
               Digital Marketing Strategies
@@ -155,8 +157,8 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-5 max-w-[540px] text-[1rem] leading-relaxed text-muted">
-              One team runs technical SEO, answer-engine optimisation and paid media. The work is
-              measured on qualified pipeline, not sessions.
+              Digimark Technologies runs technical SEO, answer-engine optimisation and paid media as
+              one full-service team. The work is measured on qualified pipeline, not sessions.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.78rem] text-muted">
@@ -615,6 +617,7 @@ export default function HomePage() {
       <JsonLd data={homeLd} />
       <JsonLd data={servicesLd} />
       <JsonLd data={serviceLd} />
+      <JsonLd data={homeBreadcrumbLd} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

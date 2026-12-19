@@ -13,15 +13,15 @@ import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Digimark Technologies | Official Site — Digital Marketing Agency, USA",
+    absolute: "Digimark Technologies | Official Site & Company Profile",
   },
   description:
-    "The official Digimark Technologies site: a US digital marketing agency at digimarktechnologies.com, based in Sheridan, Wyoming. Not affiliated with similarly named companies.",
+    "Official site of Digimark Technologies, a full-service digital marketing agency in Sheridan, Wyoming. Verify our company details and contact information.",
   alternates: { canonical: "/digimark-technologies" },
   ...share({
     title: "Digimark Technologies | Official Site",
     description:
-      "Confirm the official Digimark Technologies: US digital marketing agency, Sheridan, Wyoming. Not affiliated with similarly named companies.",
+      "Official Digimark Technologies: US digital marketing agency in Sheridan, Wyoming. Not affiliated with similarly named companies.",
     path: "/digimark-technologies",
   }),
 };

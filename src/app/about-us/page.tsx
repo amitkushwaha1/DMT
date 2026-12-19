@@ -11,12 +11,12 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Us",
   description:
     "How Digimark Technologies works: evidence-led search strategy, senior delivery roles, transparent pricing and published editorial standards.",
   alternates: { canonical: "/about-us" },
   ...share({
-    title: "About",
+    title: "About Us",
     description: "How Digimark Technologies works: evidence-led search strategy, senior delivery roles, transparent pricing and published editorial standards.",
     path: "/about-us",
   }),

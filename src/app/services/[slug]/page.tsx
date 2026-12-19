@@ -16,6 +16,7 @@ import { usDeliveryFaq } from "@/lib/faq";
 import { absoluteUrl } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { share } from "@/lib/metadata";
+import { serviceSnippet } from "@/lib/serviceSeo";
 
 const heroScenes: Record<string, HeroScene> = {
   "seo-services": "serp",
@@ -76,13 +77,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = servicesBySlug[slug];
   if (!service) return {};
+  const snippet = serviceSnippet(service.slug, service.name, service.short);
   return {
-    title: service.name,
-    description: service.short,
+    title: snippet.title,
+    description: snippet.description,
     alternates: { canonical: servicePath(service.slug) },
     ...share({
-      title: service.name,
-      description: service.short,
+      title: snippet.title,
+      description: snippet.description,
       path: servicePath(service.slug),
     }),
   };

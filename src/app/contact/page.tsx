@@ -9,12 +9,12 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Us",
   description:
     "Send a project enquiry to Digimark Technologies. Describe your goal and current setup, and a strategist will reply with a useful next step.",
   alternates: { canonical: "/contact" },
   ...share({
-    title: "Contact",
+    title: "Contact Us",
     description: "Send a project enquiry to Digimark Technologies. Describe your goal and current setup, and a strategist will reply with a useful next step.",
     path: "/contact",
   }),
