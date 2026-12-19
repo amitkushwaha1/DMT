@@ -26,6 +26,14 @@ const pricingService: Record<string, { label: string; href: string }> = {
   "web-development": { label: "web development services", href: "/web-development-services" },
 };
 
+const serviceLabel: Record<string, string> = {
+  seo: "SEO services",
+  ppc: "PPC management",
+  "social-media": "social media management",
+  "web-development": "web development",
+  "mobile-app": "mobile app development",
+};
+
 export const instant = false;
 
 export function generateStaticParams(): Params[] {
@@ -87,7 +95,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
     url: pageUrl,
     ...(offers.length ? { offers } : {}),
   };
-  const faqs = [...(page.faqs ?? []), usDeliveryFaq(page.heroTitle.replace(/ Pricing$/, ""))].map(
+  const faqs = [...(page.faqs ?? []), usDeliveryFaq(serviceLabel[page.slug] ?? page.heroTitle.replace(/ Pricing$/, ""))].map(
     (f) => ({
       q: f.q,
       a:
