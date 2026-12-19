@@ -1,8 +1,8 @@
 export function NotFoundContent() {
   return (
-    <div
+    <section
       data-not-found
-      className="fixed inset-0 z-[200] flex min-h-screen w-full flex-col items-center justify-center bg-white px-4 text-center text-black"
+      className="flex min-h-[65vh] w-full items-center justify-center bg-white px-4 py-20 text-center text-black"
       style={{
         fontFamily: 'system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
       }}
@@ -15,6 +15,6 @@ export function NotFoundContent() {
           This page could not be found.
         </h2>
       </div>
-    </div>
+    </section>
   );
 }
