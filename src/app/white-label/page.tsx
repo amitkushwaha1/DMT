@@ -216,7 +216,7 @@ export default function WhiteLabelPage() {
               <p className="mt-1.5 font-mono text-[0.78rem] text-blue-600">{p.price}</p>
               <ul className="mt-5 flex-1 space-y-2">
                 {p.includes.map((inc) => (
-                  <li key={inc} className="flex items-start gap-2 text-[0.85rem] text-[#111111]">
+                  <li key={inc} className="flex items-start gap-2 text-[0.85rem] text-[#0A2540]">
                     <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-500" />
                     {inc}
                   </li>

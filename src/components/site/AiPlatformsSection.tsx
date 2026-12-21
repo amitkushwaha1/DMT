@@ -69,7 +69,7 @@ export function AiPlatformsSection() {
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
                   <Icon name={f.icon} size={13} />
                 </span>
-                <span className="text-[0.78rem] font-medium text-[#111111]">{f.label}</span>
+                <span className="text-[0.78rem] font-medium text-[#0A2540]">{f.label}</span>
               </div>
             ))}
           </div>
@@ -101,50 +101,46 @@ export function AiPlatformsSection() {
 
         {/* right: platform visibility card */}
         <div className="reveal relative" data-delay="80">
-          <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-3 shadow-[0_30px_70px_-45px_rgba(17, 17, 17,0.45)]">
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-3 shadow-[0_30px_70px_-45px_rgba(10, 37, 64,0.45)]">
             <div
-              className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(207, 59, 15,0.14),transparent_70%)] blur-2xl"
+              className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(30, 77, 183,0.14),transparent_70%)] blur-2xl"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute -bottom-14 -left-10 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(207, 59, 15,0.12),transparent_70%)] blur-2xl"
+              className="pointer-events-none absolute -bottom-14 -left-10 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(30, 77, 183,0.12),transparent_70%)] blur-2xl"
               aria-hidden="true"
             />
 
-            <div className="relative overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)] p-4 ring-1 ring-line sm:p-5">
-              <span
-                className="absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#E24706_0%,#B8340C_55%,transparent_100%)]"
-                aria-hidden="true"
-              />
+            <div className="relative rounded-2xl bg-cloud-50 p-4 ring-1 ring-line sm:p-5">
               <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <p className="font-mono text-[0.54rem] uppercase tracking-[0.16em] text-[#B8340C]">
+                  <p className="font-mono text-[0.54rem] uppercase tracking-[0.16em] text-blue-600">
                     AI answer visibility
                   </p>
                   <h3 className="mt-1.5 text-[1rem] font-semibold text-navy-900">
-                    AI platforms we optimise for
+                    AI Platforms We Optimize For
                   </h3>
                   <p className="mt-1.5 max-w-[20rem] text-[0.76rem] leading-relaxed text-muted">
                     We monitor how your brand appears in the answer engines buyers actually use —
                     share of voice, cited sources and prompt-level mentions, reviewed every month.
                   </p>
                 </div>
-                <span className="shrink-0 self-start rounded-full bg-[#111111] px-2.5 py-1 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-white">
-                  7 engines tracked
+                <span className="shrink-0 self-start rounded-full border border-blue-200 bg-blue-50 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-blue-700">
+                  7 platforms tracked
                 </span>
               </div>
 
               <ul className="mt-4 divide-y divide-line">
-                {platforms.map((p, i) => (
-                  <li key={p.name} className="group flex items-center gap-3 py-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white shadow-[0_6px_14px_-10px_rgba(17,17,17,0.55)] transition-colors group-hover:border-[#E3B7A7]">
+                {platforms.map((p) => (
+                  <li key={p.name} className="flex items-center gap-3 py-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-white">
                       <Image
                         src={p.logo}
                         alt=""
-                        width={20}
-                        height={20}
+                        width={18}
+                        height={18}
                         unoptimized
-                        className="h-[18px] w-[18px] object-contain mix-blend-multiply"
+                        className="h-4 w-4 object-contain mix-blend-multiply"
                       />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -153,9 +149,6 @@ export function AiPlatformsSection() {
                       </p>
                       <p className="mt-0.5 text-[0.66rem] leading-snug text-muted">{p.note}</p>
                     </div>
-                    <span className="font-mono text-[0.58rem] text-muted" aria-hidden="true">
-                      0{i + 1}
-                    </span>
                   </li>
                 ))}
               </ul>

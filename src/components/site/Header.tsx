@@ -19,7 +19,6 @@ const megaKey: Record<string, keyof typeof megaSections> = {
 
 import { navServices, navWhiteLabel } from "@/lib/nav-data";
 import { pricingPath, servicePath, whiteLabelPath } from "@/lib/paths";
-import { channelPricing } from "@/lib/channelPricing";
 import { site } from "@/lib/site";
 
 type Item = { label: string; href: string };
@@ -43,7 +42,7 @@ const technology: Item[] = [
 
 const work: Item[] = [
   { label: "Industries", href: "/industries" },
-  { label: "Service Areas", href: "/areas" },
+  { label: "Service Areas", href: "/locations" },
 ];
 
 const whiteLabel: Item[] = [
@@ -139,19 +138,17 @@ export function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 bg-white transition-shadow ${
-          scrolled ? "shadow-[0_12px_30px_-26px_rgba(17,17,17,0.45)]" : ""
-        }`}
+        className="sticky top-0 z-50 bg-white"
         onMouseLeave={scheduleClose}
         onMouseEnter={cancelClose}
       >
         {/* utility bar */}
         <div
-          className={`hidden overflow-hidden border-b border-line/70 bg-white transition-all duration-300 md:block ${
+          className={`hidden overflow-hidden border-b border-line/70 bg-[linear-gradient(90deg,#FFFFFF_0%,#FFFFFF_55%,#FFFFFF_100%)] transition-all duration-300 md:block ${
             barHidden ? "max-h-0 border-transparent opacity-0" : "max-h-12 opacity-100"
           }`}
         >
-          <div className="mx-auto flex h-10 max-w-[1400px] items-center justify-between gap-4 px-4 text-[0.74rem] text-[#111111] sm:px-6">
+          <div className="mx-auto flex h-10 max-w-[1400px] items-center justify-between gap-4 px-4 text-[0.74rem] text-[#0A2540] sm:px-6">
           <a
             href={`mailto:${site.email}`}
             className="group flex items-center gap-2 font-semibold text-navy-900 transition-colors hover:text-blue-600"
@@ -194,21 +191,25 @@ export function Header() {
         </div>
       </div>
 
-        {/* nav row */}
-        <div className="relative">
+        {/* floating nav bar */}
+        <div className="relative px-2 pb-2 pt-2 sm:px-4 sm:pb-3">
           <div
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
-            className="mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6"
+            className={`mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 rounded-xl bg-[#0A2540] px-3 ring-1 ring-white/15 sm:px-5 ${
+              scrolled
+                ? "shadow-[0_18px_44px_-22px_rgba(10, 37, 64,0.6)]"
+                : "shadow-[0_12px_34px_-24px_rgba(10, 37, 64,0.5)]"
+            }`}
           >
-            <Logo variant="light" />
+            <Logo variant="dark" />
 
             <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
               <Link
                 href="/"
                 prefetch={false}
                 onMouseEnter={() => setOpen(null)}
-                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-[#3f3f3f] transition-colors hover:text-[#111111]"
+                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
               >
                 Home
               </Link>
@@ -228,7 +229,7 @@ export function Header() {
                     onMouseEnter={() => openMenu(name)}
                     onClick={() => setOpen(isOpen ? null : name)}
                     aria-expanded={isOpen}
-                    className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-[#3f3f3f] transition-colors hover:text-[#111111]"
+                    className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
                   >
                     {name}
                     {caret(name)}
@@ -241,7 +242,7 @@ export function Header() {
                   type="button"
                   onClick={() => setOpen(open === "Pricing" ? null : "Pricing")}
                   aria-expanded={open === "Pricing"}
-                  className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-[#3f3f3f] transition-colors hover:text-[#111111]"
+                  className="flex items-center gap-1.5 rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
                 >
                   Pricing
                   {caret("Pricing")}
@@ -251,7 +252,7 @@ export function Header() {
                 href="/blog"
                 prefetch={false}
                 onMouseEnter={() => setOpen(null)}
-                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-[#3f3f3f] transition-colors hover:text-[#111111]"
+                className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:text-white"
               >
                 Blogs
               </Link>
@@ -261,7 +262,7 @@ export function Header() {
               <Link
                 href="/contact"
                 prefetch={false}
-                className="inline-flex h-9 items-center justify-center rounded-lg bg-[#CF3B0F] px-3 text-[0.74rem] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#A62F0B] sm:h-10 sm:px-4 sm:text-[0.8rem]"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-[#F57C00] px-3 text-[0.74rem] font-semibold text-[#0A2540] transition-colors hover:bg-[#D96B00] sm:h-10 sm:px-4 sm:text-[0.8rem]"
               >
                 Contact Us
               </Link>
@@ -270,7 +271,7 @@ export function Header() {
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen(true)}
-                className="flex h-10 w-10 items-center justify-center rounded border border-line text-[#111111] transition-colors hover:bg-[#F3F5F8] xl:hidden"
+                className="flex h-10 w-10 items-center justify-center rounded border border-white/30 text-white transition-colors hover:bg-white/10 xl:hidden"
               >
                 <Icon name="menu" size={20} />
               </button>
@@ -326,11 +327,11 @@ export function Header() {
               {
                 name: "Pricing",
                 items: [
-                  { label: "All pricing", href: "/pricing" },
-                  ...channelPricing.map((page) => ({
-                    label: page.name,
-                    href: pricingPath(page.slug),
-                  })),
+                  { label: "SEO Pricing", href: pricingPath("seo") },
+                  { label: "PPC Pricing", href: pricingPath("ppc") },
+                  { label: "Social Media Pricing", href: pricingPath("social-media") },
+                  { label: "Web Development Pricing", href: pricingPath("web-development") },
+                  { label: "Mobile App Pricing", href: pricingPath("mobile-app") },
                 ],
               },
             ].map((section) => {
@@ -381,7 +382,7 @@ export function Header() {
                                         <Link
                                           href={l.href}
                                           onClick={() => setMobileOpen(false)}
-                                          className="block py-1.5 text-[0.82rem] text-[#111111]"
+                                          className="block py-1.5 text-[0.82rem] text-[#0A2540]"
                                         >
                                           {l.label}
                                         </Link>
@@ -399,7 +400,7 @@ export function Header() {
                             key={`${l.label}-${l.href}`}
                             href={l.href}
                             onClick={() => setMobileOpen(false)}
-                            className="block border-b border-line/60 py-2.5 text-[0.86rem] text-[#111111] last:border-0"
+                            className="block border-b border-line/60 py-2.5 text-[0.86rem] text-[#0A2540] last:border-0"
                           >
                             {l.label}
                           </Link>
@@ -422,13 +423,13 @@ export function Header() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#CF3B0F] text-[0.9rem] font-semibold text-[#FFFFFF]"
+              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F57C00] text-[0.9rem] font-semibold text-[#0A2540]"
             >
               Contact Us
               <Icon name="arrow-right" size={16} />
             </Link>
 
-            <div className="mt-6 space-y-2 rounded-lg border border-line bg-cloud-50 p-4 text-[0.8rem] text-[#111111]">
+            <div className="mt-6 space-y-2 rounded-lg border border-line bg-cloud-50 p-4 text-[0.8rem] text-[#0A2540]">
               <a href={`tel:${site.phoneIN.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2">
                 <Icon name="phone" size={14} className="text-blue-600" />
                 {site.phoneIN}

@@ -27,12 +27,12 @@ export function AiSeoCard() {
       {/* header */}
       <div className="relative flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-gold-500 text-white shadow-[0_8px_18px_-10px_rgba(207, 59, 15,0.9)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-gold-500 text-white shadow-[0_8px_18px_-10px_rgba(30, 77, 183,0.9)]">
             <Icon name="sparkles" size={14} />
           </span>
           <div>
             <p className="text-[0.84rem] font-semibold text-navy-900">AI SEO visibility</p>
-            <p className="flex items-center gap-1 text-[0.72rem] text-muted">
+            <p className="flex items-center gap-1 text-[0.54rem] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
               Live model
             </p>
@@ -43,7 +43,7 @@ export function AiSeoCard() {
           {platforms.map((logo, i) => (
             <span
               key={i}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-white ring-1 ring-line shadow-[0_4px_10px_-6px_rgba(17, 17, 17,0.5)]"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-white ring-1 ring-line shadow-[0_4px_10px_-6px_rgba(10, 37, 64,0.5)]"
             >
               <Image
                 src={logo}
@@ -61,15 +61,15 @@ export function AiSeoCard() {
       {/* chart */}
       <div className="relative mt-4 rounded-2xl border border-line bg-white p-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-muted">
+          <p className="text-[0.55rem] font-medium uppercase tracking-[0.12em] text-muted">
             Visibility trend
           </p>
           <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1 text-[0.72rem] text-muted">
+            <span className="flex items-center gap-1 text-[0.52rem] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
               Organic
             </span>
-            <span className="flex items-center gap-1 text-[0.72rem] text-muted">
+            <span className="flex items-center gap-1 text-[0.52rem] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
               AI citations
               <Icon name="arrow-up" size={8} className="text-gold-600" />
@@ -80,20 +80,20 @@ export function AiSeoCard() {
         <svg viewBox="0 0 320 110" className="mt-2 h-[118px] w-full" aria-hidden="true">
           <defs>
             <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#B8340C" stopOpacity="0.22" />
-              <stop offset="1" stopColor="#B8340C" stopOpacity="0" />
+              <stop offset="0" stopColor="#1E4DB7" stopOpacity="0.22" />
+              <stop offset="1" stopColor="#1E4DB7" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="lineBlue" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#B8340C" />
-              <stop offset="1" stopColor="#111111" />
+              <stop offset="0" stopColor="#1E4DB7" />
+              <stop offset="1" stopColor="#0A2540" />
             </linearGradient>
             <linearGradient id="lineViolet" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#DDE3EC" />
-              <stop offset="1" stopColor="#111111" />
+              <stop offset="0" stopColor="#F5F7FA" />
+              <stop offset="1" stopColor="#0A2540" />
             </linearGradient>
           </defs>
 
-          <g stroke="#F3F5F8" strokeWidth="1">
+          <g stroke="#FFFFFF" strokeWidth="1">
             <line x1="0" y1="24" x2="320" y2="24" />
             <line x1="0" y1="56" x2="320" y2="56" />
             <line x1="0" y1="88" x2="320" y2="88" />
@@ -119,12 +119,12 @@ export function AiSeoCard() {
             strokeLinecap="round"
           />
 
-          <circle cx="320" cy="18" r="3.2" fill="#111111" />
-          <circle cx="320" cy="10" r="7" fill="#111111" opacity="0.2" />
-          <circle cx="320" cy="10" r="3.2" fill="#111111" />
+          <circle cx="320" cy="18" r="3.2" fill="#0A2540" />
+          <circle cx="320" cy="10" r="7" fill="#0A2540" opacity="0.2" />
+          <circle cx="320" cy="10" r="3.2" fill="#0A2540" />
         </svg>
 
-        <div className="mt-1 flex justify-between px-0.5 font-mono text-[0.7rem] text-muted">
+        <div className="mt-1 flex justify-between px-0.5 font-mono text-[0.46rem] text-muted/70">
           {["Jan", "Feb", "Mar", "Apr", "May", "Jun"].map((m) => (
             <span key={m}>{m}</span>
           ))}
@@ -139,23 +139,23 @@ export function AiSeoCard() {
               <span className="flex h-5 w-5 items-center justify-center rounded-md bg-blue-50 text-blue-600">
                 <Icon name={s.icon} size={10} />
               </span>
-              <span className="font-mono text-[0.7rem] text-muted">{s.no}</span>
+              <span className="font-mono text-[0.42rem] text-muted/70">{s.no}</span>
             </div>
-            <p className="mt-1.5 text-[0.8rem] font-semibold text-navy-900">{s.title}</p>
-            <p className="text-[0.72rem] text-muted">{s.note}</p>
+            <p className="mt-1.5 text-[0.63rem] font-semibold text-navy-900">{s.title}</p>
+            <p className="text-[0.52rem] text-muted">{s.note}</p>
           </div>
         ))}
       </div>
 
       {/* what you get */}
       <div className="mt-2.5 flex flex-wrap items-center gap-1.5 rounded-xl border border-line bg-cloud-50 px-2.5 py-2">
-        <span className="text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-muted">
+        <span className="text-[0.48rem] font-semibold uppercase tracking-[0.1em] text-muted">
           What you get
         </span>
         {["AI visibility", "Citations", "Pipeline"].map((x) => (
           <span
             key={x}
-            className="rounded-full bg-white px-1.5 py-0.5 text-[0.72rem] font-medium text-navy-900 ring-1 ring-line"
+            className="rounded-full bg-white px-1.5 py-0.5 text-[0.54rem] font-medium text-navy-900 ring-1 ring-line"
           >
             {x}
           </span>

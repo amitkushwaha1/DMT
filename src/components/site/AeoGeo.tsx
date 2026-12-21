@@ -39,19 +39,18 @@ export function AeoGeo() {
       <div className="shell grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
         {/* copy */}
         <div className="reveal">
-          <Eyebrow>Full-service agency</Eyebrow>
+          <Eyebrow>Accountability</Eyebrow>
 
           <h2 className="h2 mt-5 text-navy-900">
-            A full-service digital marketing company,{" "}
+            The agency you can{" "}
             <span className="text-blue-600">
-              accountable at every stage
+              hold to account
             </span>
           </h2>
 
           <p className="lead mt-4 max-w-xl">
-            Digimark Technologies plans and delivers search, AI visibility, content, paid media,
-            web and analytics as one programme — with senior specialists, transparent pricing and
-            reporting your leadership team can act on.
+            Most agencies optimise one surface and report on it. Digimark is built different —
+            senior people, transparent pricing and reporting you can defend.
           </p>
 
           <ul className="mt-8 space-y-4">

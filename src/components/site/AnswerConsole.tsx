@@ -47,16 +47,16 @@ export function AnswerConsole() {
   const report = reports[active];
 
   return (
-    <div className="w-full bg-[#F3F5F8] text-ink shadow-[0_50px_100px_-60px_rgba(0,0,0,0.75)] ring-1 ring-white/20">
+    <div className="w-full bg-[#FFFFFF] text-ink shadow-[0_50px_100px_-60px_rgba(0,0,0,0.75)] ring-1 ring-white/20">
       {/* header */}
       <div className="flex items-center justify-between border-b border-line bg-cloud-100 px-5 py-3">
         <div className="flex items-center gap-2.5">
           <span className="h-1.5 w-1.5 bg-gold-500" />
-          <span className="font-mono text-[0.52rem] tracking-[0.18em] text-[#B8340C] uppercase">
+          <span className="font-mono text-[0.52rem] tracking-[0.18em] text-[#1E4DB7] uppercase">
             AI visibility — sample dossier
           </span>
         </div>
-        <span className="font-mono text-[0.5rem] tracking-[0.14em] text-[#B8340C] uppercase">
+        <span className="font-mono text-[0.5rem] tracking-[0.14em] text-[#1E4DB7] uppercase">
           50 prompts
         </span>
       </div>
@@ -69,7 +69,7 @@ export function AnswerConsole() {
             type="button"
             onClick={() => setActive(i)}
             className={`relative -mb-px px-3 py-3 font-mono text-[0.55rem] tracking-[0.12em] uppercase transition-colors ${
-              i === active ? "text-navy-900" : "text-[#B8340C] hover:text-navy-900"
+              i === active ? "text-navy-900" : "text-[#1E4DB7] hover:text-navy-900"
             }`}
             aria-pressed={i === active}
           >
@@ -80,7 +80,7 @@ export function AnswerConsole() {
       </div>
 
       <div className="p-5 sm:p-6">
-        <p className="font-mono text-[0.5rem] tracking-[0.16em] text-[#B8340C] uppercase">
+        <p className="font-mono text-[0.5rem] tracking-[0.16em] text-[#1E4DB7] uppercase">
           Prompt
         </p>
         <p className="mt-2 flex items-start gap-2 text-[0.8rem] leading-snug text-navy-900">
@@ -89,7 +89,7 @@ export function AnswerConsole() {
         </p>
 
         <div className="mt-4 border-l border-gold-500 bg-cloud-50 px-4 py-3">
-          <p className="text-[0.79rem] leading-relaxed text-[#111111]">
+          <p className="text-[0.79rem] leading-relaxed text-[#0A2540]">
             {report.answer.split("Trellis").map((part, i, arr) => (
               <span key={i}>
                 {part}
@@ -104,16 +104,16 @@ export function AnswerConsole() {
         </div>
 
         <div className="mt-5">
-          <p className="font-mono text-[0.5rem] tracking-[0.16em] text-[#B8340C] uppercase">
+          <p className="font-mono text-[0.5rem] tracking-[0.16em] text-[#1E4DB7] uppercase">
             Sources cited
           </p>
           <ul className="mt-2 divide-y divide-line border-y border-line">
             {report.sources.map((s) => (
               <li key={s} className="flex items-center justify-between gap-3 py-2">
-                <span className="font-mono text-[0.62rem] text-[#111111]">{s}</span>
+                <span className="font-mono text-[0.62rem] text-[#0A2540]">{s}</span>
                 <span
                   className={`font-mono text-[0.46rem] tracking-[0.12em] uppercase ${
-                    s.includes("trellis") ? "text-blue-600" : "text-[#B8340C]"
+                    s.includes("trellis") ? "text-blue-600" : "text-[#1E4DB7]"
                   }`}
                 >
                   {s.includes("trellis") ? "your site" : "cited"}
@@ -126,7 +126,7 @@ export function AnswerConsole() {
         <div className="mt-4 grid grid-cols-3 divide-x divide-line">
           {report.metrics.map((m) => (
             <div key={m.k} className="px-3 first:pl-0 last:pr-0">
-              <p className="font-mono text-[0.46rem] tracking-[0.1em] text-[#B8340C] uppercase">
+              <p className="font-mono text-[0.46rem] tracking-[0.1em] text-[#1E4DB7] uppercase">
                 {m.k}
               </p>
               <p className="mt-1 font-serif text-[1.3rem] leading-none text-navy-900">{m.v}</p>

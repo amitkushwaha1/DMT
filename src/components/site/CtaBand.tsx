@@ -5,9 +5,9 @@ import { Sparkles } from "@/components/site/Sparkles";
 import { PlanVisual } from "@/components/site/PlanVisual";
 
 const accents = [
-  { bg: "rgba(207, 59, 15,0.14)", fg: "#9C2B08" },
-  { bg: "rgba(17, 17, 17,0.10)", fg: "#111111" },
-  { bg: "rgba(207, 59, 15,0.08)", fg: "#B8340C" },
+  { bg: "rgba(30, 77, 183,0.14)", fg: "#1E4DB7" },
+  { bg: "rgba(10, 37, 64,0.10)", fg: "#0A2540" },
+  { bg: "rgba(30, 77, 183,0.08)", fg: "#1E4DB7" },
 ];
 
 export function CtaBand({
@@ -15,7 +15,7 @@ export function CtaBand({
   title = "Find out what is actually holding your growth back.",
   body = "A clear read on your search and AI visibility, plus a plan you keep whether or not you work with us.",
   primary = { label: "Request a free audit", href: "/contact" },
-  secondary = { label: "How we work", href: "/about-us" },
+  secondary = { label: "See our work", href: "/case-studies" },
   points = ["Written scope", "Plan you keep", "No lock-in"],
 }: {
   eyebrow?: string;
@@ -27,7 +27,7 @@ export function CtaBand({
 }) {
   return (
     <section className="shell pb-16 md:pb-24">
-      <div className="reveal relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(145deg,#FFFFFF_0%,#E9EDF3_52%,#F3F5F8_100%)] px-6 py-12 md:px-12 md:py-16">
+      <div className="reveal relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(145deg,#FFFFFF_0%,#F5F7FA_52%,#FFFFFF_100%)] px-6 py-12 md:px-12 md:py-16">
         <div className="hairline-grid-light absolute inset-0 opacity-60" aria-hidden="true" />
         <Sparkles variant="cta" />
         <div
@@ -64,7 +64,7 @@ export function CtaBand({
                   return (
                     <li
                       key={point}
-                      className="flex items-center gap-2 rounded-xl border border-line bg-white/80 px-3 py-2.5 text-[0.78rem] font-medium text-navy-900 shadow-[0_10px_22px_-18px_rgba(17, 17, 17,0.55)]"
+                      className="flex items-center gap-2 rounded-xl border border-line bg-white/80 px-3 py-2.5 text-[0.78rem] font-medium text-navy-900 shadow-[0_10px_22px_-18px_rgba(10, 37, 64,0.55)]"
                     >
                       <span
                         className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"

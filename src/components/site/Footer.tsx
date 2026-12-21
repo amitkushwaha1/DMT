@@ -39,30 +39,30 @@ export function Footer() {
         <div className="grid gap-9 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.3fr_0.95fr_1fr_1.3fr_0.95fr_1.1fr]">
           {/* brand */}
           <div>
-            <Logo variant="dark" size="lg" />
-            <p className="mt-4 max-w-[300px] text-[0.82rem] leading-relaxed text-[#DDE3EC]">
+            <Logo variant="dark" />
+            <p className="mt-4 max-w-[300px] text-[0.82rem] leading-relaxed text-[#F5F7FA]">
               Digimark Technologies is an AI-first digital marketing agency helping brands earn
               visibility on Google and inside AI answers. We combine technical search, editorial
               content, performance media and web engineering to turn visibility into revenue.
             </p>
 
-            <div className="mt-4 space-y-1.5 text-[0.8rem] text-[#DDE3EC]">
+            <div className="mt-4 space-y-1.5 text-[0.8rem] text-[#F5F7FA]">
               <a
                 href={`mailto:${site.email}`}
                 className="flex items-center gap-2 transition-colors hover:text-white"
               >
-                <Icon name="mail" size={13} className="text-[#CF3B0F]" />
+                <Icon name="mail" size={13} className="text-[#F57C00]" />
                 {site.email}
               </a>
               <a
                 href={`tel:${site.phoneIN.replace(/[^\d+]/g, "")}`}
                 className="flex items-center gap-2 transition-colors hover:text-white"
               >
-                <Icon name="phone" size={13} className="text-[#CF3B0F]" />
+                <Icon name="phone" size={13} className="text-[#F57C00]" />
                 {site.phoneIN}
               </a>
               <span className="flex items-start gap-2">
-                <Icon name="pin" size={13} className="mt-0.5 shrink-0 text-[#CF3B0F]" />
+                <Icon name="pin" size={13} className="mt-0.5 shrink-0 text-[#F57C00]" />
                 <span>{site.addressLine}</span>
               </span>
             </div>
@@ -74,7 +74,7 @@ export function Footer() {
               <Link
                 href="/contact"
                 prefetch={false}
-                className="mt-3 inline-flex h-9 items-center justify-center rounded-md bg-[#CF3B0F] px-4 text-[0.76rem] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#A62F0B]"
+                className="mt-3 inline-flex h-9 items-center justify-center rounded-md bg-[#F57C00] px-4 text-[0.76rem] font-semibold text-[#0A2540] transition-colors hover:bg-[#D96B00]"
               >
                 Contact us
               </Link>
@@ -91,7 +91,7 @@ export function Footer() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
+                    className="text-[0.79rem] leading-snug text-[#F5F7FA] transition-colors hover:text-[#1E4DB7]"
                   >
                     {l.label}
                   </Link>
@@ -108,7 +108,7 @@ export function Footer() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
+                    className="text-[0.79rem] leading-snug text-[#F5F7FA] transition-colors hover:text-[#1E4DB7]"
                   >
                     {l.label}
                   </Link>
@@ -118,7 +118,7 @@ export function Footer() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
+                    className="text-[0.79rem] leading-snug text-[#F5F7FA] transition-colors hover:text-[#1E4DB7]"
                   >
                     {l.label}
                   </Link>
@@ -137,7 +137,7 @@ export function Footer() {
                     <li key={a.slug}>
                       <Link
                         href={locationPath(a.slug)}
-                        className="text-[0.76rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
+                        className="text-[0.76rem] leading-snug text-[#F5F7FA] transition-colors hover:text-[#1E4DB7]"
                       >
                         {a.city}
                       </Link>
@@ -156,7 +156,7 @@ export function Footer() {
                 <li key={ind.slug}>
                   <Link
                     href={`/industries/${ind.slug}`}
-                    className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
+                    className="text-[0.79rem] leading-snug text-[#F5F7FA] transition-colors hover:text-[#1E4DB7]"
                   >
                     {ind.name}
                   </Link>
@@ -173,7 +173,7 @@ export function Footer() {
                 <li key={p.slug}>
                   <Link
                     href={whiteLabelPath(p.slug)}
-                    className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
+                    className="text-[0.79rem] leading-snug text-[#F5F7FA] transition-colors hover:text-[#1E4DB7]"
                   >
                     {p.name}
                   </Link>
@@ -185,28 +185,29 @@ export function Footer() {
 
         {/* bottom */}
         <div className="mt-9 grid gap-5 border-t border-white/12 pt-5 md:grid-cols-[1fr_auto_1fr] md:items-center">
-          <div className="flex flex-wrap items-center gap-3 text-[0.78rem] text-[#DDE3EC] md:justify-self-start">
-            <Link href="/privacy-policy" className="transition-colors hover:text-[#DE6A43]">
+          <div className="flex flex-wrap items-center gap-3 text-[0.78rem] text-[#F5F7FA] md:justify-self-start">
+            <Link href="/privacy-policy" className="transition-colors hover:text-[#1E4DB7]">
               Privacy Policy
             </Link>
             <span className="text-white/25">|</span>
-            <Link href="/terms-of-service" className="transition-colors hover:text-[#DE6A43]">
+            <Link href="/terms-of-service" className="transition-colors hover:text-[#1E4DB7]">
               Terms of Service
             </Link>
           </div>
 
-          <div
-            className="flex items-center gap-4 text-[#DDE3EC]/55 md:justify-self-center"
-            aria-hidden="true"
-          >
+          <div className="flex items-center gap-4 md:justify-self-center">
             {(["linkedin", "x", "instagram", "youtube"] as const).map((icon) => (
-              <span key={icon} title="Profile link not published yet">
+              <span
+                key={icon}
+                title={`${icon} profile pending verification`}
+                className="cursor-default text-[#F57C00] transition-colors hover:text-[#F6A64B]"
+              >
                 <Icon name={icon} size={17} />
               </span>
             ))}
           </div>
 
-          <p className="text-center text-[0.7rem] leading-relaxed text-[#DDE3EC] md:justify-self-end md:text-right xl:whitespace-nowrap">
+          <p className="text-center text-[0.7rem] leading-relaxed text-[#F5F7FA] md:justify-self-end md:text-right xl:whitespace-nowrap">
             Copyright © 2026{" "}
             <span className="font-medium text-white">Digimark Technologies®</span> | All Rights
             Reserved | AI Digital Marketing
@@ -229,11 +230,11 @@ export function Footer() {
                 y2="74"
                 gradientUnits="userSpaceOnUse"
               >
-                <stop offset="0" stopColor="#F3F5F8" stopOpacity="0.62" />
-                <stop offset="0.35" stopColor="#F3F5F8" stopOpacity="0.5" />
-                <stop offset="0.65" stopColor="#F3F5F8" stopOpacity="0.3" />
-                <stop offset="0.85" stopColor="#F3F5F8" stopOpacity="0.14" />
-                <stop offset="1" stopColor="#F3F5F8" stopOpacity="0.05" />
+                <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.62" />
+                <stop offset="0.35" stopColor="#FFFFFF" stopOpacity="0.5" />
+                <stop offset="0.65" stopColor="#FFFFFF" stopOpacity="0.3" />
+                <stop offset="0.85" stopColor="#FFFFFF" stopOpacity="0.14" />
+                <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.05" />
               </linearGradient>
             </defs>
             <text

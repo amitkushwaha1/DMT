@@ -61,8 +61,8 @@ export default function ContentStatusPage() {
             <ul className="mt-5 space-y-2.5">
               {removed.map((r) => (
                 <li key={r} className="flex items-start gap-2.5 rounded-xl bg-cloud-50 px-4 py-3">
-                  <Icon name="minus" size={14} className="mt-0.5 shrink-0 text-[#111111]" />
-                  <span className="text-[0.83rem] leading-relaxed text-[#111111]">{r}</span>
+                  <Icon name="minus" size={14} className="mt-0.5 shrink-0 text-[#0A2540]" />
+                  <span className="text-[0.83rem] leading-relaxed text-[#0A2540]">{r}</span>
                 </li>
               ))}
             </ul>

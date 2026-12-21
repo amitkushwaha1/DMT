@@ -1,6 +1,7 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
-import Link from "next/link";import { CosmicOrb } from "@/components/site/CosmicOrb";
+import Link from "next/link";
+import { CosmicOrb } from "@/components/site/CosmicOrb";
 import { AeoGeo } from "@/components/site/AeoGeo";
 import { AiPlatformsSection } from "@/components/site/AiPlatformsSection";
 import { Recognition } from "@/components/site/Recognition";
@@ -145,10 +146,11 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-cloud-50">
         <div className="shell relative grid items-center gap-12 pb-14 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-20 lg:pt-16">
           <div className="reveal">
-            <Eyebrow icon="sparkles">AI search, SEO and paid media</Eyebrow>
+            <p className="text-[0.78rem] font-medium text-muted">
+              AI search, SEO and paid media
+            </p>
 
-            <h1 className="font-hero mt-4 max-w-[660px] text-[2.1rem] font-semibold leading-[1.12] tracking-[-0.025em] text-navy-900 sm:text-[2.25rem] lg:text-[2.5rem]">
-              <span className="sr-only">Digimark Technologies: </span>
+            <h1 className="font-hero mt-4 max-w-[660px] text-[1.6rem] font-semibold leading-[1.15] tracking-[-0.02em] text-navy-900 sm:text-[1.85rem] lg:text-[2.05rem]">
               AEO, GEO, SEO &amp;
               <br />
               Digital Marketing Strategies
@@ -157,8 +159,8 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-5 max-w-[540px] text-[1rem] leading-relaxed text-muted">
-              Digimark Technologies runs technical SEO, answer-engine optimisation and paid media as
-              one full-service team. The work is measured on qualified pipeline, not sessions.
+              One team runs technical SEO, answer-engine optimisation and paid media. The work is
+              measured on qualified pipeline, not sessions.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.78rem] text-muted">
@@ -209,9 +211,9 @@ export default function HomePage() {
             </span>
             <div className="flex flex-1 flex-wrap items-center gap-x-8 gap-y-4">
               {[
-                { value: 12, suffix: "+", label: "Countries served", tone: "text-[#9C2B08]" },
-                { value: 1100, suffix: "+", label: "Projects delivered", tone: "text-[#111111]" },
-                { value: 7, suffix: "X", label: "Revenue growth", tone: "text-[#B8340C]" },
+                { value: 12, suffix: "+", label: "Countries served", tone: "text-[#1E4DB7]" },
+                { value: 1100, suffix: "+", label: "Projects delivered", tone: "text-[#0A2540]" },
+                { value: 7, suffix: "X", label: "Revenue growth", tone: "text-[#1E4DB7]" },
               ].map((s) => (
                 <div key={s.label} className="flex items-baseline gap-2.5">
                   <Counter
@@ -231,7 +233,7 @@ export default function HomePage() {
           {/* capabilities marquee */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
             <span className="w-44 shrink-0 text-[0.75rem] font-medium text-muted">Capabilities</span>
-            <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#111111_8%,#111111_92%,transparent)]">
+            <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#0A2540_8%,#0A2540_92%,transparent)]">
               <div className="marquee marquee-capabilities">
                 {[0, 1].map((copy) => (
                   <div
@@ -242,10 +244,10 @@ export default function HomePage() {
                     {capabilities.map((item) => (
                       <span
                         key={item}
-                        className="flex shrink-0 items-center gap-3 pr-9 text-[0.95rem] font-medium tracking-[-0.01em] text-[#111111]"
+                        className="flex shrink-0 items-center gap-3 pr-9 text-[0.95rem] font-medium tracking-[-0.01em] text-[#0A2540]"
                       >
                         {item}
-                        <span className="h-1 w-1 rounded-full bg-[#DDE3EC]" aria-hidden="true" />
+                        <span className="h-1 w-1 rounded-full bg-[#E2E8F0]" aria-hidden="true" />
                       </span>
                     ))}
                   </div>
@@ -256,24 +258,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <AiPlatformsSection />
-
-      <AeoGeo />
-
       {/* ---------------- WHY ---------------- */}
       <section className="border-y border-line bg-cloud-100 py-16 md:py-24">
         <div className="shell">
           <div className="reveal mx-auto max-w-3xl text-center">
             <Eyebrow>Why Digimark</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">
-              One senior team across search, AI, content and{" "}
+              One team for search, AI answers and{" "}
               <span className="text-blue-600">
-                paid media
+                revenue
               </span>
             </h2>
             <p className="lead mx-auto mt-4 max-w-2xl">
-              Full-service does not mean generalist. One senior team plans the whole journey — the
-              search result, the AI answer, the landing page and the pipeline behind it.
+              Most agencies optimise one surface and report on it. We plan the whole journey — the
+              search result, the answer, the landing page and the pipeline behind it.
             </p>
           </div>
 
@@ -306,11 +304,11 @@ export default function HomePage() {
               eyebrow="What we do"
               title={
                 <>
-                  Full-service digital marketing,
+                  Every service you need,
                   <br className="hidden md:block" /> under one roof
                 </>
               }
-              lead="Fifteen connected services across search, AI answers, content, paid media and web. Pick one, or let us run the whole programme."
+              lead="One growth engine, twelve connected services — search, AI answers, content, paid media and web. Pick one, or let us build the whole programme."
             />
             <Link href="/services" className="link-arrow shrink-0">
               All services
@@ -329,10 +327,11 @@ export default function HomePage() {
                 <span
                   className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors group-hover:text-white ${
                     [
-                      "bg-[#E24706]/12 text-[#B8340C] group-hover:bg-[#E24706]",
-                      "bg-[#9C2B08]/10 text-[#9C2B08] group-hover:bg-[#9C2B08]",
-                      "bg-[#111111]/8 text-[#111111] group-hover:bg-[#111111]",
-                    ][i % 3]
+                      "bg-[#1E4DB7]/12 text-[#1E4DB7] group-hover:bg-[#1E4DB7]",
+                      "bg-[#0A2540]/10 text-[#0A2540] group-hover:bg-[#0A2540]",
+                      "bg-[#1E4DB7]/10 text-[#1E4DB7] group-hover:bg-[#1E4DB7]",
+                      "bg-[#F5F7FA] text-[#0A2540] group-hover:bg-[#1E4DB7]",
+                    ][i % 4]
                   }`}
                 >
                   <Icon name={s.icon as never} size={19} />
@@ -408,9 +407,7 @@ export default function HomePage() {
         <div className="shell">
           <div className="reveal mx-auto max-w-2xl text-center">
             <Eyebrow>How we work</Eyebrow>
-            <h2 className="h2 mt-4 text-navy-900">
-              A structured delivery process, reviewed every 30 days
-            </h2>
+            <h2 className="h2 mt-4 text-navy-900">A growth loop, not a launch</h2>
             <p className="lead mt-4">
               Six stages, a named owner and a review every thirty days. The programme gets sharper
               each quarter instead of bloating.
@@ -498,7 +495,7 @@ export default function HomePage() {
           <div className="reveal">
             <Eyebrow>USA coverage</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">
-              A US digital marketing team built around your markets
+              A US digital marketing team that works on your clock
             </h2>
             <p className="lead mt-4">
               One team, US working hours and reporting built around the markets you actually sell in —
@@ -591,6 +588,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <AiPlatformsSection />
+
+      <AeoGeo />
 
       <Recognition />
 

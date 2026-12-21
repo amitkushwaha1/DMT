@@ -188,7 +188,7 @@ export default function BrandPage() {
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
                   <Icon name="check" size={13} />
                 </span>
-                <p className="text-[0.86rem] leading-relaxed text-[#111111]">{item}</p>
+                <p className="text-[0.86rem] leading-relaxed text-[#0A2540]">{item}</p>
               </div>
             ))}
           </div>
