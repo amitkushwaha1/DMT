@@ -2,6 +2,7 @@ import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import { site } from "@/lib/site";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Privacy policy & terms",
@@ -9,6 +10,11 @@ export const metadata: Metadata = {
     "How Digimark Technologies collects, uses and protects personal data, and the terms that apply to use of this website.",
   alternates: { canonical: "/privacy-policy" },
   robots: { index: true, follow: true },
+  ...share({
+    title: "Privacy policy & terms",
+    description: "How Digimark Technologies collects, uses and protects personal data, and the terms that apply to use of this website.",
+    path: "/privacy-policy",
+  }),
 };
 
 const sections = [
@@ -16,7 +22,7 @@ const sections = [
     id: "who-we-are",
     title: "1. Who we are",
     body: [
-      `${site.legalName} ("Digimark", "we", "us") is a search and growth agency registered in India. You can reach us at ${site.email} or ${site.phoneIN}.`,
+      `${site.legalName} ("Digimark", "we", "us") is a search and growth agency registered in India, with a US office at ${site.addressLine}. You can reach us at ${site.email} or ${site.phoneIN}.`,
       "For any question about this policy or your personal data, contact us by email or through the contact form. We aim to respond to privacy requests within 30 days.",
     ],
   },

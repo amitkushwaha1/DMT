@@ -5,12 +5,20 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
 import { industries } from "@/lib/content";
+import { itemListSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Industries",
   description:
     "Search and AI visibility programmes built for ecommerce, SaaS, healthcare, finance, manufacturing, education, travel and real estate.",
   alternates: { canonical: "/industries" },
+  ...share({
+    title: "Industries",
+    description: "Search and AI visibility programmes built for ecommerce, SaaS, healthcare, finance, manufacturing, education, travel and real estate.",
+    path: "/industries",
+  }),
 };
 
 const focus: Record<string, string[]> = {
@@ -57,11 +65,17 @@ const focus: Record<string, string[]> = {
 };
 
 export default function IndustriesPage() {
+  const listLd = itemListSchema({
+    name: "Industry marketing playbooks",
+    path: "/industries",
+    items: industries.map((ind) => ({ name: ind.name, path: `/industries/${ind.slug}` })),
+  });
+
   return (
     <>
       <PageHero
         eyebrow="Industry focus"
-        title="Industry SEO and marketing playbooks, not generic templates."
+        title="Industry marketing playbooks built on sector research."
         lead="We work across sectors, from local services to enterprise SaaS. These eight have published playbooks — if yours is not listed, we research the category first and build the plan from that evidence."
         crumbs={[{ label: "Industries" }]}
       >
@@ -93,7 +107,7 @@ export default function IndustriesPage() {
 
                 <ul className="space-y-1.5">
                   {focus[ind.slug]?.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-[0.8rem] text-[#112D4E]">
+                    <li key={f} className="flex items-start gap-2 text-[0.8rem] text-[#111111]">
                       <Icon name="check" size={13} className="mt-0.5 shrink-0 text-blue-500" />
                       {f}
                     </li>
@@ -139,7 +153,7 @@ export default function IndustriesPage() {
               <p className="font-mono text-[0.62rem] tracking-[0.14em] text-blue-600 uppercase">
                 {item.k}
               </p>
-              <p className="mt-2 text-[0.88rem] leading-relaxed text-[#112D4E]">{item.v}</p>
+              <p className="mt-2 text-[0.88rem] leading-relaxed text-[#111111]">{item.v}</p>
             </div>
           ))}
         </div>
@@ -149,9 +163,10 @@ export default function IndustriesPage() {
         title="Every category has its own rules. We plan around them"
         body="Tell us the sector and the constraint. We will come back with a category-specific read on where the demand is and what it would take to own it."
         primary={{ label: "Request a category plan", href: "/contact" }}
-        secondary={{ label: "See our work", href: "/case-studies" }}
+        secondary={{ label: "How we work", href: "/about-us" }}
       />
       <GetStartedForm />
+      <JsonLd data={listLd} />
     </>
   );
 }

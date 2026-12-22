@@ -144,7 +144,7 @@ export const whiteLabelPages: WhiteLabelPage[] = [
     slug: "guest-posts",
     name: "White label guest posts",
     title: "Byline placements your clients will actually approve.",
-    lead: "Vetted publishers, original articles and transparent placement reporting — no link farms, no spun content.",
+    lead: "White label guest posting services: vetted publishers, original bylined articles and transparent placement reporting — no link farms, no spun content.",
     intro: [
       "Guest posting has a poor reputation because much of the market sells placements on low-quality sites. We run a smaller, more deliberate operation: real publishers, original articles written for their audience, and a clear record of what was published and why it was worth it.",
       "Your client's byline goes on the article. Your agency's logo goes on the report. Our name appears nowhere.",
@@ -161,6 +161,10 @@ export const whiteLabelPages: WhiteLabelPage[] = [
       { value: "Live URL", label: "Every placement" },
     ],
     faqs: [
+      {
+        q: "What is white label guest posting?",
+        a: "White label guest posting is a service where we research publishers, write and place original bylined articles under your client's name, and report every placement under your agency's brand. Your client sees your agency; our name stays off the article and the report.",
+      },
       { q: "Can we choose the publishers?", a: "Yes. We send a shortlist with traffic and relevance data before anything is pitched." },
       { q: "Do you write the article?", a: "We can write, edit or polish a client draft. All articles are reviewed by a human editor before submission." },
       { q: "How long does a placement take?", a: "Typically four to eight weeks from approval, depending on publisher schedules." },

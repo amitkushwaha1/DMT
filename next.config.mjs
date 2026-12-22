@@ -75,14 +75,14 @@ const whiteLabelRewrites = Object.entries(whiteLabelFlat).map(([slug, path]) => 
   destination: `/white-label/${slug}`,
 }));
 
-const pricingRewrites = Object.entries(pricingFlat).map(([slug, path]) => ({
-  source: path,
-  destination: `/pricing/${slug}`,
-}));
-
 const hireRewrites = Object.entries(hireFlat).map(([slug, path]) => ({
   source: path,
   destination: `/hire/${slug}`,
+}));
+
+const pricingRewrites = Object.entries(pricingFlat).map(([slug, path]) => ({
+  source: path,
+  destination: `/pricing/${slug}`,
 }));
 
 const cityRedirects = citySlugs.map((slug) => ({
@@ -99,6 +99,7 @@ const cityRewrites = citySlugs.map((slug) => ({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
+  poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
 
@@ -125,6 +126,8 @@ const nextConfig = {
       { source: "/faq", destination: "/contact", permanent: true },
       { source: "/faq/:slug", destination: "/contact", permanent: true },
       { source: "/editorial-policy", destination: "/content-status", permanent: true },
+      { source: "/areas", destination: "/locations", permanent: true },
+      { source: "/case-studies", destination: "/about-us", permanent: true },
       { source: "/locations/:city", destination: "/:city-digital-marketing-agency", permanent: true },
       { source: "/areas/:city", destination: "/:city-digital-marketing-agency", permanent: true },
       { source: "/industries/:slug/:service", destination: "/industries/:slug", permanent: true },
@@ -166,6 +169,18 @@ const nextConfig = {
             value:
               '</llms.txt>; rel="llms"; type="text/plain", </api/markdown>; rel="alternate"; type="text/markdown"',
           },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains",
+          },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=()",
+          },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
         ],
       },
     ];

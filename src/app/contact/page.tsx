@@ -4,12 +4,20 @@ import Link from "next/link";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Icon } from "@/components/Icon";
 import { site } from "@/lib/site";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Us",
   description:
     "Send a project enquiry to Digimark Technologies. Describe your goal and current setup, and a strategist will reply with a useful next step.",
   alternates: { canonical: "/contact" },
+  ...share({
+    title: "Contact Us",
+    description: "Send a project enquiry to Digimark Technologies. Describe your goal and current setup, and a strategist will reply with a useful next step.",
+    path: "/contact",
+  }),
 };
 
 export default function ContactPage() {
@@ -62,6 +70,18 @@ export default function ContactPage() {
                   </span>
                 </span>
               </a>
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-cloud-50 p-3">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                  <Icon name="pin" size={15} />
+                </span>
+                <span>
+                  <span className="block text-[0.72rem] text-muted">Office</span>
+                  <span className="block text-[0.86rem] font-medium text-navy-900">
+                    {site.address.line1}, {site.address.city}, {site.address.region}{" "}
+                    {site.address.postalCode}
+                  </span>
+                </span>
+              </div>
             </div>
             <p className="mt-3 text-[0.78rem] leading-relaxed text-muted">
               The enquiry form is monitored and we reply within one business day.
@@ -76,7 +96,7 @@ export default function ContactPage() {
             <ContactForm />
           </div>
 
-          <aside className="reveal space-y-4" data-delay="80">
+          <div className="reveal space-y-4" data-delay="80">
             <div className="rounded-2xl border border-line bg-white p-5">
               <p className="font-mono text-[0.6rem] tracking-[0.14em] text-muted uppercase">
                 What happens next
@@ -87,7 +107,7 @@ export default function ContactPage() {
                   "A strategist replies within one business day.",
                   "If there is a fit, we propose a written review.",
                 ].map((s, i) => (
-                  <li key={s} className="flex gap-3 text-[0.82rem] leading-relaxed text-[#112D4E]">
+                  <li key={s} className="flex gap-3 text-[0.82rem] leading-relaxed text-[#111111]">
                     <span className="font-mono text-[0.66rem] text-blue-600">0{i + 1}</span>
                     {s}
                   </li>
@@ -124,9 +144,19 @@ export default function ContactPage() {
                 <Icon name="arrow-right" size={13} />
               </Link>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
+      <JsonLd
+        data={webPageSchema({
+          type: "ContactPage",
+          name: "Contact Digimark Technologies",
+          description:
+            "Send a project enquiry to Digimark Technologies and get a written next step from a strategist.",
+          path: "/contact",
+        })}
+      />
+      <JsonLd data={breadcrumbSchema([{ name: "Contact", path: "/contact" }])} />
     </>
   );
 }

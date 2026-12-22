@@ -6,12 +6,20 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
 import { pods, values } from "@/lib/site";
+import { webPageSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Us",
   description:
     "How Digimark Technologies works: evidence-led search strategy, senior delivery roles, transparent pricing and published editorial standards.",
   alternates: { canonical: "/about-us" },
+  ...share({
+    title: "About Us",
+    description: "How Digimark Technologies works: evidence-led search strategy, senior delivery roles, transparent pricing and published editorial standards.",
+    path: "/about-us",
+  }),
 };
 
 export default function AboutPage() {
@@ -21,8 +29,8 @@ export default function AboutPage() {
         eyebrow="About Digimark"
         title={
           <>
-            About Digimark Technologies: a digital marketing practice built on evidence, not{" "}
-            <span className="text-blue-500">assertion.</span>
+            About Digimark Technologies: a full-service digital marketing company built on
+            evidence, not <span className="text-blue-500">assertion.</span>
           </>
         }
         lead="We are an independent digital marketing practice. We publish how we work, what we charge and how we research — and we do not publish client claims, team bios or awards until they can be verified."
@@ -38,7 +46,7 @@ export default function AboutPage() {
         <div className="shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="reveal">
             <Eyebrow>The approach</Eyebrow>
-            <h2 className="h2 mt-4 text-ink">Discipline over showmanship</h2>
+            <h2 className="h2 mt-4 text-ink">Professional delivery, evidence at every step</h2>
           </div>
           <div className="prose-dg reveal max-w-none" data-delay="60">
             <p>
@@ -139,6 +147,27 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="border-y border-line bg-cloud-100 py-12 md:py-16">
+        <div className="shell grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-12">
+          <div>
+            <Eyebrow>Name clarification</Eyebrow>
+            <h2 className="h2 mt-3 text-navy-900">The right Digimark Technologies</h2>
+          </div>
+          <div>
+            <p className="text-[0.9rem] leading-relaxed text-muted">
+              Several unrelated companies use a similar name. Digimark Technologies is the US
+              digital marketing agency at digimarktechnologies.com, based in Sheridan, Wyoming, and
+              is not affiliated with Digimark Tech Solutions (India), DigiMark Technologies Ltd
+              (Bangladesh), Digimark (Italy) or Digimarc Corporation.
+            </p>
+            <Link href="/digimark-technologies" className="link-arrow mt-4">
+              Confirm our company details
+              <Icon name="arrow-right" size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <CtaBand
         title="Want to see whether we are a fit?"
         body="Tell us the target and the constraint. We will tell you honestly what we would do, what it takes, and whether we are the right team for it."
@@ -146,6 +175,15 @@ export default function AboutPage() {
         secondary={{ label: "Read our insights", href: "/blog" }}
       />
       <GetStartedForm />
+      <JsonLd
+        data={webPageSchema({
+          type: "AboutPage",
+          name: "About Digimark Technologies",
+          description:
+            "How Digimark Technologies runs search, AI visibility and performance marketing, and the standards the team is held to.",
+          path: "/about-us",
+        })}
+      />
     </>
   );
 }

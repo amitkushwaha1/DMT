@@ -9,6 +9,8 @@ import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
 import { AiHeroVisual, type HeroScene } from "@/components/site/AiHeroVisual";
+import { JsonLd } from "@/components/site/JsonLd";
+import { faqPageSchema, serviceSchema } from "@/lib/schema";
 
 export type SubPageProps = {
   eyebrow: string;
@@ -28,6 +30,7 @@ export type SubPageProps = {
   image?: { src: string; alt: string; caption?: string };
   heroArt?: { seed: string; type: HeroScene; label?: string; context?: { title?: string; query?: string; items?: string[]; points?: { title: string; detail?: string }[]; stats?: { value: string; label: string }[] }; whiteLabel?: boolean };
   cta?: { title?: string; body?: string; primary?: { label: string; href: string } };
+  path?: string;
   children?: React.ReactNode;
 };
 
@@ -49,8 +52,18 @@ export function SubPage({
   image,
   heroArt,
   cta,
+  path,
   children,
 }: SubPageProps) {
+  const faqLd = faqs && faqs.length ? faqPageSchema(faqs) : null;
+  const serviceLd = path
+    ? serviceSchema({
+        name: typeof title === "string" ? title : eyebrow,
+        description: lead,
+        path,
+      })
+    : null;
+
   return (
     <>
       <PageHero
@@ -100,7 +113,7 @@ export function SubPage({
           <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div className="reveal">
               <Eyebrow>Overview</Eyebrow>
-              <h2 className="h2 mt-4 text-navy-900">What this actually involves</h2>
+              <h2 className="h2 mt-4 text-navy-900">What the engagement covers</h2>
             </div>
             <div className="reveal prose-dg max-w-none" data-delay="60">
               {intro.map((p) => (
@@ -246,6 +259,8 @@ export function SubPage({
         secondary={{ label: "All services", href: "/services" }}
       />
       <GetStartedForm />
+      {serviceLd && <JsonLd data={serviceLd} />}
+      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

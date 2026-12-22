@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ChatWidgetLoader } from "@/components/site/ChatWidgetLoader";
-import { PREVIEW_MODE } from "@/lib/preview";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -28,12 +27,19 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    locale: "en_IN",
+    locale: "en_US",
     url: site.url,
     siteName: site.name,
     title: `${site.name} — search-first growth for the AI era`,
     description: site.description,
-    images: [{ url: "/images/og-cover.png", width: 1200, height: 630 }],
+    images: [
+      {
+        url: "/images/og-cover.png",
+        width: 1200,
+        height: 630,
+        alt: "Digimark Technologies - get found on Google, get quoted by AI",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -41,7 +47,17 @@ export const metadata: Metadata = {
     description: site.description,
     images: ["/images/og-cover.png"],
   },
-  robots: { index: !PREVIEW_MODE, follow: !PREVIEW_MODE },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   verification: {
     google: "VWscuvI5wkJvy9PtvAyfghezbU4t3Tr_HOdp1tFVHq8",
   },
@@ -54,28 +70,49 @@ const orgSchema = {
   "@id": `${site.url}/#organization`,
   name: site.name,
   legalName: site.legalName,
+  alternateName: ["Digimark", "Digimark Technologies Agency"],
+  disambiguatingDescription:
+    "Digimark Technologies is a US digital marketing agency at digimarktechnologies.com, headquartered in Sheridan, Wyoming. It is not affiliated with Digimark Tech Solutions (India), DigiMark Technologies Ltd (Bangladesh), Digimark (Italy) or Digimarc Corporation.",
   url: site.url,
   description: site.description,
   email: site.email,
   telephone: site.phoneUS.replace(/[^\d+]/g, ""),
-  // External profiles that confirm this entity. Add social/directory URLs here.
-  sameAs: [site.url, ...site.profiles],
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "sales",
-    email: site.email,
-    telephone: site.phoneIN.replace(/[^\d+]/g, ""),
-    availableLanguage: ["en"],
-  },
+  // External profiles that confirm this entity. Add real social/directory URLs
+  // to site.profiles; until then, omit sameAs rather than point at ourselves.
+  ...(site.profiles.length ? { sameAs: site.profiles } : {}),
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: site.email,
+      telephone: site.phoneIN.replace(/[^\d+]/g, ""),
+      areaServed: "IN",
+      availableLanguage: ["en", "hi"],
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: site.email,
+      telephone: site.phoneUS.replace(/[^\d+]/g, ""),
+      areaServed: "US",
+      availableLanguage: ["en"],
+    },
+  ],
   logo: {
     "@type": "ImageObject",
-    url: `${site.url}/icon.svg`,
+    url: `${site.url}/brand/digimark-logo.png`,
+    width: 1200,
+    height: 264,
   },
-  image: `${site.url}/opengraph-image`,
+  image: `${site.url}/images/og-cover.png`,
+  slogan: site.tagline,
   address: {
     "@type": "PostalAddress",
-    addressCountry: "US",
-    addressRegion: "United States",
+    streetAddress: site.address.line1,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
   },
   areaServed: ["IN", "US", "GB", "AE"],
   knowsAbout: [
@@ -94,6 +131,8 @@ const websiteSchema = {
   "@id": `${site.url}/#website`,
   url: site.url,
   name: site.name,
+  alternateName: ["Digimark", "Digimark Technologies Agency"],
+  inLanguage: "en-US",
   publisher: { "@id": `${site.url}/#organization` },
 };
 

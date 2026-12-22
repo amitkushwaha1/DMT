@@ -12,6 +12,7 @@ import { hirePath, pricingPath, servicePath, whiteLabelPath } from "@/lib/paths"
 const postSlugs = new Set(posts.map((post) => post.slug));
 
 const knownFirst = new Set<string>([
+  "404",
   "about-us",
   "ai-audit",
   "ai-marketing",
@@ -21,12 +22,12 @@ const knownFirst = new Set<string>([
   "badges",
   "blog",
   "brand",
-  "careers",
   "case-studies",
   "certs",
   "cities",
   "contact",
   "content-status",
+  "digimark-technologies",
   "flags",
   "geo-aeo-services",
   "hire",
@@ -34,7 +35,6 @@ const knownFirst = new Set<string>([
   "industries",
   "locations",
   "logos",
-  "opengraph-image",
   "pricing",
   "privacy-policy",
   "services",
@@ -54,18 +54,24 @@ const knownFirst = new Set<string>([
   ]),
 ]);
 
-function notFoundPage() {
-  return new NextResponse(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Digimark Technologies</title></head><body style="font-family:system-ui,sans-serif;background:#112D4E;color:#F9F7F7;margin:0;display:grid;min-height:100vh;place-items:center;text-align:center;padding:2rem"><div><p style="letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;color:#DBE2EF">Error 404</p><h1 style="font-size:clamp(2rem,5vw,3.4rem);margin:.6rem 0">This page did not make the index</h1><p style="max-width:38rem;color:#DBE2EF;line-height:1.6">The link is broken, the page moved, or it never existed.</p><p style="margin-top:1.5rem"><a href="/" style="color:#3F72AF;font-weight:600">Back to home</a></div></body></html>`,
-    {
-      status: 404,
-      headers: {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "public, max-age=0, must-revalidate",
-        "X-Robots-Tag": "noindex",
-      },
+function passThrough() {
+  const response = NextResponse.next();
+  response.headers.append("Vary", "Accept");
+  return response;
+}
+
+function notFoundResponse(request: NextRequest) {
+  const url = request.nextUrl.clone();
+  url.pathname = "/404";
+  url.search = "";
+  return NextResponse.rewrite(url, {
+    status: 404,
+    headers: {
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Robots-Tag": "noindex",
+      Vary: "Accept",
     },
-  );
+  });
 }
 
 function isKnownSlug(prefix: string, slug: string): boolean | null {
@@ -123,16 +129,16 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const segments = pathname.split("/").filter(Boolean);
   const first = segments[0] ?? "";
-  if (
-    first &&
+  const unknownFirst =
+    Boolean(first) &&
     !knownFirst.has(first) &&
     !first.startsWith(".") &&
-    !first.includes(".")
-  ) {
-    return notFoundPage();
-  }
-  if (segments.length === 2 && isKnownSlug(segments[0], segments[1]) === false) {
-    return notFoundPage();
+    !first.includes(".");
+  const unknownSlug =
+    segments.length === 2 && isKnownSlug(segments[0], segments[1]) === false;
+  // Serve the branded 404 page with a real 404 status.
+  if (unknownFirst || unknownSlug) {
+    return notFoundResponse(request);
   }
 
   const accept = request.headers.get("accept") ?? "";
@@ -169,9 +175,7 @@ export function proxy(request: NextRequest) {
     });
   }
 
-  const response = NextResponse.next();
-  response.headers.append("Vary", "Accept");
-  return response;
+  return passThrough();
 }
 
 export const config = {

@@ -4,6 +4,7 @@ import { SubPage } from "@/components/site/SubPage";
 import { hireBySlug, hirePages } from "@/lib/hire";
 import { hirePath } from "@/lib/paths";
 import { usOfficeFaq } from "@/lib/faq";
+import { share } from "@/lib/metadata";
 
 type Params = { slug: string };
 
@@ -16,11 +17,16 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const page = hireBySlug[slug];
-  if (!page) return {};
+  if (!page) notFound();
   return {
     title: page.name,
     description: page.lead,
     alternates: { canonical: hirePath(page.slug) },
+    ...share({
+      title: page.name,
+      description: page.lead,
+      path: hirePath(page.slug),
+    }),
   };
 }
 
@@ -33,6 +39,7 @@ export default async function HirePage({ params }: { params: Promise<Params> }) 
     <SubPage
       eyebrow={page.eyebrow}
       title={`${page.name}: ${page.title}`}
+      path={hirePath(page.slug)}
       lead={page.lead}
       crumbs={[{ label: "Hire", href: "/hire-seo-expert" }, { label: page.name }]}
       meta={page.meta}

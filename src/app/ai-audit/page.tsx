@@ -5,12 +5,21 @@ import { Accordion } from "@/components/site/Accordion";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Icon } from "@/components/Icon";
 import { usDeliveryFaq } from "@/lib/faq";
+import { breadcrumbSchema, faqPageSchema, serviceSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "AI visibility audit",
+  title: "AI Visibility Audit",
   description:
-    "See how ChatGPT, Gemini, Perplexity and Google AI describe your brand — who they cite, what they get wrong, and what to fix first. Delivered in five working days.",
+    "See how ChatGPT, Gemini, Perplexity and Google AI describe your brand — who they cite, what is wrong, and the priority fixes. Delivered in five working days.",
   alternates: { canonical: "/ai-audit" },
+  ...share({
+    title: "AI Visibility Audit",
+    description:
+      "See how ChatGPT, Gemini, Perplexity and Google AI describe your brand — who they cite, what is wrong, and the priority fixes. Delivered in five working days.",
+    path: "/ai-audit",
+  }),
 };
 
 const reportItems = [
@@ -55,9 +64,49 @@ const deliverables = [
   },
 ];
 
+const auditTypes = [
+  {
+    term: "AI visibility audit",
+    def: "Tracks whether your brand appears in answer-engine responses, how often it is cited and which competitors share the same answer.",
+  },
+  {
+    term: "LLM visibility audit",
+    def: "The same measurement focused on large language models such as ChatGPT, Claude, Gemini and Perplexity, with the raw prompt log included.",
+  },
+  {
+    term: "AI brand audit",
+    def: "Reviews factual accuracy and consistency: what each model says about your product, pricing, positioning and credentials, and the sources it repeats.",
+  },
+  {
+    term: "Semantic audit",
+    def: "Checks whether your services, locations, expertise and entity details are clear enough for models to retrieve, understand and quote.",
+  },
+];
+
+const audiences = [
+  {
+    title: "Large brands & multi-market teams",
+    body: "Use the standard 20-prompt audit as a baseline, then expand prompts by product line, region or buyer group so leadership sees share of voice by market.",
+    href: "/enterprise-seo-services",
+    linkLabel: "Enterprise search programmes",
+  },
+  {
+    title: "Agencies & white-label partners",
+    body: "Run the audit under your brand for client pitches or reporting. White-label reporting and prompts can be adapted to your templates.",
+    href: "/white-label-ai-services",
+    linkLabel: "White label AI services",
+  },
+  {
+    title: "Speakers, experts & personal brands",
+    body: "Test the questions event organisers and clients ask an assistant, check how your name and expertise are cited, and fix the profiles or pages models rely on.",
+    href: "/contact",
+    linkLabel: "Request an audit",
+  },
+];
+
 const faqs = [
   {
-    q: "Is the audit really free?",
+    q: "How much does an AI visibility audit cost?",
     a: "The full audit is complimentary for brands with an active SEO or paid programme of $2,000+ per month, or for qualified agency partners. Otherwise it is a fixed $499, credited in full against your first month if you engage us.",
   },
   {
@@ -72,9 +121,42 @@ const faqs = [
     q: "Can you guarantee we will be cited afterwards?",
     a: "No, and we will not pretend otherwise. Models are probabilistic and change often. We improve the inputs that correlate with citation and re-test the same prompt set monthly so progress is visible.",
   },
+  {
+    q: "What is the difference between an AI visibility audit and an LLM visibility audit?",
+    a: "They describe the same core measurement. AI visibility audit is the broader term and covers ChatGPT, Gemini, Perplexity, Google AI and Copilot. LLM visibility audit usually refers to testing large language models such as ChatGPT, Claude, Gemini and Perplexity.",
+  },
+  {
+    q: "What does an AI brand audit check?",
+    a: "An AI brand audit checks whether models describe your business accurately — product, pricing, positioning, locations and credentials — and which sources they repeat. We log every factual error and show which page or citation is most likely feeding it.",
+  },
+  {
+    q: "Do you run AI visibility audits for large brands and enterprise teams?",
+    a: "Yes. The standard 20-prompt audit is the baseline. For larger or multi-market teams we can expand the prompt set by product line, market or buyer group, and extend the technical review of the pages models rely on.",
+  },
+  {
+    q: "Can you run an AI visibility audit for speakers, coaches and personal brands?",
+    a: "Yes. We build the prompt set around the questions event organisers, buyers or clients ask, then check how your name, expertise and supporting profiles are cited and described.",
+  },
+  {
+    q: "Is a semantic audit included?",
+    a: "Yes. The audit includes a semantic review of how your brand, services and topics are defined on your site and across the sources models cite, so you can fix ambiguous or conflicting descriptions at the source.",
+  },
+  {
+    q: "What is an AI readiness audit?",
+    a: "AI readiness is the technical foundation that lets answer engines reach and quote you: crawler access, clean HTML, structured data, llms.txt and clear definitions. We check those in the technical AI-readiness section of the audit.",
+  },
 ];
 
 export default function AiAuditPage() {
+  const allFaqs = [...faqs, usDeliveryFaq("AI visibility audits")];
+  const faqLd = faqPageSchema(allFaqs);
+  const serviceLd = serviceSchema({
+    name: "AI visibility audit",
+    description:
+      "An AI visibility audit — also called an LLM visibility audit or AI brand audit — covering how ChatGPT, Gemini, Perplexity and Google AI answers describe your brand, with a prioritised fix list.",
+    path: "/ai-audit",
+  });
+
   return (
     <>
       {/* HERO */}
@@ -151,11 +233,46 @@ export default function AiAuditPage() {
         </div>
       </section>
 
+      {/* DEFINITION */}
+      <section className="border-b border-line bg-white py-14 md:py-16">
+        <div className="shell grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          <div className="reveal">
+            <Eyebrow>Definition</Eyebrow>
+            <h2 className="h2 mt-4 text-navy-900">What is an AI visibility audit?</h2>
+            <p className="lead mt-4">
+              An AI visibility audit tests the questions your buyers ask ChatGPT, Gemini, Perplexity
+              and Google AI, then measures whether your brand is mentioned, cited and described
+              accurately. It combines a semantic audit of your public content with an AI-readiness
+              check of your site, so you see both what answer engines say today and which changes
+              will improve them.
+            </p>
+            <p className="mt-4 text-[0.9rem] leading-relaxed text-muted">
+              It is also called an LLM visibility audit or AI brand audit. Every report uses one
+              prompt set scored consistently, so you can compare your brand with the competitors
+              named in the same answers.
+            </p>
+          </div>
+          <div className="reveal rounded-2xl border border-line bg-cloud-50 p-6" data-delay="60">
+            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-muted">
+              Audits we span
+            </p>
+            <dl className="mt-4 space-y-4">
+              {auditTypes.map((t) => (
+                <div key={t.term}>
+                  <dt className="text-[0.9rem] font-semibold text-navy-900">{t.term}</dt>
+                  <dd className="mt-1 text-[0.83rem] leading-relaxed text-muted">{t.def}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
       {/* DELIVERABLES */}
       <section className="shell py-16 md:py-20">
         <div className="reveal max-w-2xl">
           <Eyebrow>What you get</Eyebrow>
-          <h2 className="h2 mt-4 text-navy-900">A diagnosis, not a dashboard</h2>
+          <h2 className="h2 mt-4 text-navy-900">A clear visibility diagnosis, not another dashboard</h2>
           <p className="lead mt-4">
             Most AI-visibility tools give you a score. Scores do not tell you what to publish on
             Monday. This does.
@@ -234,7 +351,7 @@ export default function AiAuditPage() {
                 "You already invest in SEO and content",
                 "You sell a considered purchase, not an impulse buy",
               ].map((i) => (
-                <li key={i} className="flex items-start gap-2.5 text-[0.86rem] text-[#112D4E]">
+                <li key={i} className="flex items-start gap-2.5 text-[0.86rem] text-[#111111]">
                   <Icon name="check" size={14} className="mt-0.5 shrink-0 text-gold-600" />
                   {i}
                 </li>
@@ -260,6 +377,43 @@ export default function AiAuditPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* AUDIENCES */}
+      <section className="border-t border-line bg-white py-14 md:py-16">
+        <div className="shell">
+          <div className="reveal max-w-2xl">
+            <Eyebrow>Who it&apos;s for</Eyebrow>
+            <h2 className="h2 mt-4 text-navy-900">
+              AI visibility audits for large brands, agencies and personal brands
+            </h2>
+            <p className="lead mt-4">
+              The core audit is the same 20-prompt baseline. What changes is the prompt set, the
+              markets you care about and the depth of the technical review.
+            </p>
+          </div>
+          <div className="mt-9 grid gap-4 md:grid-cols-3">
+            {audiences.map((a, i) => (
+              <div
+                key={a.title}
+                className="reveal rounded-2xl border border-line bg-cloud-50 p-6"
+                data-delay={i * 50}
+              >
+                <h3 className="text-[1rem] font-semibold tracking-tight text-navy-900">
+                  {a.title}
+                </h3>
+                <p className="mt-2 text-[0.84rem] leading-relaxed text-muted">{a.body}</p>
+                <Link
+                  href={a.href}
+                  className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-blue-600 underline"
+                >
+                  {a.linkLabel}
+                  <Icon name="arrow-right" size={13} />
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -317,10 +471,13 @@ export default function AiAuditPage() {
             </p>
           </div>
           <div className="reveal" data-delay="60">
-            <Accordion items={[...faqs, usDeliveryFaq("AI visibility audits")]} />
+            <Accordion items={allFaqs} />
           </div>
         </div>
       </section>
+      <JsonLd data={serviceLd} />
+      <JsonLd data={breadcrumbSchema([{ name: "AI visibility audit", path: "/ai-audit" }])} />
+      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

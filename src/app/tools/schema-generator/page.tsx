@@ -6,12 +6,21 @@ import { SchemaGenerator } from "@/components/site/SchemaGenerator";
 import { Accordion } from "@/components/site/Accordion";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
+import { faqPageSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
+import { site } from "@/lib/site";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Free schema generator",
   description:
     "Generate valid Organization, LocalBusiness or Service JSON-LD in seconds. Copy it or download the file — no email required.",
   alternates: { canonical: "/tools/schema-generator" },
+  ...share({
+    title: "Free schema generator",
+    description: "Generate valid Organization, LocalBusiness or Service JSON-LD in seconds. Copy it or download the file — no email required.",
+    path: "/tools/schema-generator",
+  }),
 };
 
 const faqs = [
@@ -34,6 +43,20 @@ const faqs = [
 ];
 
 export default function SchemaGeneratorPage() {
+  const faqLd = faqPageSchema(faqs);
+  const appLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Schema generator",
+    url: `${site.url}/tools/schema-generator`,
+    description:
+      "Build Organization, LocalBusiness and Service structured data, then copy the JSON-LD into any CMS.",
+    applicationCategory: "SEO tool",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@id": `${site.url}/#organization` },
+  };
+
   return (
     <>
       <PageHero
@@ -67,7 +90,7 @@ export default function SchemaGeneratorPage() {
         <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <Eyebrow>Why it matters</Eyebrow>
-            <h2 className="h2 mt-4 text-navy-900">The machine-readable version of your story</h2>
+            <h2 className="h2 mt-4 text-navy-900">Structured data, written for search engines</h2>
             <p className="lead mt-4">
               Schema does not rank a page by itself. It stops engines and assistants guessing — and
               guessing is where brands get described incorrectly.
@@ -115,6 +138,8 @@ export default function SchemaGeneratorPage() {
         primary={{ label: "Request a free review", href: "/contact" }}
         secondary={{ label: "AI visibility audit", href: "/ai-audit" }}
       />
+      <JsonLd data={appLd} />
+      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { pricingPath, servicePath } from "@/lib/paths";
+import { plans, addOns } from "@/lib/pricing";
 import { planPages } from "@/lib/planPages";
 import { areaPages } from "@/lib/areas";
 import { industryPages } from "@/lib/industryPages";
@@ -27,7 +28,7 @@ const tools = [
     name: "get_pricing",
     title: "Get published pricing",
     description:
-      "Return the exact published prices for SEO, PPC, social media, web development and mobile app plans.",
+      "Return the published retainer prices, per-service plan prices and fixed-scope project fees.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -50,16 +51,32 @@ const tools = [
   },
 ];
 
-const pricing = Object.values(planPages).map((page) => ({
-  vertical: page.heroTitle.replace(/ Pricing$/, ""),
-  url: `${site.url}${pricingPath(page.slug)}`,
-  plans: page.plans.map((plan) => ({
+const pricing = {
+  url: `${site.url}/pricing`,
+  currency: "USD",
+  retainers: plans.map((plan) => ({
     name: plan.name,
     price: plan.price,
-    cadence: plan.cadence ?? null,
-    summary: plan.summary ?? null,
+    cadence: plan.cadence,
+    summary: plan.summary,
+    includes: plan.includes,
   })),
-}));
+  services: Object.values(planPages).map((page) => ({
+    name: page.heroTitle,
+    url: `${site.url}${pricingPath(page.slug)}`,
+    plans: page.plans.map((plan) => ({
+      name: plan.name,
+      price: plan.price,
+      cadence: plan.cadence ?? null,
+      summary: plan.summary ?? null,
+    })),
+  })),
+  projects: addOns.map((addOn) => ({
+    name: addOn.name,
+    price: addOn.price,
+    note: addOn.note,
+  })),
+};
 
 function runTool(name: string) {
   switch (name) {
@@ -72,6 +89,7 @@ function runTool(name: string) {
         email: site.email,
         phoneUS: site.phoneUS,
         phoneIN: site.phoneIN,
+        address: site.addressLine,
         services: services.length,
         markets: areaPages.length,
         contactUrl: `${site.url}/contact`,
@@ -156,7 +174,7 @@ export async function POST(request: Request) {
           version: "1.0.0",
         },
         instructions:
-          "Read-only tools for Digimark Technologies. Use get_pricing for exact plan prices and get_company for contact details.",
+          "Read-only tools for Digimark Technologies. Use get_pricing for retainer prices, per-service plan prices and get_company for contact details.",
       });
     case "notifications/initialized":
       return new Response(null, { status: 202, headers: corsHeaders() });

@@ -2,6 +2,7 @@ import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { servicePath, whiteLabelPath, pricingPath, locationPath } from "@/lib/paths";
 import { whiteLabelPages } from "@/lib/whiteLabel";
+import { plans, addOns } from "@/lib/pricing";
 import { planPages } from "@/lib/planPages";
 import { areaPages } from "@/lib/areas";
 import { industryPages } from "@/lib/industryPages";
@@ -11,6 +12,7 @@ const contact = {
   email: site.email,
   phoneUS: site.phoneUS,
   phoneIN: site.phoneIN,
+  address: site.addressLine,
   contactUrl: `${site.url}/contact`,
 };
 
@@ -20,6 +22,7 @@ function footer() {
     `- Email: ${contact.email}`,
     `- US phone: ${contact.phoneUS}`,
     `- India phone: ${contact.phoneIN}`,
+    `- Office: ${contact.address}`,
     `- Contact form: ${contact.contactUrl}`,
     "",
     `Canonical site: ${site.url}`,
@@ -39,18 +42,28 @@ function servicesList() {
 function pricingList() {
   return [
     "## Pricing",
-    "Fixed monthly plans. Prices are published, not quoted on request.",
+    "Fixed monthly fees. Prices are published, not quoted on request.",
+    "",
+    "### Programme retainers",
+    ...plans.flatMap((plan) => [
+      `- ${plan.name} — ${plan.price} ${plan.cadence}`,
+      `  ${plan.summary}`,
+    ]),
+    "",
+    "### Service plans",
     ...Object.values(planPages).flatMap((page) => [
-      "",
-      `### ${page.heroTitle}`,
+      `#### ${page.heroTitle}`,
       ...page.plans.map(
         (plan) =>
-          `- ${plan.name}: ${plan.price}${plan.cadence ? ` ${plan.cadence}` : ""}${
-            plan.summary ? ` — ${plan.summary}` : ""
-          }`,
+          `- ${plan.name}: ${plan.price}${plan.cadence ? ` ${plan.cadence}` : ""}`,
       ),
-      `- Full detail: ${site.url}${pricingPath(page.slug)}`,
+      `Full detail: ${site.url}${pricingPath(page.slug)}`,
+      "",
     ]),
+    "### Fixed-scope project work",
+    ...addOns.map((addOn) => `- ${addOn.name}: ${addOn.price} — ${addOn.note}`),
+    "",
+    `Full detail: ${site.url}/pricing`,
   ].join("\n");
 }
 
@@ -86,7 +99,7 @@ function homeMarkdown() {
     `# ${site.name}`,
     `> ${site.tagline}. ${site.description}`,
     "",
-    "Digimark Technologies is an AI-first digital marketing agency working with brands across the United States and Canada. One senior team runs technical SEO, editorial content, digital PR, paid media and AI search visibility (GEO and AEO) as a single programme.",
+    "Digimark Technologies is a full-service digital marketing company with its US office in Sheridan, Wyoming and a delivery team in India, serving clients across the United States, Canada, the UK, the UAE and Australia. One senior team runs technical SEO, editorial content, digital PR, paid media and AI search visibility (GEO and AEO) as a single programme.",
     "",
     servicesList(),
     "",
@@ -375,22 +388,10 @@ export function markdownForPath(rawPath: string): string | null {
       `- Email: ${site.email}`,
       `- US phone: ${site.phoneUS}`,
       `- India phone: ${site.phoneIN}`,
+      `- Office: ${site.addressLine}`,
       `- Form: ${site.url}/contact`,
       "",
       "Your brief should cover the market, current visibility, priorities and what success looks like.",
-    ].join("\n");
-  }
-
-  if (path === "/case-studies") {
-    return [
-      `# Engagement patterns — ${site.name}`,
-      "> How our engagements are shaped.",
-      "",
-      "We publish engagement shapes rather than unverifiable client logos: retainers, project work, white-label pods and enterprise programmes.",
-      "",
-      `Details: ${site.url}/case-studies`,
-      "",
-      footer(),
     ].join("\n");
   }
 

@@ -1,7 +1,6 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { CosmicOrb } from "@/components/site/CosmicOrb";
+import Link from "next/link";import { CosmicOrb } from "@/components/site/CosmicOrb";
 import { AeoGeo } from "@/components/site/AeoGeo";
 import { AiPlatformsSection } from "@/components/site/AiPlatformsSection";
 import { Recognition } from "@/components/site/Recognition";
@@ -19,20 +18,24 @@ import { usOfficeFaq } from "@/lib/faq";
 
 import { services } from "@/lib/services";
 import { servicePath } from "@/lib/paths";
+import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
+import { site } from "@/lib/site";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Digital Marketing Agency in USA | SEO, PPC & Web Design - Digimark",
+    absolute: "Digimark Technologies | Digital Marketing Agency USA",
   },
   description:
-    "Digimark is a digital marketing agency in the USA delivering SEO, PPC, web design and AI search (GEO & AEO) that turns visibility into qualified pipeline.",
+    "Digimark Technologies is a full-service digital marketing agency in Sheridan, Wyoming, delivering SEO, AI search optimisation, PPC, social media and web development.",
   alternates: { canonical: "/" },
-  openGraph: {
-    title: "Digital Marketing Agency in USA | SEO, PPC & Web Design - Digimark",
+  ...share({
+    title: "Digimark Technologies | Digital Marketing Agency USA",
     description:
-      "SEO, PPC, web design and AI search visibility for businesses across the United States. One team for Google rankings, AI citations and pipeline.",
-    url: "/",
-  },
+      "Full-service digital marketing agency: SEO, AI search visibility (GEO & AEO), PPC, social media and web development under one senior team.",
+    path: "/",
+  }),
 };
 
 const faqSchema = {
@@ -97,17 +100,55 @@ const reasons = [
 ];
 
 export default function HomePage() {
+  const homeLd = webPageSchema({
+    name: "Digimark Technologies — digital marketing agency",
+    description: site.description,
+    path: "/",
+  });
+  const servicesLd = itemListSchema({
+    name: "Digital marketing services",
+    path: "/services",
+    items: services.map((service) => ({ name: service.name, path: servicePath(service.slug) })),
+  });
+  const homeBreadcrumbLd = breadcrumbSchema([]);
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Digital marketing services",
+    serviceType: "Digital marketing",
+    description: site.description,
+    url: `${site.url}/services/`,
+    provider: {
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: site.url,
+    },
+    areaServed: ["United States", "India", "United Kingdom", "United Arab Emirates", "Canada"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Digital marketing services",
+      itemListElement: services.slice(0, 15).map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.name,
+          url: `${site.url}${servicePath(service.slug)}/`,
+        },
+      })),
+    },
+  };
+
   return (
     <>
       {/* ---------------- HERO ---------------- */}
       <section className="relative overflow-hidden bg-cloud-50">
         <div className="shell relative grid items-center gap-12 pb-14 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-20 lg:pt-16">
           <div className="reveal">
-            <p className="text-[0.78rem] font-medium text-muted">
-              AI search, SEO and paid media
-            </p>
+            <Eyebrow icon="sparkles">AI search, SEO and paid media</Eyebrow>
 
-            <h1 className="font-hero mt-4 max-w-[660px] text-[1.6rem] font-semibold leading-[1.15] tracking-[-0.02em] text-navy-900 sm:text-[1.85rem] lg:text-[2.05rem]">
+            <h1 className="font-hero mt-4 max-w-[660px] text-[2.1rem] font-semibold leading-[1.12] tracking-[-0.025em] text-navy-900 sm:text-[2.25rem] lg:text-[2.5rem]">
+              <span className="sr-only">Digimark Technologies: </span>
               AEO, GEO, SEO &amp;
               <br />
               Digital Marketing Strategies
@@ -116,8 +157,8 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-5 max-w-[540px] text-[1rem] leading-relaxed text-muted">
-              One team runs technical SEO, answer-engine optimisation and paid media. The work is
-              measured on qualified pipeline, not sessions.
+              Digimark Technologies runs technical SEO, answer-engine optimisation and paid media as
+              one full-service team. The work is measured on qualified pipeline, not sessions.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.78rem] text-muted">
@@ -168,9 +209,9 @@ export default function HomePage() {
             </span>
             <div className="flex flex-1 flex-wrap items-center gap-x-8 gap-y-4">
               {[
-                { value: 12, suffix: "+", label: "Countries served", tone: "text-[#35649B]" },
-                { value: 1100, suffix: "+", label: "Projects delivered", tone: "text-[#112D4E]" },
-                { value: 7, suffix: "X", label: "Revenue growth", tone: "text-[#3F72AF]" },
+                { value: 12, suffix: "+", label: "Countries served", tone: "text-[#9C2B08]" },
+                { value: 1100, suffix: "+", label: "Projects delivered", tone: "text-[#111111]" },
+                { value: 7, suffix: "X", label: "Revenue growth", tone: "text-[#B8340C]" },
               ].map((s) => (
                 <div key={s.label} className="flex items-baseline gap-2.5">
                   <Counter
@@ -190,7 +231,7 @@ export default function HomePage() {
           {/* capabilities marquee */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
             <span className="w-44 shrink-0 text-[0.75rem] font-medium text-muted">Capabilities</span>
-            <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#112D4E_8%,#112D4E_92%,transparent)]">
+            <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#111111_8%,#111111_92%,transparent)]">
               <div className="marquee marquee-capabilities">
                 {[0, 1].map((copy) => (
                   <div
@@ -201,10 +242,10 @@ export default function HomePage() {
                     {capabilities.map((item) => (
                       <span
                         key={item}
-                        className="flex shrink-0 items-center gap-3 pr-9 text-[0.95rem] font-medium tracking-[-0.01em] text-[#112D4E]"
+                        className="flex shrink-0 items-center gap-3 pr-9 text-[0.95rem] font-medium tracking-[-0.01em] text-[#111111]"
                       >
                         {item}
-                        <span className="h-1 w-1 rounded-full bg-[#C9D3E2]" aria-hidden="true" />
+                        <span className="h-1 w-1 rounded-full bg-[#DDE3EC]" aria-hidden="true" />
                       </span>
                     ))}
                   </div>
@@ -215,20 +256,24 @@ export default function HomePage() {
         </div>
       </section>
 
+      <AiPlatformsSection />
+
+      <AeoGeo />
+
       {/* ---------------- WHY ---------------- */}
       <section className="border-y border-line bg-cloud-100 py-16 md:py-24">
         <div className="shell">
           <div className="reveal mx-auto max-w-3xl text-center">
             <Eyebrow>Why Digimark</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">
-              One team for search, AI answers and{" "}
+              One senior team across search, AI, content and{" "}
               <span className="text-blue-600">
-                revenue
+                paid media
               </span>
             </h2>
             <p className="lead mx-auto mt-4 max-w-2xl">
-              Most agencies optimise one surface and report on it. We plan the whole journey — the
-              search result, the answer, the landing page and the pipeline behind it.
+              Full-service does not mean generalist. One senior team plans the whole journey — the
+              search result, the AI answer, the landing page and the pipeline behind it.
             </p>
           </div>
 
@@ -261,11 +306,11 @@ export default function HomePage() {
               eyebrow="What we do"
               title={
                 <>
-                  Every service you need,
+                  Full-service digital marketing,
                   <br className="hidden md:block" /> under one roof
                 </>
               }
-              lead="One growth engine, twelve connected services — search, AI answers, content, paid media and web. Pick one, or let us build the whole programme."
+              lead="Fifteen connected services across search, AI answers, content, paid media and web. Pick one, or let us run the whole programme."
             />
             <Link href="/services" className="link-arrow shrink-0">
               All services
@@ -284,11 +329,10 @@ export default function HomePage() {
                 <span
                   className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors group-hover:text-white ${
                     [
-                      "bg-[#3F72AF]/12 text-[#35649B] group-hover:bg-[#3F72AF]",
-                      "bg-[#112D4E]/10 text-[#112D4E] group-hover:bg-[#112D4E]",
-                      "bg-[#3F72AF]/10 text-[#3F72AF] group-hover:bg-[#3F72AF]",
-                      "bg-[#DBE2EF] text-[#112D4E] group-hover:bg-[#3F72AF]",
-                    ][i % 4]
+                      "bg-[#E24706]/12 text-[#B8340C] group-hover:bg-[#E24706]",
+                      "bg-[#9C2B08]/10 text-[#9C2B08] group-hover:bg-[#9C2B08]",
+                      "bg-[#111111]/8 text-[#111111] group-hover:bg-[#111111]",
+                    ][i % 3]
                   }`}
                 >
                   <Icon name={s.icon as never} size={19} />
@@ -364,7 +408,9 @@ export default function HomePage() {
         <div className="shell">
           <div className="reveal mx-auto max-w-2xl text-center">
             <Eyebrow>How we work</Eyebrow>
-            <h2 className="h2 mt-4 text-navy-900">A growth loop, not a launch</h2>
+            <h2 className="h2 mt-4 text-navy-900">
+              A structured delivery process, reviewed every 30 days
+            </h2>
             <p className="lead mt-4">
               Six stages, a named owner and a review every thirty days. The programme gets sharper
               each quarter instead of bloating.
@@ -452,7 +498,7 @@ export default function HomePage() {
           <div className="reveal">
             <Eyebrow>USA coverage</Eyebrow>
             <h2 className="h2 mt-4 text-navy-900">
-              A US digital marketing team that works on your clock
+              A US digital marketing team built around your markets
             </h2>
             <p className="lead mt-4">
               One team, US working hours and reporting built around the markets you actually sell in —
@@ -546,10 +592,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <AiPlatformsSection />
-
-      <AeoGeo />
-
       <Recognition />
 
       {/* ---------------- FAQ ---------------- */}
@@ -572,6 +614,10 @@ export default function HomePage() {
       {/* ---------------- GET STARTED ---------------- */}
       <GetStartedForm />
 
+      <JsonLd data={homeLd} />
+      <JsonLd data={servicesLd} />
+      <JsonLd data={serviceLd} />
+      <JsonLd data={homeBreadcrumbLd} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

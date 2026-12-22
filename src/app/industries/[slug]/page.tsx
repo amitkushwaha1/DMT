@@ -9,6 +9,9 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
 import { industryPageBySlug, industryPages } from "@/lib/industryPages";
 import { usDeliveryFaq } from "@/lib/faq";
+import { faqPageSchema, serviceSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/site/JsonLd";
+import { share } from "@/lib/metadata";
 
 type Params = { slug: string };
 
@@ -21,11 +24,16 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const page = industryPageBySlug[slug];
-  if (!page) return {};
+  if (!page) notFound();
   return {
     title: `${page.name} SEO & growth`,
     description: page.lead,
     alternates: { canonical: `/industries/${page.slug}` },
+    ...share({
+      title: `${page.name} SEO & growth`,
+      description: page.lead,
+      path: `/industries/${page.slug}`,
+    }),
   };
 }
 
@@ -33,6 +41,14 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
   const { slug } = await params;
   const page = industryPageBySlug[slug];
   if (!page) notFound();
+
+  const faqs = [...page.faqs, usDeliveryFaq(`${page.name} marketing`)];
+  const faqLd = faqPageSchema(faqs);
+  const serviceLd = serviceSchema({
+    name: `${page.name} marketing`,
+    description: page.lead,
+    path: `/industries/${page.slug}`,
+  });
 
   return (
     <>
@@ -122,7 +138,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
               and we will send a scoping note.
             </p>
           </div>
-          <Accordion items={[...page.faqs, usDeliveryFaq(`${page.name} marketing`)]} />
+          <Accordion items={faqs} />
         </div>
       </section>
 
@@ -133,6 +149,8 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
         secondary={{ label: "All industries", href: "/industries" }}
       />
       <GetStartedForm />
+      <JsonLd data={serviceLd} />
+      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

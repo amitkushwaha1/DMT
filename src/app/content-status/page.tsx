@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   title: "Content status",
   description:
     "What is published, what was removed, and which business details are still required before this site can be indexed.",
-  robots: { index: false, follow: false },
   alternates: { canonical: "/content-status" },
 };
 
@@ -19,7 +18,7 @@ const removed = [
   "Case studies, client results and average-lift statistics",
   "Team names, bios, credentials and author personas",
   "Awards, certifications and partner badges",
-  "Office address, phone numbers, WhatsApp, email and map",
+  "Unverified office claims and map embeds",
   "Social profiles, company history claims and newsroom items",
   "City/area landing pages with unverified local claims",
   "Industry × solution template pages",
@@ -62,8 +61,8 @@ export default function ContentStatusPage() {
             <ul className="mt-5 space-y-2.5">
               {removed.map((r) => (
                 <li key={r} className="flex items-start gap-2.5 rounded-xl bg-cloud-50 px-4 py-3">
-                  <Icon name="minus" size={14} className="mt-0.5 shrink-0 text-[#112D4E]" />
-                  <span className="text-[0.83rem] leading-relaxed text-[#112D4E]">{r}</span>
+                  <Icon name="minus" size={14} className="mt-0.5 shrink-0 text-[#111111]" />
+                  <span className="text-[0.83rem] leading-relaxed text-[#111111]">{r}</span>
                 </li>
               ))}
             </ul>
