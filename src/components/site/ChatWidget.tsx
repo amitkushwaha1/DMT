@@ -41,101 +41,109 @@ const kb: { test: RegExp; answer: Answer }[] = [
   {
     test: /\bseo\b/i,
     answer: {
-      text: "SEO is sold two ways: a single-service plan, or a full programme across several services.",
+      text: "Here are our SEO plans. Gold is the most popular.",
       rows: [
-        { label: "SEO plans", value: "from $499 / month" },
-        { label: "Foundation retainer", value: "$2,500 / month" },
-        { label: "Growth retainer", value: "$6,500 / month" },
+        { label: "Basic", value: "$499 / month" },
+        { label: "Silver", value: "$699 / month" },
+        { label: "Gold — most popular", value: "$999 / month" },
+        { label: "Premium", value: "$1,799 / month" },
       ],
-      link: { label: "See SEO plans", href: "/seo-pricing" },
+      link: { label: "See full SEO pricing", href: "/seo-pricing" },
       options: ["What's included?", "PPC pricing", "Free audit"],
     },
   },
   {
     test: /\b(ppc|google ads|paid search|adwords)\b/i,
     answer: {
-      text: "PPC is available as a single-service plan or inside a programme retainer. No percentage of ad spend.",
+      text: "PPC management, without a percentage of ad spend:",
       rows: [
-        { label: "PPC plans", value: "from $299 / month" },
-        { label: "Foundation retainer", value: "$2,500 / month" },
-        { label: "Growth retainer", value: "$6,500 / month" },
+        { label: "PPC Basic — setup $200", value: "$299 / month" },
+        { label: "PPC Silver — setup $350", value: "$399 / month" },
+        { label: "PPC Gold — setup $500", value: "$599 / month" },
+        { label: "PPC Premium — setup $750", value: "$799 / month" },
       ],
-      link: { label: "See PPC plans", href: "/ppc-pricing" },
-      options: ["Meta ads", "SEO pricing", "Free audit"],
+      link: { label: "See full PPC pricing", href: "/ppc-pricing" },
+      options: ["Meta ads", "Social pricing", "Free audit"],
     },
   },
   {
     test: /\b(meta ads|facebook ads|instagram ads|paid social)\b/i,
     answer: {
-      text: "Meta and paid social are covered by the social media plans, with creative, audience research and retargeting included.",
+      text: "Meta and paid social are managed inside our paid media plans, with creative, audience research and retargeting included.",
       rows: [
-        { label: "Social media plans", value: "from $899 / month" },
-        { label: "PPC plans", value: "from $299 / month" },
-        { label: "Growth retainer", value: "$6,500 / month" },
+        { label: "PPC Basic", value: "from $299 / month" },
+        { label: "PPC Gold", value: "$599 / month" },
+        { label: "Social Media Basic", value: "$899 / month" },
+        { label: "Social Media Premium", value: "$2,499 / month" },
       ],
-      link: { label: "See social plans", href: "/social-media-pricing" },
-      options: ["Social media", "PPC pricing", "Free audit"],
+      link: { label: "See paid media pricing", href: "/ppc-pricing" },
+      options: ["Social pricing", "PPC pricing", "Free audit"],
     },
   },
   {
     test: /\b(social media|instagram|linkedin|content plan)\b/i,
     answer: {
-      text: "Social media runs as its own monthly plan, or inside a programme retainer.",
+      text: "Social media management, including content production and paid social:",
       rows: [
-        { label: "Social media plans", value: "from $899 / month" },
-        { label: "Foundation retainer", value: "$2,500 / month" },
-        { label: "Growth retainer", value: "$6,500 / month" },
+        { label: "Basic — 2 platforms, 4 posts/week", value: "$899 / month" },
+        { label: "Silver — 4 platforms, 5 posts/week", value: "$1,299 / month" },
+        { label: "Gold — 5 platforms, daily posts", value: "$1,599 / month" },
+        { label: "Premium — all platforms, 12 posts/week", value: "$2,499 / month" },
       ],
-      link: { label: "See social plans", href: "/social-media-pricing" },
+      link: { label: "See full social pricing", href: "/social-media-pricing" },
       options: ["Meta ads", "Free audit"],
     },
   },
   {
     test: /\b(website|web design|web development|wordpress|ecommerce site|landing page)\b/i,
     answer: {
-      text: "Website design and build is fixed-scope project work, and you own the code.",
+      text: "Web development is one-time project pricing, and you own the source code:",
       rows: [
-        { label: "Landing page", value: "from $799" },
-        { label: "Business site", value: "from $2,499" },
-        { label: "E-commerce", value: "from $4,999" },
+        { label: "Landing Page — 1–3 pages", value: "$799" },
+        { label: "Business Site — 5–10 pages", value: "$2,499" },
+        { label: "E-Commerce — unlimited pages", value: "$4,999" },
+        { label: "Custom App — custom scope", value: "$9,999" },
       ],
-      link: { label: "See web plans", href: "/web-development-pricing" },
-      options: ["Pricing", "Free audit"],
+      link: { label: "See web development pricing", href: "/web-development-pricing" },
+      options: ["Mobile app pricing", "Free audit"],
     },
   },
   {
     test: /\b(app|ios|android|mobile application)\b/i,
     answer: {
-      text: "Mobile apps are built as fixed-price packages, milestone-based, with full source code ownership.",
+      text: "Mobile app packages, milestone-based with full source code ownership:",
       rows: [
-        { label: "MVP app", value: "from $4,999" },
-        { label: "Standard app", value: "from $9,999" },
-        { label: "Full-featured", value: "from $19,999" },
+        { label: "MVP App — iOS or Android", value: "$4,999" },
+        { label: "Standard App — iOS + Android", value: "$9,999" },
+        { label: "Full-Featured", value: "$19,999" },
+        { label: "Enterprise", value: "Custom pricing" },
       ],
-      link: { label: "See app plans", href: "/mobile-app-pricing" },
-      options: ["Pricing", "Free audit"],
+      link: { label: "See mobile app pricing", href: "/mobile-app-pricing" },
+      options: ["Web design pricing", "Free audit"],
     },
   },
   {
     test: /\b(included|includes?|features|what do i get|deliverables)\b/i,
     answer: {
-      text: "Every engagement includes the same core, whichever route you pick:",
+      text: "Every SEO plan includes the same core deliverables, scaled by tier:",
       rows: [
-        { label: "Named senior pod", value: "Strategist, editor, engineer" },
-        { label: "Live dashboard", value: "Rankings, citations, pipeline" },
-        { label: "Monthly written review", value: "With next actions" },
-        { label: "Term", value: "90 days, then monthly" },
+        { label: "Keywords targeted", value: "30 – 100" },
+        { label: "Backlinks per month", value: "40 – 200" },
+        { label: "Pages optimised", value: "10 – 40" },
+        { label: "G.E.O + A.E.O strategy", value: "Included" },
+        { label: "AI compatibility audit", value: "Included" },
+        { label: "AI visibility report", value: "2 – 8 pages" },
       ],
-      link: { label: "Compare plans and retainers", href: "/pricing" },
+      link: { label: "See full SEO pricing", href: "/seo-pricing" },
       options: ["SEO pricing", "PPC pricing", "Free audit"],
     },
   },
   {
     test: /\b(pricing|price|prices|cost|costs|plans?|packages?|budget)\b/i,
     answer: {
-      text: "Two ways to buy: a single-service plan from $299/month, or a programme retainer from $2,500/month.",
-      options: ["SEO pricing", "What's included?", "Free audit"],
-      link: { label: "See all pricing", href: "/pricing" },
+      text: "Sure — which service do you need pricing for?",
+      options: ["SEO", "PPC / Google Ads", "Meta ads", "Social media", "Website design", "Mobile app"],
+      link: { label: "Compare all plans", href: "/pricing" },
     },
   },
   {
@@ -239,6 +247,13 @@ const kb: { test: RegExp; answer: Answer }[] = [
       ],
       link: { label: "Explore all services", href: "/services" },
       options: ["Pricing", "Free audit"],
+    },
+  },
+  {
+    test: /\b(job|career|hiring|work for you)\b/i,
+    answer: {
+      text: "We're always glad to hear from good strategists, editors and engineers.",
+      link: { label: "See open roles", href: "/careers" },
     },
   },
 ];
@@ -406,7 +421,7 @@ export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
           onClick={() => setOpen(true)}
           aria-label="Chat with Digimark"
           aria-expanded={false}
-          className="fixed bottom-5 right-5 z-[80] flex h-14 w-14 items-center justify-center rounded-full bg-navy-900 text-white shadow-[0_18px_40px_-18px_rgba(10, 37, 64,0.7)] transition-colors hover:bg-blue-600"
+          className="fixed bottom-5 right-5 z-[80] flex h-14 w-14 items-center justify-center rounded-full bg-navy-900 text-white shadow-[0_18px_40px_-18px_rgba(17,45,78,0.7)] transition-colors hover:bg-blue-600"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
@@ -427,7 +442,7 @@ export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
         <div
           role="dialog"
           aria-label="Digimark assistant"
-          className="fixed inset-x-4 bottom-24 z-[80] flex h-[540px] max-h-[74vh] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_40px_90px_-30px_rgba(10, 37, 64,0.55)] sm:inset-x-auto sm:right-5 sm:w-[380px]"
+          className="fixed inset-x-4 bottom-24 z-[80] flex h-[540px] max-h-[74vh] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_40px_90px_-30px_rgba(17,45,78,0.55)] sm:inset-x-auto sm:right-5 sm:w-[380px]"
         >
           <div className="flex items-center justify-between gap-3 bg-navy-900 px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
@@ -463,7 +478,7 @@ export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
                 </div>
               ) : (
                 <div key={`b-${i}`} className="space-y-2">
-                  <div className="max-w-[92%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-3 text-[0.82rem] leading-relaxed text-[#0A2540] shadow-[0_8px_20px_-16px_rgba(10, 37, 64,0.5)]">
+                  <div className="max-w-[92%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-3 text-[0.82rem] leading-relaxed text-[#112D4E] shadow-[0_8px_20px_-16px_rgba(17,45,78,0.5)]">
                     {m.text && <p>{m.text}</p>}
 
                     {m.rows && (
@@ -473,7 +488,7 @@ export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
                             key={r.label}
                             className="flex items-baseline justify-between gap-3 border-b border-line/70 py-1.5 last:border-0"
                           >
-                            <span className="text-[0.78rem] text-[#0A2540]">{r.label}</span>
+                            <span className="text-[0.78rem] text-[#112D4E]">{r.label}</span>
                             {r.value && (
                               <span className="shrink-0 text-right text-[0.78rem] font-semibold text-navy-900">
                                 {r.value}
@@ -503,7 +518,7 @@ export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
                           key={o}
                           type="button"
                           onClick={() => send(o)}
-                          className="rounded-full border border-line bg-white px-2.5 py-1 text-[0.72rem] font-medium text-[#0A2540] transition-colors hover:border-blue-300 hover:text-blue-600"
+                          className="rounded-full border border-line bg-white px-2.5 py-1 text-[0.72rem] font-medium text-[#112D4E] transition-colors hover:border-blue-300 hover:text-blue-600"
                         >
                           {o}
                         </button>

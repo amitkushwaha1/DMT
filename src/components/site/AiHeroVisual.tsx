@@ -69,10 +69,10 @@ const platforms = [
 ];
 
 const palettes = [
-  { a: "#0A2540", b: "#1E4DB7", c: "#1E4DB7" },
-  { a: "#0A2540", b: "#1E4DB7", c: "#0A2540" },
-  { a: "#0A2540", b: "#1E4DB7", c: "#F5F7FA" },
-  { a: "#0A2540", b: "#1E4DB7", c: "#1E4DB7" },
+  { a: "#112D4E", b: "#3F72AF", c: "#3F72AF" },
+  { a: "#112D4E", b: "#3F72AF", c: "#112D4E" },
+  { a: "#112D4E", b: "#3F72AF", c: "#DBE2EF" },
+  { a: "#112D4E", b: "#3F72AF", c: "#3F72AF" },
 ];
 
 type Point = { title: string; detail?: string };
@@ -133,7 +133,7 @@ export function AiHeroVisual({
   return (
     <div className={`relative mx-auto w-full max-w-[430px] ${className}`} aria-hidden="true">
       {/* product preview frame */}
-      <div className="relative rounded-[20px] border border-line bg-white shadow-[0_24px_60px_-42px_rgba(10, 37, 64,0.45)]">
+      <div className="relative rounded-[20px] border border-line bg-white shadow-[0_24px_60px_-42px_rgba(17,45,78,0.45)]">
         <div className="rounded-[19px] bg-white p-4">
           {/* header */}
           <div className="flex items-center justify-between gap-2">

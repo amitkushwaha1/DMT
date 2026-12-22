@@ -22,7 +22,7 @@ export function CityHeroScene({ city }: { city: string }) {
         <div className="relative h-full w-full [transform-style:preserve-3d]">
           {/* card A — organic rankings */}
           <div className="hero-float-slow absolute left-[1%] top-[4%] z-0 w-[56%] rotate-[-6deg]">
-            <div className="rounded-2xl border border-line bg-white/95 p-3.5 shadow-[0_24px_50px_-35px_rgba(10, 37, 64,0.55)]">
+            <div className="rounded-2xl border border-line bg-white/95 p-3.5 shadow-[0_24px_50px_-35px_rgba(17,45,78,0.55)]">
               <div className="flex items-center justify-between">
                 <p className="font-mono text-[0.46rem] uppercase tracking-[0.14em] text-muted">
                   Organic
@@ -42,7 +42,7 @@ export function CityHeroScene({ city }: { city: string }) {
 
           {/* card B — map pack */}
           <div className="hero-float absolute right-0 top-[26%] z-10 w-[50%] rotate-[4deg]" style={{ animationDelay: "-2s" }}>
-            <div className="rounded-2xl border border-line bg-white/95 p-3.5 shadow-[0_24px_50px_-35px_rgba(10, 37, 64,0.55)]">
+            <div className="rounded-2xl border border-line bg-white/95 p-3.5 shadow-[0_24px_50px_-35px_rgba(17,45,78,0.55)]">
               <p className="font-mono text-[0.46rem] uppercase tracking-[0.14em] text-muted">
                 Map pack
               </p>
@@ -65,10 +65,10 @@ export function CityHeroScene({ city }: { city: string }) {
           {/* card C — AI answer */}
           <div className="absolute inset-x-0 bottom-[2%] z-20 flex justify-center">
             <div className="hero-tilt w-[72%] max-w-[330px]">
-              <div className="rounded-2xl border border-line bg-white p-4 shadow-[0_45px_90px_-45px_rgba(10, 37, 64,0.65)]">
+              <div className="rounded-2xl border border-line bg-white p-4 shadow-[0_45px_90px_-45px_rgba(17,45,78,0.65)]">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-[#0A2540] to-[#1E4DB7] text-white">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-[#112D4E] to-[#3F72AF] text-white">
                       <Icon name="sparkles" size={12} />
                     </span>
                     <p className="text-[0.64rem] font-semibold text-navy-900">AI answer</p>
@@ -116,13 +116,13 @@ export function CityHeroScene({ city }: { city: string }) {
 
           {/* floating keyword pills */}
           <span
-            className="hero-float absolute right-[6%] top-[8%] z-30 rounded-full border border-line bg-white/90 px-2.5 py-1 font-mono text-[0.48rem] font-semibold uppercase tracking-[0.12em] text-blue-700 shadow-[0_12px_24px_-18px_rgba(10, 37, 64,0.6)] backdrop-blur-sm"
+            className="hero-float absolute right-[6%] top-[8%] z-30 rounded-full border border-line bg-white/90 px-2.5 py-1 font-mono text-[0.48rem] font-semibold uppercase tracking-[0.12em] text-blue-700 shadow-[0_12px_24px_-18px_rgba(17,45,78,0.6)] backdrop-blur-sm"
             style={{ animationDelay: "-1s" }}
           >
             AEO
           </span>
           <span
-            className="hero-float-slow absolute bottom-[26%] left-[2%] z-30 rounded-full border border-line bg-white/90 px-2.5 py-1 font-mono text-[0.48rem] font-semibold uppercase tracking-[0.12em] text-blue-700 shadow-[0_12px_24px_-18px_rgba(10, 37, 64,0.6)] backdrop-blur-sm"
+            className="hero-float-slow absolute bottom-[26%] left-[2%] z-30 rounded-full border border-line bg-white/90 px-2.5 py-1 font-mono text-[0.48rem] font-semibold uppercase tracking-[0.12em] text-blue-700 shadow-[0_12px_24px_-18px_rgba(17,45,78,0.6)] backdrop-blur-sm"
             style={{ animationDelay: "-3s" }}
           >
             GEO

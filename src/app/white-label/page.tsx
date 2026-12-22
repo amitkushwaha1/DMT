@@ -9,22 +9,14 @@ import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
 import { whiteLabelPoints } from "@/lib/content";
 import { whiteLabelPages } from "@/lib/whiteLabel";
-import { faqPageSchema, itemListSchema } from "@/lib/schema";
-import { JsonLd } from "@/components/site/JsonLd";
 import { usDeliveryFaq } from "@/lib/faq";
 import { whiteLabelPath } from "@/lib/paths";
-import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "White label partnership",
   description:
     "Resell SEO, AI search, content, paid media and web development under your own brand. Senior-only delivery pods, 48-hour brief turnaround, no poaching.",
   alternates: { canonical: "/white-label" },
-  ...share({
-    title: "White label partnership",
-    description: "Resell SEO, AI search, content, paid media and web development under your own brand. Senior-only delivery pods, 48-hour brief turnaround, no poaching.",
-    path: "/white-label",
-  }),
 };
 
 const pods = [
@@ -70,17 +62,6 @@ const faqs = [
 ];
 
 export default function WhiteLabelPage() {
-  const pageFaqs = [...faqs, usDeliveryFaq("white label digital marketing")];
-  const faqLd = faqPageSchema(pageFaqs);
-  const listLd = itemListSchema({
-    name: "White label digital marketing services",
-    path: "/white-label",
-    items: whiteLabelPages.map((page) => ({
-      name: page.name,
-      path: whiteLabelPath(page.slug),
-    })),
-  });
-
   return (
     <>
       <PageHero
@@ -216,7 +197,7 @@ export default function WhiteLabelPage() {
               <p className="mt-1.5 font-mono text-[0.78rem] text-blue-600">{p.price}</p>
               <ul className="mt-5 flex-1 space-y-2">
                 {p.includes.map((inc) => (
-                  <li key={inc} className="flex items-start gap-2 text-[0.85rem] text-[#0A2540]">
+                  <li key={inc} className="flex items-start gap-2 text-[0.85rem] text-[#112D4E]">
                     <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-500" />
                     {inc}
                   </li>
@@ -276,7 +257,7 @@ export default function WhiteLabelPage() {
             </p>
           </div>
           <div className="reveal" data-delay="60">
-            <Accordion items={pageFaqs} />
+            <Accordion items={[...faqs, usDeliveryFaq("white label digital marketing")]} />
           </div>
         </div>
       </section>
@@ -288,8 +269,6 @@ export default function WhiteLabelPage() {
         secondary={{ label: "See our capabilities", href: "/services" }}
       />
       <GetStartedForm />
-      <JsonLd data={listLd} />
-      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

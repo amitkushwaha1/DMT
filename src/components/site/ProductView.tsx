@@ -29,7 +29,6 @@ export function ProductView({
       eyebrow={product.eyebrow}
       title={heroHeadings[product.slug] ?? product.title}
       lead={product.lead}
-      path={`/${product.slug}`}
       crumbs={[{ label: product.eyebrow }]}
       meta={product.meta}
       primary={{ label: "Request product details", href: "/contact" }}

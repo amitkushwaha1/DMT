@@ -8,24 +8,15 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Accordion } from "@/components/site/Accordion";
 import { Icon } from "@/components/Icon";
 import { serviceCategories, services } from "@/lib/services";
-import { faqPageSchema, itemListSchema } from "@/lib/schema";
-import { JsonLd } from "@/components/site/JsonLd";
 import { usDeliveryFaq } from "@/lib/faq";
 import { platforms } from "@/lib/content";
 import { servicePath } from "@/lib/paths";
-import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
     "SEO, AI search optimisation, paid media, content, social, digital PR, local SEO and web engineering — delivered by one senior team on one roadmap.",
   alternates: { canonical: "/services" },
-  ...share({
-    title: "Services",
-    description:
-      "SEO, AI search optimisation, paid media, content, social, digital PR, local SEO and web engineering, delivered by one senior team.",
-    path: "/services",
-  }),
 };
 
 const engagementModels = [
@@ -79,19 +70,11 @@ const serviceFaqs = [
 ];
 
 export default function ServicesPage() {
-  const faqs = [...serviceFaqs, usDeliveryFaq("digital marketing services")];
-  const faqLd = faqPageSchema(faqs);
-  const listLd = itemListSchema({
-    name: "Digital marketing services",
-    path: "/services",
-    items: services.map((service) => ({ name: service.name, path: servicePath(service.slug) })),
-  });
-
   return (
     <>
       <PageHero
         eyebrow="Services"
-        title="Full-service digital marketing services, delivered as one growth roadmap."
+        title="Digital marketing services that turn fifteen specialisms into one growth roadmap."
         lead="Search, demand and build are not separate problems. We plan them together so content, technical work, paid media and web changes reinforce each other instead of competing for credit."
         crumbs={[{ label: "Services" }]}
         visual={
@@ -169,7 +152,7 @@ export default function ServicesPage() {
                       {s.deliverables.slice(0, 3).map((d) => (
                         <li
                           key={d.title}
-                          className="flex items-start gap-2 text-[0.8rem] text-[#0A2540]"
+                          className="flex items-start gap-2 text-[0.8rem] text-[#112D4E]"
                         >
                           <Icon name="check" size={13} className="mt-0.5 shrink-0 text-blue-500" />
                           {d.title}
@@ -267,7 +250,7 @@ export default function ServicesPage() {
             {platforms.map((p) => (
               <div
                 key={p}
-                className="flex min-h-[74px] items-center justify-center bg-white px-3 py-4 text-center text-[0.78rem] font-medium text-[#0A2540]"
+                className="flex min-h-[74px] items-center justify-center bg-white px-3 py-4 text-center text-[0.78rem] font-medium text-[#112D4E]"
               >
                 {p}
               </div>
@@ -291,7 +274,7 @@ export default function ServicesPage() {
             </p>
           </div>
           <div className="reveal" data-delay="60">
-            <Accordion items={faqs} />
+            <Accordion items={[...serviceFaqs, usDeliveryFaq("digital marketing services")]} />
           </div>
         </div>
       </section>
@@ -299,11 +282,9 @@ export default function ServicesPage() {
       <CtaBand
         title="Tell us your target. We will scope the shortest path"
         primary={{ label: "Get a proposal", href: "/contact" }}
-        secondary={{ label: "How we work", href: "/about-us" }}
+        secondary={{ label: "See case studies", href: "/case-studies" }}
       />
       <GetStartedForm />
-      <JsonLd data={listLd} />
-      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

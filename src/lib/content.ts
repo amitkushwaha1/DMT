@@ -681,22 +681,6 @@ export const homeFaqs = [
     q: "Can we cancel or pause?",
     a: "Retainers run on a 90-day initial term, then month to month with 30 days' notice. If you pause, you keep every asset, document and dashboard we built.",
   },
-  {
-    q: "What is Digimark Technologies?",
-    a: "Digimark Technologies is a full-service digital marketing company headquartered at 30 N Gould St, Sheridan, Wyoming 82801, with a delivery team in India. We provide SEO, AI search optimisation (GEO and AEO), PPC, social media marketing, content, digital PR, web development and analytics as one integrated programme.",
-  },
-  {
-    q: "What digital marketing services does Digimark Technologies offer?",
-    a: "Our services cover technical SEO, local SEO, ecommerce and enterprise SEO, AI search and GEO, paid media and PPC, social media marketing, content and editorial, digital PR and link building, web design and development, conversion optimisation, analytics and GA4, email marketing, mobile marketing and full-service digital marketing.",
-  },
-  {
-    q: "Does Digimark Technologies work with clients in India?",
-    a: "Yes. Alongside our US office in Sheridan, Wyoming, our India team supports clients across India, the United States, the United Kingdom, Canada, the UAE and Australia. Call +91 9220235718 or email info@digimarktechnologies.com to speak with the team.",
-  },
-  {
-    q: "How can I contact Digimark Technologies?",
-    a: "Email info@digimarktechnologies.com, call +1 (202) 101 2930 (US) or +91 9220235718 (India), or use the contact form at digimarktechnologies.com/contact. Our office is at 30 N Gould St, Sheridan, Wyoming 82801.",
-  },
 ];
 
 export const whiteLabelPoints = [

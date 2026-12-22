@@ -5,7 +5,6 @@ import type { HeroScene } from "@/components/site/AiHeroVisual";
 import { whiteLabelBySlug, whiteLabelPages } from "@/lib/whiteLabel";
 import { whiteLabelPath } from "@/lib/paths";
 import { usDeliveryFaq } from "@/lib/faq";
-import { share } from "@/lib/metadata";
 
 type Params = { slug: string };
 
@@ -30,16 +29,11 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const page = whiteLabelBySlug[slug];
-  if (!page) notFound();
+  if (!page) return {};
   return {
     title: page.name,
     description: page.lead,
     alternates: { canonical: whiteLabelPath(page.slug) },
-    ...share({
-      title: page.name,
-      description: page.lead,
-      path: whiteLabelPath(page.slug),
-    }),
   };
 }
 
@@ -52,7 +46,6 @@ export default async function WhiteLabelServicePage({ params }: { params: Promis
     <SubPage
       eyebrow="White label"
       title={`${page.name}: ${page.title}`}
-      path={whiteLabelPath(page.slug)}
       lead={page.lead}
       crumbs={[{ label: "White label", href: "/white-label" }, { label: page.name }]}
       primary={{ label: "Request partner pricing", href: "/contact" }}

@@ -10,29 +10,12 @@ import { Accordion } from "@/components/site/Accordion";
 import { CtaBand } from "@/components/site/CtaBand";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Icon } from "@/components/Icon";
-import { absoluteUrl, faqPageSchema, priceValue } from "@/lib/schema";
 import { planPages } from "@/lib/planPages";
 import { pricingPath } from "@/lib/paths";
 import { site } from "@/lib/site";
 import { usDeliveryFaq } from "@/lib/faq";
-import { share } from "@/lib/metadata";
 
 type Params = { slug: string };
-
-const pricingService: Record<string, { label: string; href: string }> = {
-  seo: { label: "SEO services", href: "/search-engine-optimization-services" },
-  ppc: { label: "PPC management services", href: "/ppc-services" },
-  "social-media": { label: "social media marketing services", href: "/social-media-marketing-services" },
-  "web-development": { label: "web development services", href: "/web-development-services" },
-};
-
-const serviceLabel: Record<string, string> = {
-  seo: "SEO services",
-  ppc: "PPC management",
-  "social-media": "social media management",
-  "web-development": "web development",
-  "mobile-app": "mobile app development",
-};
 
 export const instant = false;
 
@@ -43,16 +26,11 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const page = planPages[slug];
-  if (!page) notFound();
+  if (!page) return {};
   return {
     title: page.metaTitle,
     description: page.metaDescription,
     alternates: { canonical: pricingPath(page.slug) },
-    ...share({
-      title: page.metaTitle,
-      description: page.metaDescription,
-      path: pricingPath(page.slug),
-    }),
   };
 }
 
@@ -64,47 +42,15 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
   const cmp = page.comparison;
   const hasValues = cmp?.groups.some((g) => g.rows.some((r) => r.values?.some(Boolean))) ?? false;
 
-  const pageUrl = absoluteUrl(pricingPath(page.slug));
-  const offers = page.plans.flatMap((plan) => {
-    const price = priceValue(plan.price);
-    return price
-      ? [
-          {
-            "@type": "Offer",
-            name: plan.name,
-            price,
-            priceCurrency: "USD",
-            url: pageUrl,
-            availability: "https://schema.org/InStock",
-          },
-        ]
-      : [];
-  });
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: page.metaTitle,
     description: page.metaDescription,
     serviceType: page.metaTitle,
-    provider: {
-      "@type": "ProfessionalService",
-      "@id": `${site.url}/#organization`,
-      name: site.name,
-      url: site.url,
-    },
-    url: pageUrl,
-    ...(offers.length ? { offers } : {}),
+    provider: { "@type": "ProfessionalService", name: site.name, url: site.url },
+    url: `${site.url}${pricingPath(page.slug)}`,
   };
-  const faqs = [...(page.faqs ?? []), usDeliveryFaq(serviceLabel[page.slug] ?? page.heroTitle.replace(/ Pricing$/, ""))].map(
-    (f) => ({
-      q: f.q,
-      a:
-        f.a ??
-        "This depends on your setup. Share the details through the contact form and we will confirm the specifics in writing.",
-    }),
-  );
-  const faqLd = faqPageSchema(faqs);
-  const related = pricingService[page.slug];
 
   return (
     <>
@@ -151,22 +97,13 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
             Request pricing
           </Link>
         </div>
-        {related && (
-          <p className="mt-4 text-[0.82rem] text-muted">
-            Need the full scope?{" "}
-            <Link href={related.href} className="font-semibold text-blue-600 underline">
-              Explore {related.label}
-            </Link>
-            .
-          </p>
-        )}
       </PageHero>
 
       {page.highlights && (
         <section className="border-b border-line bg-white">
           <div className="shell grid gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
             {page.highlights.map((h) => (
-              <p key={h} className="flex items-center gap-2 text-[0.85rem] text-[#0A2540]">
+              <p key={h} className="flex items-center gap-2 text-[0.85rem] text-[#112D4E]">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-100 text-gold-600">
                   <Icon name="check" size={11} />
                 </span>
@@ -192,7 +129,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                 key={plan.name}
                 className={`reveal relative flex flex-col rounded-2xl border p-6 ${
                   plan.featured
-                    ? "border-blue-300 bg-white shadow-[0_30px_60px_-40px_rgba(30, 77, 183,0.55)] ring-1 ring-blue-200"
+                    ? "border-blue-300 bg-white shadow-[0_30px_60px_-40px_rgba(63,114,175,0.55)] ring-1 ring-blue-200"
                     : "border-line bg-white"
                 }`}
                 data-delay={i * 40}
@@ -226,7 +163,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                       key={f.label}
                       className="flex items-start justify-between gap-3 border-b border-line/60 pb-2 text-[0.82rem] last:border-0"
                     >
-                      <span className="flex items-start gap-2 text-[#0A2540]">
+                      <span className="flex items-start gap-2 text-[#112D4E]">
                         <Icon name="check" size={12} className="mt-1 shrink-0 text-gold-600" />
                         {f.label}
                       </span>
@@ -297,7 +234,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                           const hasAny = row.values?.some(Boolean) ?? false;
                           return (
                             <tr key={`${group.title}-${row.label}`} className="border-b border-line/70">
-                              <td className="px-5 py-3 text-[0.83rem] text-[#0A2540]">
+                              <td className="px-5 py-3 text-[0.83rem] text-[#112D4E]">
                                 {row.label}
                               </td>
                               {hasAny ? (
@@ -340,7 +277,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                       {group.rows.map((row) => (
                         <li
                           key={row.label}
-                          className="flex items-start gap-2 text-[0.81rem] text-[#0A2540]"
+                          className="flex items-start gap-2 text-[0.81rem] text-[#112D4E]"
                         >
                           <Icon name="check" size={12} className="mt-1 shrink-0 text-gold-600" />
                           {row.label}
@@ -391,7 +328,14 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
               </p>
             </div>
             <div className="reveal" data-delay="60">
-              <Accordion items={faqs} />
+              <Accordion
+                items={[...page.faqs, usDeliveryFaq(page.heroTitle.replace(/ Pricing$/, ""))].map((f) => ({
+                  q: f.q,
+                  a:
+                    f.a ??
+                    "This depends on your setup. Share the details through the contact form and we will confirm the specifics in writing.",
+                }))}
+              />
             </div>
           </div>
         </section>
@@ -405,7 +349,6 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
       />
 
       <JsonLd data={schema} />
-      {faqLd && <JsonLd data={faqLd} />}
       <GetStartedForm />
     </>
   );

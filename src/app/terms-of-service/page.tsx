@@ -3,18 +3,12 @@ import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
 import { Icon } from "@/components/Icon";
 import { site } from "@/lib/site";
-import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Terms of service",
   description:
     "The terms that apply to use of the Digimark Technologies website and to engagements with our agency.",
   alternates: { canonical: "/terms-of-service" },
-  ...share({
-    title: "Terms of service",
-    description: "The terms that apply to use of the Digimark Technologies website and to engagements with our agency.",
-    path: "/terms-of-service",
-  }),
 };
 
 const sections = [

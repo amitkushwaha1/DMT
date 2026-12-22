@@ -4,7 +4,6 @@ import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Sparkles } from "@/components/site/Sparkles";
 import { site } from "@/lib/site";
-import { absoluteUrl } from "@/lib/schema";
 
 export function PageHero({
   eyebrow,
@@ -33,7 +32,7 @@ export function PageHero({
             "@type": "ListItem",
             position: i + 2,
             name: c.label,
-            ...(c.href ? { item: absoluteUrl(c.href) } : {}),
+            ...(c.href ? { item: `${site.url}${c.href}` } : {}),
           })),
         ],
       }

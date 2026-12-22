@@ -6,21 +6,13 @@ const deploymentUrl =
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ??
   "https://www.digimarktechnologies.com";
 
-const postalAddress = {
-  line1: "30 N Gould St",
-  city: "Sheridan",
-  region: "WY",
-  postalCode: "82801",
-  country: "US",
-};
-
 export const site = {
   name: "Digimark Technologies",
   legalName: "Digimark Technologies",
   shortName: "Digimark",
   tagline: "Search-first growth for the AI era",
   description:
-    "Digimark Technologies is a full-service digital marketing agency in the USA, based in Sheridan, Wyoming, delivering SEO, AI search visibility (GEO & AEO), PPC, web design and content for brands that need qualified pipeline.",
+    "Digimark is a digital marketing agency in the USA delivering SEO, PPC, web design and AI search visibility (GEO & AEO) for brands that need qualified pipeline.",
   url: deploymentUrl,
 
   // Contact details supplied by the business.
@@ -29,8 +21,7 @@ export const site = {
   phoneUS: "+1 (202) 101 2930",
   phoneUK: "",
   whatsapp: "",
-  address: postalAddress,
-  addressLine: `${postalAddress.line1}, ${postalAddress.city}, ${postalAddress.region} ${postalAddress.postalCode}`,
+  address: { line1: "", line2: "", country: "" },
   hours: "",
   founded: 0,
 
@@ -43,8 +34,9 @@ export const site = {
 
 export const nav = [
   { label: "Services", href: "/services", mega: true },
+  { label: "Work", href: "/case-studies" },
   { label: "Industries", href: "/industries" },
-  { label: "Locations", href: "/locations" },
+  { label: "Areas", href: "/areas" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about-us" },
   { label: "Insights", href: "/blog" },

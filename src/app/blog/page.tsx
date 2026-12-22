@@ -7,21 +7,12 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { GetStartedForm } from "@/components/site/GetStartedForm";
 import { Icon, type IconName } from "@/components/Icon";
 import { posts } from "@/lib/content";
-import { absoluteUrl, itemListSchema } from "@/lib/schema";
-import { JsonLd } from "@/components/site/JsonLd";
-import { site } from "@/lib/site";
-import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: { absolute: "Insights | AI Search, SEO & Digital Marketing | Digimark" },
+  title: "Digital marketing insights | AI search, SEO & paid media",
   description:
-    "Original thinking on AI search, SEO, AEO and GEO, technical content, paid media and conversion - written by the team doing the work.",
+    "Original thinking on AI search, SEO, AEO and GEO, technical content, paid media and conversion — written by the team doing the work.",
   alternates: { canonical: "/blog" },
-  ...share({
-    title: "Digital marketing insights | Digimark Technologies",
-    description: "Original thinking on AI search, SEO, AEO and GEO, technical content, paid media and conversion - written by the team doing the work.",
-    path: "/blog",
-  }),
 };
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", {
@@ -91,28 +82,6 @@ const topics: { name: string; icon: IconName; blurb: string }[] = [
 export default function BlogPage() {
   const featured = posts.find((p) => p.featured) ?? posts[0];
   const rest = posts.filter((p) => p.slug !== featured.slug);
-
-  const blogLd = {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    name: "Digimark Insights",
-    description:
-      "Practical notes on search, AI visibility, content and paid media from the Digimark delivery team.",
-    url: absoluteUrl("/blog"),
-    publisher: { "@id": `${site.url}/#organization` },
-    blogPost: posts.slice(0, 12).map((post) => ({
-      "@type": "BlogPosting",
-      headline: post.title,
-      url: absoluteUrl(`/blog/${post.slug}`),
-      datePublished: post.date,
-      author: { "@type": "Organization", name: site.name },
-    })),
-  };
-  const listLd = itemListSchema({
-    name: "Digimark insights",
-    path: "/blog",
-    items: posts.map((post) => ({ name: post.title, path: `/blog/${post.slug}` })),
-  });
 
   const countFor = (name: string) => posts.filter((p) => p.category === name).length;
   const firstFor = (name: string) => posts.find((p) => p.category === name);
@@ -218,7 +187,7 @@ export default function BlogPage() {
                   className="reveal group flex items-start gap-3 rounded-2xl border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[var(--shadow-soft)]"
                   data-delay={i * 30}
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-[#1E4DB7] group-hover:text-white">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-[#3F72AF] group-hover:text-white">
                     <Icon name={topic.icon} size={17} />
                   </span>
                   <span>
@@ -243,7 +212,7 @@ export default function BlogPage() {
         <div className="reveal flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
             <Eyebrow>Latest articles</Eyebrow>
-            <h2 className="h2 mt-4 text-navy-900">Read the analysis, not the press release</h2>
+            <h2 className="h2 mt-4 text-navy-900">Read the work, not the press release</h2>
           </div>
           <p className="max-w-[380px] text-[0.88rem] leading-relaxed text-muted">
             Long enough to be useful, short enough to finish. Each piece ends with the decision it
@@ -259,7 +228,7 @@ export default function BlogPage() {
               className="reveal group flex flex-col overflow-hidden rounded-lg border border-line bg-white transition-all hover:-translate-y-1 hover:border-blue-400 hover:shadow-[var(--shadow-soft)]"
               data-delay={i * 40}
             >
-              <div className="relative h-28 overflow-hidden bg-[linear-gradient(135deg,#0A2540_0%,#1E4DB7_100%)]">
+              <div className="relative h-28 overflow-hidden bg-[linear-gradient(135deg,#112D4E_0%,#3F72AF_100%)]">
                 <div className="hairline-grid absolute inset-0 opacity-20" aria-hidden="true" />
                 <Icon
                   name={topics.find((t) => t.name === p.category)?.icon ?? "pen"}
@@ -339,8 +308,6 @@ export default function BlogPage() {
         secondary={{ label: "See our services", href: "/services" }}
       />
       <GetStartedForm />
-      <JsonLd data={blogLd} />
-      <JsonLd data={listLd} />
     </>
   );
 }

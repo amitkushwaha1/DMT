@@ -17,7 +17,7 @@ export function ServiceIndex() {
       <div className="lg:sticky lg:top-32 lg:self-start">
         <Eyebrow>Capabilities</Eyebrow>
         <h2 className="h2 mt-5 text-navy-900">
-          Fifteen disciplines.
+          Twelve disciplines.
           <br />
           <span className="italic text-blue-600">One standard</span>
         </h2>

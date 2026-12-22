@@ -3,13 +3,13 @@ import { Fragment, type CSSProperties } from "react";
 import { platformLogos } from "@/lib/platform-logos";
 
 const platforms = [
-  { name: "ChatGPT", logo: platformLogos.chatgpt, orbit: 0, delay: 0, accent: "#1E4DB7", full: false, dark: false, blend: false },
-  { name: "Gemini", logo: platformLogos.gemini, orbit: 0, delay: 6.29, accent: "#1E4DB7", full: false, dark: false, blend: false },
-  { name: "Perplexity", logo: platformLogos.perplexity, orbit: 0, delay: 12.57, accent: "#F57C00", full: false, dark: false, blend: false },
-  { name: "Claude", logo: platformLogos.claude, orbit: 0, delay: 18.86, accent: "#F6A64B", full: false, dark: false, blend: false },
-  { name: "DeepSeek", logo: platformLogos.deepseek, orbit: 0, delay: 25.14, accent: "#1E4DB7", full: false, dark: false, blend: false },
-  { name: "Grok", logo: platformLogos.grok, orbit: 0, delay: 31.43, accent: "#E2E8F0", full: false, dark: false, blend: true },
-  { name: "Copilot", logo: platformLogos.copilot, orbit: 0, delay: 37.71, accent: "#1E4DB7", full: false, dark: false, blend: false },
+  { name: "ChatGPT", logo: platformLogos.chatgpt, orbit: 0, delay: 0, accent: "#10A37F", full: false, dark: false, blend: false },
+  { name: "Gemini", logo: platformLogos.gemini, orbit: 0, delay: 6.29, accent: "#4285F4", full: false, dark: false, blend: false },
+  { name: "Perplexity", logo: platformLogos.perplexity, orbit: 0, delay: 12.57, accent: "#20B2AA", full: false, dark: false, blend: false },
+  { name: "Claude", logo: platformLogos.claude, orbit: 0, delay: 18.86, accent: "#D97757", full: false, dark: false, blend: false },
+  { name: "DeepSeek", logo: platformLogos.deepseek, orbit: 0, delay: 25.14, accent: "#4D6BFE", full: false, dark: false, blend: false },
+  { name: "Grok", logo: platformLogos.grok, orbit: 0, delay: 31.43, accent: "#E5E7EB", full: false, dark: false, blend: true },
+  { name: "Copilot", logo: platformLogos.copilot, orbit: 0, delay: 37.71, accent: "#2563EB", full: false, dark: false, blend: false },
 ];
 
 const SPEED = 44;
@@ -17,7 +17,7 @@ const SPEED = 44;
 /* ---------- spiral galaxy geometry ---------- */
 type Dot = { x: number; y: number; r: number; o: number; c: string };
 
-const palette = ["#F5F7FA", "#F5F7FA", "#F57C00", "#F57C00", "#F57C00", "#ffffff"];
+const palette = ["#e8f1ff", "#a8ceff", "#fb7185", "#F2B45C", "#fb7185", "#ffffff"];
 
 function armDots(arm: number): Dot[] {
   const dots: Dot[] = [];
@@ -55,7 +55,7 @@ const particles = Array.from({ length: 12 }).map((_, i) => {
     dur: 9 + ((i * 7) % 9),
     delay: -((i * 3) % 14),
     color:
-      i % 6 === 0 ? "#F6A64B" : i % 4 === 0 ? "#F57C00" : i % 9 === 0 ? "#F57C00" : "#F5F7FA",
+      i % 6 === 0 ? "#fda4af" : i % 4 === 0 ? "#F2B45C" : i % 9 === 0 ? "#fb7185" : "#eaf2ff",
     blur: depth < 0.58 ? 1.3 : depth < 0.72 ? 0.6 : 0,
     opacity: 0.45 + depth * 0.45,
     z: Math.round((depth - 0.75) * 160),
@@ -67,13 +67,13 @@ export function CosmicOrb() {
     <div className="relative mx-auto w-full max-w-[560px]">
       {/* deep-space stage */}
       <div
-        className="absolute inset-0 overflow-hidden rounded-[26px] bg-[linear-gradient(168deg,#06172B_0%,#06172B_38%,#0A2540_68%,#0A2540_100%)] shadow-[0_46px_90px_-46px_rgba(6, 23, 43,0.8)] ring-1 ring-white/10"
+        className="absolute inset-0 overflow-hidden rounded-[26px] bg-[linear-gradient(168deg,#03060f_0%,#070d26_38%,#0b1238_68%,#150d33_100%)] shadow-[0_46px_90px_-46px_rgba(4,8,24,0.8)] ring-1 ring-white/10"
         aria-hidden="true"
       >
-        <div className="absolute -left-[18%] -top-[22%] h-[70%] w-[70%] rounded-full bg-[radial-gradient(circle,rgba(245, 124, 0,0.5),transparent_66%)] blur-2xl" />
-        <div className="absolute -right-[16%] top-[8%] h-[64%] w-[64%] rounded-full bg-[radial-gradient(circle,rgba(30, 77, 183,0.45),transparent_68%)] blur-2xl" />
-        <div className="absolute bottom-[-18%] left-[16%] h-[58%] w-[58%] rounded-full bg-[radial-gradient(circle,rgba(245, 124, 0,0.22),transparent_70%)] blur-2xl" />
-        <div className="absolute bottom-[-10%] right-[-6%] h-[46%] w-[46%] rounded-full bg-[radial-gradient(circle,rgba(30, 77, 183,0.16),transparent_70%)] blur-2xl" />
+        <div className="absolute -left-[18%] -top-[22%] h-[70%] w-[70%] rounded-full bg-[radial-gradient(circle,rgba(190,18,60,0.5),transparent_66%)] blur-2xl" />
+        <div className="absolute -right-[16%] top-[8%] h-[64%] w-[64%] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.45),transparent_68%)] blur-2xl" />
+        <div className="absolute bottom-[-18%] left-[16%] h-[58%] w-[58%] rounded-full bg-[radial-gradient(circle,rgba(236,72,153,0.22),transparent_70%)] blur-2xl" />
+        <div className="absolute bottom-[-10%] right-[-6%] h-[46%] w-[46%] rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.16),transparent_70%)] blur-2xl" />
       </div>
 
       <div className="cosmic-scene relative aspect-square w-full overflow-hidden rounded-[26px]">
@@ -87,12 +87,12 @@ export function CosmicOrb() {
             const r = big ? 2.2 : mid ? 1.3 : 0.75;
             return (
               <Fragment key={i}>
-                {big && <circle cx={x} cy={y} r={7} fill="#E2E8F0" opacity="0.16" />}
+                {big && <circle cx={x} cy={y} r={7} fill="#c7d2fe" opacity="0.16" />}
                 <circle
                   cx={x}
                   cy={y}
                   r={r}
-                  fill={i % 11 === 0 ? "#F57C00" : i % 7 === 0 ? "#F5F7FA" : "#F5F7FA"}
+                  fill={i % 11 === 0 ? "#fb7185" : i % 7 === 0 ? "#a8ceff" : "#f2f6ff"}
                   opacity={0.42 + (i % 6) * 0.1}
                   className="cosmic-star"
                   style={{ animationDelay: `${(i % 11) * 0.6}s` }}
@@ -104,7 +104,7 @@ export function CosmicOrb() {
 
         {/* galactic core glow */}
         <div
-          className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[66%] w-[66%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245, 247, 250,0.4),rgba(30, 77, 183,0.26)_30%,rgba(10, 37, 64,0.16)_54%,transparent_74%)] blur-xl"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[66%] w-[66%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(191,219,254,0.4),rgba(129,140,248,0.26)_30%,rgba(76,29,149,0.16)_54%,transparent_74%)] blur-xl"
           aria-hidden="true"
         />
 
@@ -112,9 +112,9 @@ export function CosmicOrb() {
         <svg viewBox="0 0 600 600" className="absolute inset-0 z-0 h-full w-full" aria-hidden="true">
           <defs>
             <radialGradient id="discGlow">
-              <stop offset="0" stopColor="#F5F7FA" stopOpacity="0.32" />
-              <stop offset="0.55" stopColor="#1E4DB7" stopOpacity="0.18" />
-              <stop offset="1" stopColor="#0A2540" stopOpacity="0" />
+              <stop offset="0" stopColor="#a5b4fc" stopOpacity="0.32" />
+              <stop offset="0.55" stopColor="#6d28d9" stopOpacity="0.18" />
+              <stop offset="1" stopColor="#312e81" stopOpacity="0" />
             </radialGradient>
           </defs>
           <g transform="translate(300 302) rotate(-14) scale(1.16 0.66)">
@@ -142,7 +142,7 @@ export function CosmicOrb() {
 
         {/* cosmos behind the hands: nebula clouds + soft dark halo for contrast */}
         <div
-          className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[74%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(6, 23, 43,0.62),rgba(6, 23, 43,0.38)_46%,transparent_72%)] blur-2xl"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[74%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(3,6,18,0.62),rgba(8,14,40,0.38)_46%,transparent_72%)] blur-2xl"
           aria-hidden="true"
         />
         {/* human + AI handshake floating in the universe */}
@@ -198,9 +198,9 @@ export function CosmicOrb() {
           <defs>
             <linearGradient id="orbitTrail" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#ffffff" stopOpacity="0.04" />
-              <stop offset="0.3" stopColor="#F6A64B" stopOpacity="0.55" />
-              <stop offset="0.55" stopColor="#F57C00" stopOpacity="0.38" />
-              <stop offset="0.82" stopColor="#F57C00" stopOpacity="0.34" />
+              <stop offset="0.3" stopColor="#fda4af" stopOpacity="0.55" />
+              <stop offset="0.55" stopColor="#F2B45C" stopOpacity="0.38" />
+              <stop offset="0.82" stopColor="#fb7185" stopOpacity="0.34" />
               <stop offset="1" stopColor="#ffffff" stopOpacity="0.04" />
             </linearGradient>
             <filter id="orbitGlow" x="-40%" y="-40%" width="180%" height="180%">
@@ -249,9 +249,9 @@ export function CosmicOrb() {
 
         {/* shooting stars */}
         <div className="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
-          <span className="shooting-star absolute left-[16%] top-[18%] h-px w-24 bg-[linear-gradient(90deg,transparent,#E2E8F0)]" />
+          <span className="shooting-star absolute left-[16%] top-[18%] h-px w-24 bg-[linear-gradient(90deg,transparent,#cfe0ff)]" />
           <span
-            className="shooting-star absolute right-[12%] top-[30%] h-px w-16 bg-[linear-gradient(90deg,transparent,#E2E8F0)]"
+            className="shooting-star absolute right-[12%] top-[30%] h-px w-16 bg-[linear-gradient(90deg,transparent,#e9d5ff)]"
             style={{ animationDelay: "4.5s", animationDuration: "11s" }}
           />
         </div>
@@ -264,10 +264,10 @@ export function CosmicOrb() {
         >
           <defs>
             <linearGradient id="aiNet" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#F6A64B" stopOpacity="0.5" />
-              <stop offset="0.35" stopColor="#E2E8F0" stopOpacity="0.7" />
-              <stop offset="0.65" stopColor="#F5F7FA" stopOpacity="0.55" />
-              <stop offset="1" stopColor="#F6A64B" stopOpacity="0.45" />
+              <stop offset="0" stopColor="#E7C27A" stopOpacity="0.5" />
+              <stop offset="0.35" stopColor="#cfe0ff" stopOpacity="0.7" />
+              <stop offset="0.65" stopColor="#a8ceff" stopOpacity="0.55" />
+              <stop offset="1" stopColor="#fda4af" stopOpacity="0.45" />
             </linearGradient>
             <filter id="netGlow" x="-40%" y="-40%" width="180%" height="180%">
               <feGaussianBlur stdDeviation="1.8" result="b" />
@@ -280,7 +280,7 @@ export function CosmicOrb() {
 
           {/* mobile orbit: 80% */}
           <g className="sm:hidden">
-            <circle cx="300" cy="300" r="240" fill="none" stroke="#E2E8F0" strokeWidth="0.6" opacity="0.16" />
+            <circle cx="300" cy="300" r="240" fill="none" stroke="#cfe0ff" strokeWidth="0.6" opacity="0.16" />
             <circle
               cx="300"
               cy="300"
@@ -297,7 +297,7 @@ export function CosmicOrb() {
 
           {/* desktop orbit: 84% */}
           <g className="hidden sm:block">
-            <circle cx="300" cy="300" r="252" fill="none" stroke="#E2E8F0" strokeWidth="0.6" opacity="0.16" />
+            <circle cx="300" cy="300" r="252" fill="none" stroke="#cfe0ff" strokeWidth="0.6" opacity="0.16" />
             <circle
               cx="300"
               cy="300"
@@ -334,13 +334,13 @@ export function CosmicOrb() {
                     <span
                       className={`flex h-9 w-9 items-center justify-center overflow-hidden rounded-full sm:h-10 sm:w-10 ${
                         p.dark
-                          ? "bg-[#0A2540] ring-2 ring-white/25"
+                          ? "bg-[#0b0b14] ring-2 ring-white/25"
                           : p.full
                             ? ""
                             : "bg-white ring-2 ring-white/40"
                       }`}
                       style={{
-                        boxShadow: `0 0 22px -2px ${p.accent}99, 0 10px 26px -12px rgba(6, 23, 43,0.95)`,
+                        boxShadow: `0 0 22px -2px ${p.accent}99, 0 10px 26px -12px rgba(2,6,18,0.95)`,
                       }}
                     >
                       <Image
@@ -360,7 +360,7 @@ export function CosmicOrb() {
                         }
                       />
                     </span>
-                    <span className="absolute top-full mt-0.5 whitespace-nowrap rounded-full bg-[#06172B]/85 px-1.5 py-0 text-[0.5rem] font-medium leading-[1.35] tracking-[0.04em] text-white/90 ring-1 ring-white/10 sm:text-[0.55rem]">
+                    <span className="absolute top-full mt-0.5 whitespace-nowrap rounded-full bg-[#050a1a]/85 px-1.5 py-0 text-[0.5rem] font-medium leading-[1.35] tracking-[0.04em] text-white/90 ring-1 ring-white/10 sm:text-[0.55rem]">
                       {p.name}
                     </span>
                   </div>

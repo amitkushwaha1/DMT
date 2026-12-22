@@ -13,10 +13,7 @@ import { services, servicesBySlug } from "@/lib/services";
 import { servicePath } from "@/lib/paths";
 import { CONTENT_UPDATED } from "@/lib/authors";
 import { usDeliveryFaq } from "@/lib/faq";
-import { absoluteUrl } from "@/lib/schema";
 import { site } from "@/lib/site";
-import { share } from "@/lib/metadata";
-import { serviceSnippet } from "@/lib/serviceSeo";
 
 const heroScenes: Record<string, HeroScene> = {
   "seo-services": "serp",
@@ -76,17 +73,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const service = servicesBySlug[slug];
-  if (!service) notFound();
-  const snippet = serviceSnippet(service.slug, service.name, service.short);
+  if (!service) return {};
   return {
-    title: snippet.title,
-    description: snippet.description,
+    title: service.name,
+    description: service.short,
     alternates: { canonical: servicePath(service.slug) },
-    ...share({
-      title: snippet.title,
-      description: snippet.description,
-      path: servicePath(service.slug),
-    }),
+    openGraph: { title: `${service.name} | Digimark Technologies`, description: service.short },
   };
 }
 
@@ -116,10 +108,9 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     name: service.name,
     serviceType: service.name,
     description: service.short,
-    url: absoluteUrl(servicePath(service.slug)),
+    url: `${site.url}${servicePath(service.slug)}`,
     provider: {
-      "@type": "ProfessionalService",
-      "@id": `${site.url}/#organization`,
+      "@type": "Organization",
       name: site.name,
       url: site.url,
     },
@@ -131,13 +122,13 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-      { "@type": "ListItem", position: 2, name: "Services", item: absoluteUrl("/services") },
+      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
       {
         "@type": "ListItem",
         position: 3,
         name: service.name,
-        item: absoluteUrl(servicePath(service.slug)),
+        item: `${site.url}${servicePath(service.slug)}`,
       },
     ],
   };
@@ -213,15 +204,15 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               </p>
             </div>
             <ul className="mt-5 grid gap-4 md:grid-cols-3">
-              <li className="text-[0.86rem] leading-relaxed text-[#0A2540]">
+              <li className="text-[0.86rem] leading-relaxed text-[#112D4E]">
                 <span className="block font-semibold text-ink">What it is</span>
                 {service.short}
               </li>
-              <li className="text-[0.86rem] leading-relaxed text-[#0A2540]">
+              <li className="text-[0.86rem] leading-relaxed text-[#112D4E]">
                 <span className="block font-semibold text-ink">First step</span>
                 {service.process[0]?.title}
               </li>
-              <li className="text-[0.86rem] leading-relaxed text-[#0A2540]">
+              <li className="text-[0.86rem] leading-relaxed text-[#112D4E]">
                 <span className="block font-semibold text-ink">Core deliverables</span>
                 {service.deliverables.slice(0, 3).map((d) => d.title).join(", ")}.
               </li>

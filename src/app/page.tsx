@@ -19,24 +19,20 @@ import { usOfficeFaq } from "@/lib/faq";
 
 import { services } from "@/lib/services";
 import { servicePath } from "@/lib/paths";
-import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
-import { JsonLd } from "@/components/site/JsonLd";
-import { site } from "@/lib/site";
-import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Digimark Technologies | Digital Marketing Agency USA",
+    absolute: "Digital Marketing Agency in USA | SEO, PPC & Web Design - Digimark",
   },
   description:
-    "Digimark Technologies is a full-service digital marketing agency in Sheridan, Wyoming, delivering SEO, AI search optimisation, PPC, social media and web development.",
+    "Digimark is a digital marketing agency in the USA delivering SEO, PPC, web design and AI search (GEO & AEO) that turns visibility into qualified pipeline.",
   alternates: { canonical: "/" },
-  ...share({
-    title: "Digimark Technologies | Digital Marketing Agency USA",
+  openGraph: {
+    title: "Digital Marketing Agency in USA | SEO, PPC & Web Design - Digimark",
     description:
-      "Full-service digital marketing agency: SEO, AI search visibility (GEO & AEO), PPC, social media and web development under one senior team.",
-    path: "/",
-  }),
+      "SEO, PPC, web design and AI search visibility for businesses across the United States. One team for Google rankings, AI citations and pipeline.",
+    url: "/",
+  },
 };
 
 const faqSchema = {
@@ -101,45 +97,6 @@ const reasons = [
 ];
 
 export default function HomePage() {
-  const homeLd = webPageSchema({
-    name: "Digimark Technologies — digital marketing agency",
-    description: site.description,
-    path: "/",
-  });
-  const servicesLd = itemListSchema({
-    name: "Digital marketing services",
-    path: "/services",
-    items: services.map((service) => ({ name: service.name, path: servicePath(service.slug) })),
-  });
-  const homeBreadcrumbLd = breadcrumbSchema([]);
-  const serviceLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Digital marketing services",
-    serviceType: "Digital marketing",
-    description: site.description,
-    url: `${site.url}/services/`,
-    provider: {
-      "@type": "ProfessionalService",
-      "@id": `${site.url}/#organization`,
-      name: site.name,
-      url: site.url,
-    },
-    areaServed: ["United States", "India", "United Kingdom", "United Arab Emirates", "Canada"],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Digital marketing services",
-      itemListElement: services.slice(0, 15).map((service) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: service.name,
-          url: `${site.url}${servicePath(service.slug)}/`,
-        },
-      })),
-    },
-  };
-
   return (
     <>
       {/* ---------------- HERO ---------------- */}
@@ -211,9 +168,9 @@ export default function HomePage() {
             </span>
             <div className="flex flex-1 flex-wrap items-center gap-x-8 gap-y-4">
               {[
-                { value: 12, suffix: "+", label: "Countries served", tone: "text-[#1E4DB7]" },
-                { value: 1100, suffix: "+", label: "Projects delivered", tone: "text-[#0A2540]" },
-                { value: 7, suffix: "X", label: "Revenue growth", tone: "text-[#1E4DB7]" },
+                { value: 12, suffix: "+", label: "Countries served", tone: "text-[#35649B]" },
+                { value: 1100, suffix: "+", label: "Projects delivered", tone: "text-[#112D4E]" },
+                { value: 7, suffix: "X", label: "Revenue growth", tone: "text-[#3F72AF]" },
               ].map((s) => (
                 <div key={s.label} className="flex items-baseline gap-2.5">
                   <Counter
@@ -233,7 +190,7 @@ export default function HomePage() {
           {/* capabilities marquee */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
             <span className="w-44 shrink-0 text-[0.75rem] font-medium text-muted">Capabilities</span>
-            <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#0A2540_8%,#0A2540_92%,transparent)]">
+            <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#112D4E_8%,#112D4E_92%,transparent)]">
               <div className="marquee marquee-capabilities">
                 {[0, 1].map((copy) => (
                   <div
@@ -244,10 +201,10 @@ export default function HomePage() {
                     {capabilities.map((item) => (
                       <span
                         key={item}
-                        className="flex shrink-0 items-center gap-3 pr-9 text-[0.95rem] font-medium tracking-[-0.01em] text-[#0A2540]"
+                        className="flex shrink-0 items-center gap-3 pr-9 text-[0.95rem] font-medium tracking-[-0.01em] text-[#112D4E]"
                       >
                         {item}
-                        <span className="h-1 w-1 rounded-full bg-[#E2E8F0]" aria-hidden="true" />
+                        <span className="h-1 w-1 rounded-full bg-[#C9D3E2]" aria-hidden="true" />
                       </span>
                     ))}
                   </div>
@@ -327,10 +284,10 @@ export default function HomePage() {
                 <span
                   className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors group-hover:text-white ${
                     [
-                      "bg-[#1E4DB7]/12 text-[#1E4DB7] group-hover:bg-[#1E4DB7]",
-                      "bg-[#0A2540]/10 text-[#0A2540] group-hover:bg-[#0A2540]",
-                      "bg-[#1E4DB7]/10 text-[#1E4DB7] group-hover:bg-[#1E4DB7]",
-                      "bg-[#F5F7FA] text-[#0A2540] group-hover:bg-[#1E4DB7]",
+                      "bg-[#3F72AF]/12 text-[#35649B] group-hover:bg-[#3F72AF]",
+                      "bg-[#112D4E]/10 text-[#112D4E] group-hover:bg-[#112D4E]",
+                      "bg-[#3F72AF]/10 text-[#3F72AF] group-hover:bg-[#3F72AF]",
+                      "bg-[#DBE2EF] text-[#112D4E] group-hover:bg-[#3F72AF]",
                     ][i % 4]
                   }`}
                 >
@@ -615,10 +572,6 @@ export default function HomePage() {
       {/* ---------------- GET STARTED ---------------- */}
       <GetStartedForm />
 
-      <JsonLd data={homeLd} />
-      <JsonLd data={servicesLd} />
-      <JsonLd data={serviceLd} />
-      <JsonLd data={homeBreadcrumbLd} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
