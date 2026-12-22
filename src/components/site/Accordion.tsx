@@ -34,7 +34,7 @@ export function Accordion({
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`flex-1 text-[0.95rem] font-semibold leading-snug transition-colors ${
+                  className={`flex-1 text-[1rem] font-bold leading-snug transition-colors ${
                     isOpen ? "text-navy-900" : "text-[#111111] group-hover:text-blue-600"
                   }`}
                 >

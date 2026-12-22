@@ -1365,13 +1365,8 @@ h6,
     0 14px 32px rgba(0, 0, 0, 0.45),
     0 0 46px rgba(226, 71, 6, 0.2) !important;
 }
-h1,
-.display,
-.display-sm,
-.font-hero,
-.h2 {
-  font-weight: 600 !important;
-}
+/* Heading size, weight and shadow are set in the site-wide heading
+   hierarchy block at the end of this file. */
 
 /* No decorative corner sparkles. */
 section::before,
@@ -1522,4 +1517,120 @@ main .grid > *:nth-child(2n) span[class*="bg-cloud-100"][class*="rounded-xl"] {
     animation: none !important;
     transform: none !important;
   }
+}
+
+/* ---------- Site-wide heading hierarchy ----------
+   Every heading follows one clear scale (h1 > h2 > h3 > h4 > h5 > h6),
+   stays bold, and carries a soft layered shadow for depth. */
+main h1,
+main .h1,
+main .display,
+main .display-sm,
+main .font-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.05rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.032em !important;
+  font-weight: 800 !important;
+}
+
+main h2,
+main .h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem) !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.025em !important;
+  font-weight: 800 !important;
+}
+
+main h3,
+main .h3 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.1rem, 1.4vw, 1.32rem) !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.015em !important;
+  font-weight: 700 !important;
+}
+
+main h4 {
+  font-size: clamp(1.02rem, 1.15vw, 1.15rem) !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.01em !important;
+  font-weight: 700 !important;
+}
+
+main h5 {
+  font-size: 1rem !important;
+  line-height: 1.45 !important;
+  font-weight: 700 !important;
+}
+
+main h6 {
+  font-size: 0.94rem !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+}
+
+main h1,
+main h2,
+main .h1,
+main .h2,
+main .display,
+main .display-sm,
+main .font-hero {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55),
+    0 3px 8px rgba(17, 17, 17, 0.22),
+    0 14px 30px rgba(17, 17, 17, 0.18),
+    0 30px 60px rgba(207, 59, 15, 0.12) !important;
+}
+
+main h3,
+main h4,
+main h5,
+main h6,
+main .h3 {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5),
+    0 2px 6px rgba(17, 17, 17, 0.2),
+    0 10px 22px rgba(17, 17, 17, 0.14) !important;
+}
+
+/* Keep heading shadows readable on dark panels. */
+[class~="bg-navy-900"] h1,
+[class~="bg-navy-900"] h2,
+[class~="bg-navy-900"] h3,
+[class~="bg-navy-900"] h4,
+[class~="bg-navy-900"] h5,
+[class~="bg-navy-900"] h6,
+[class~="bg-navy-900"] .h2,
+[class~="bg-navy-900"] .display,
+[class~="bg-navy-900"] .display-sm,
+[class~="bg-navy-900"] .font-hero,
+[class~="bg-[#111111]"] h1,
+[class~="bg-[#111111]"] h2,
+[class~="bg-[#111111]"] h3,
+[class~="bg-[#111111]"] h4 {
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.55),
+    0 12px 28px rgba(0, 0, 0, 0.45),
+    0 0 42px rgba(226, 71, 6, 0.24) !important;
+}
+
+/* Keep the compact browser-style 404 message as designed. */
+main [data-not-found] h1 {
+  font-size: 24px !important;
+  line-height: 49px !important;
+  letter-spacing: normal !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+}
+
+main [data-not-found] h2 {
+  font-size: 14px !important;
+  line-height: 49px !important;
+  letter-spacing: normal !important;
+  font-weight: 400 !important;
+  text-shadow: none !important;
 }
