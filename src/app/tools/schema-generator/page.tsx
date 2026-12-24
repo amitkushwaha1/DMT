@@ -122,7 +122,7 @@ export default function SchemaGeneratorPage() {
             <h2 className="h2 mt-4 text-navy-900">Before you paste it</h2>
             <p className="lead mt-4">
               Want us to audit your whole structured-data layer?{" "}
-              <Link href="/contact" className="text-navy-900 underline decoration-gold-500 underline-offset-4">
+              <Link href="/contact" className="text-navy-900 underline decoration-gold-500 underline-offset-4" prefetch={false}>
                 Ask for the technical sprint
               </Link>
               .

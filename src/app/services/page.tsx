@@ -115,11 +115,11 @@ export default function ServicesPage() {
         }
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Link href="/contact" className="btn btn-primary">
+          <Link href="/contact" className="btn btn-primary" prefetch={false}>
             Get a scoped proposal
             <Icon name="arrow-right" size={16} />
           </Link>
-          <Link href="/ai-audit" className="btn btn-outline">
+          <Link href="/ai-audit" className="btn btn-outline" prefetch={false}>
             Start with an AI audit
           </Link>
         </div>
@@ -159,7 +159,7 @@ export default function ServicesPage() {
                       <span className="font-mono text-[0.6rem] text-muted">{s.deliverables.length} workstreams</span>
                     </div>
                     <h3 className="mt-5 text-[1.15rem] font-semibold tracking-tight text-navy-900">
-                      <Link href={`${servicePath(s.slug)}`} className="after:absolute after:inset-0">
+                      <Link href={`${servicePath(s.slug)}`} className="after:absolute after:inset-0" prefetch={false}>
                         {s.name}
                       </Link>
                     </h3>
@@ -206,7 +206,7 @@ export default function ServicesPage() {
                     <Link
                       href="/contact"
                       className="relative mt-6 inline-flex items-center gap-2 text-[0.82rem] font-semibold text-white hover:text-white"
-                    >
+                     prefetch={false}>
                       Ask a strategist
                       <Icon name="arrow-right" size={15} />
                     </Link>

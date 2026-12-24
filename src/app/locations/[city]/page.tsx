@@ -301,11 +301,11 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
             <p className="lead mt-5 max-w-[540px]">{area.angle}</p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/contact" className="btn btn-primary">
+              <Link href="/contact" className="btn btn-primary" prefetch={false}>
                 Request a local plan
                 <Icon name="arrow-right" size={15} />
               </Link>
-              <Link href="/pricing" className="btn btn-outline">
+              <Link href="/pricing" className="btn btn-outline" prefetch={false}>
                 See pricing
               </Link>
             </div>
@@ -475,7 +475,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                 </span>
                 <h3 className="mt-2 text-[1rem] font-semibold leading-snug text-navy-900">{p.k}</h3>
                 <p className="mt-2 flex-1 text-[0.85rem] leading-relaxed text-muted">{p.body}</p>
-                <Link href={p.href} className="link-arrow mt-4 text-[0.8rem]">
+                <Link href={p.href} className="link-arrow mt-4 text-[0.8rem]" prefetch={false}>
                   {p.label}
                   <Icon name="arrow-right" size={12} />
                 </Link>
@@ -577,7 +577,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                 web. Pick one, or let us build the whole programme.
               </p>
             </div>
-            <Link href="/services" className="link-arrow shrink-0">
+            <Link href="/services" className="link-arrow shrink-0" prefetch={false}>
               All services
               <Icon name="arrow-right" size={15} />
             </Link>
@@ -593,7 +593,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                   href={servicePath(slug)}
                   className="reveal group flex flex-col rounded-2xl border border-line bg-white p-5 transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-[var(--shadow-lift)]"
                   data-delay={i * 30}
-                >
+                 prefetch={false}>
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-500 group-hover:text-white">
                     <Icon name={s.icon as never} size={19} />
                   </span>
@@ -629,7 +629,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                 build the plan from that.
               </p>
             </div>
-            <Link href="/industries" className="link-arrow shrink-0">
+            <Link href="/industries" className="link-arrow shrink-0" prefetch={false}>
               All industries
               <Icon name="arrow-right" size={14} />
             </Link>
@@ -642,7 +642,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                 href={`/industries/${ind.slug}`}
                 className="reveal group flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3.5 transition-all hover:border-blue-200 hover:shadow-[var(--shadow-soft)]"
                 data-delay={i * 25}
-              >
+               prefetch={false}>
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-500 group-hover:text-white">
                   <Icon name={ind.icon as never} size={15} />
                 </span>
@@ -782,7 +782,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
             <h2 className="h2 mt-4 text-navy-900">{area.city} questions, answered</h2>
             <p className="lead mt-4">
               Still unsure?{" "}
-              <Link href="/contact" className="text-blue-600 underline">
+              <Link href="/contact" className="text-blue-600 underline" prefetch={false}>
                 Send the details
               </Link>{" "}
               — we will tell you honestly whether we are the right fit.
@@ -798,7 +798,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                     key={n.slug}
                     href={locationPath(n.slug)}
                     className="rounded-full border border-line bg-white px-3 py-1.5 text-[0.76rem] text-navy-900 transition-colors hover:border-blue-300 hover:text-blue-600"
-                  >
+                   prefetch={false}>
                     {n.city}
                   </Link>
                 ))}

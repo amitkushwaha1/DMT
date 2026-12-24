@@ -313,7 +313,7 @@ export function Header() {
               href="/"
               onClick={() => setMobileOpen(false)}
               className="block border-b border-line py-4 text-[0.95rem] font-medium text-navy-900"
-            >
+             prefetch={false}>
               Home
             </Link>
 
@@ -382,7 +382,7 @@ export function Header() {
                                           href={l.href}
                                           onClick={() => setMobileOpen(false)}
                                           className="block py-1.5 text-[0.82rem] text-[#111111]"
-                                        >
+                                         prefetch={false}>
                                           {l.label}
                                         </Link>
                                       </li>
@@ -400,7 +400,7 @@ export function Header() {
                             href={l.href}
                             onClick={() => setMobileOpen(false)}
                             className="block border-b border-line/60 py-2.5 text-[0.86rem] text-[#111111] last:border-0"
-                          >
+                           prefetch={false}>
                             {l.label}
                           </Link>
                         ))
@@ -415,7 +415,7 @@ export function Header() {
               href="/blog"
               onClick={() => setMobileOpen(false)}
               className="block border-b border-line py-4 text-[0.95rem] font-medium text-navy-900"
-            >
+             prefetch={false}>
               Blogs
             </Link>
 
@@ -423,7 +423,7 @@ export function Header() {
               href="/contact"
               onClick={() => setMobileOpen(false)}
               className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#CF3B0F] text-[0.9rem] font-semibold text-[#FFFFFF]"
-            >
+             prefetch={false}>
               Contact Us
               <Icon name="arrow-right" size={16} />
             </Link>

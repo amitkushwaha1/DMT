@@ -36,7 +36,7 @@ export default function AboutPage() {
         lead="We are an independent digital marketing practice. We publish how we work, what we charge and how we research — and we do not publish client claims, team bios or awards until they can be verified."
         crumbs={[{ label: "About" }]}
       >
-        <Link href="/contact" className="btn btn-primary">
+        <Link href="/contact" className="btn btn-primary" prefetch={false}>
           Start a conversation
           <Icon name="arrow-right" size={16} />
         </Link>
@@ -135,7 +135,7 @@ export default function AboutPage() {
                 key={t}
                 href={href}
                 className="flex items-start justify-between gap-4 rounded-2xl border border-line bg-white p-5 transition-colors hover:border-blue-300"
-              >
+               prefetch={false}>
                 <div>
                   <p className="text-[0.92rem] font-semibold text-ink">{t}</p>
                   <p className="mt-1 text-[0.82rem] leading-relaxed text-muted">{b}</p>
@@ -160,7 +160,7 @@ export default function AboutPage() {
               is not affiliated with Digimark Tech Solutions (India), DigiMark Technologies Ltd
               (Bangladesh), Digimark (Italy) or Digimarc Corporation.
             </p>
-            <Link href="/digimark-technologies" className="link-arrow mt-4">
+            <Link href="/digimark-technologies" className="link-arrow mt-4" prefetch={false}>
               Confirm our company details
               <Icon name="arrow-right" size={14} />
             </Link>

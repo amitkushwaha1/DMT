@@ -48,11 +48,11 @@ export function CtaBand({
             <p className="lead mt-4 max-w-[540px]">{body}</p>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href={primary.href} className="btn btn-primary">
+              <Link href={primary.href} className="btn btn-primary" prefetch={false}>
                 {primary.label}
                 <Icon name="arrow-right" size={15} />
               </Link>
-              <Link href={secondary.href} className="btn btn-outline">
+              <Link href={secondary.href} className="btn btn-outline" prefetch={false}>
                 {secondary.label}
               </Link>
             </div>

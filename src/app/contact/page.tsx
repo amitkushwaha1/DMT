@@ -139,7 +139,7 @@ export default function ContactPage() {
               <p className="mt-1 text-[0.8rem] leading-relaxed text-muted">
                 Pricing is published, so you do not need to contact us to see the tiers.
               </p>
-              <Link href="/pricing" className="link-arrow mt-3">
+              <Link href="/pricing" className="link-arrow mt-3" prefetch={false}>
                 See pricing
                 <Icon name="arrow-right" size={13} />
               </Link>

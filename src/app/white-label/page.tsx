@@ -110,7 +110,7 @@ export default function WhiteLabelPage() {
         }
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Link href="/contact" className="btn btn-primary">
+          <Link href="/contact" className="btn btn-primary" prefetch={false}>
             Request partner pricing
             <Icon name="arrow-right" size={16} />
           </Link>
@@ -222,7 +222,7 @@ export default function WhiteLabelPage() {
                   </li>
                 ))}
               </ul>
-              <Link href="/contact" className={`btn mt-6 w-full ${p.popular ? "btn-primary" : "btn-outline"}`}>
+              <Link href="/contact" className={`btn mt-6 w-full ${p.popular ? "btn-primary" : "btn-outline"}`} prefetch={false}>
                 Request pricing
               </Link>
             </div>
@@ -255,7 +255,7 @@ export default function WhiteLabelPage() {
                 key={item.slug}
                 href={`${whiteLabelPath(item.slug)}`}
                 className="group flex items-center justify-between gap-3 rounded-xl border border-line bg-cloud-50 px-4 py-3.5 transition-colors hover:border-blue-300 hover:bg-white"
-              >
+               prefetch={false}>
                 <span className="text-[0.84rem] font-medium text-navy-900 group-hover:text-blue-600">
                   {item.label}
                 </span>

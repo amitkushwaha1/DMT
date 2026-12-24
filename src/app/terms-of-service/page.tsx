@@ -125,7 +125,7 @@ export default function TermsPage() {
           <div className="mt-6 rounded-2xl border border-line bg-cloud-50 p-4">
             <p className="text-[0.8rem] leading-relaxed text-muted">
               Looking for privacy instead?{" "}
-              <Link href="/privacy-policy" className="text-blue-600 underline">
+              <Link href="/privacy-policy" className="text-blue-600 underline" prefetch={false}>
                 Privacy policy
               </Link>
             </p>

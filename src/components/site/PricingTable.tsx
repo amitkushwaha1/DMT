@@ -77,7 +77,7 @@ export function PricingTable({
                   className={`inline-flex items-center gap-1.5 text-[0.8rem] font-semibold ${
                     t.featured ? "text-blue-600" : "text-ink hover:text-blue-600"
                   }`}
-                >
+                 prefetch={false}>
                   Choose {t.name}
                   <Icon name="arrow-right" size={13} />
                 </Link>

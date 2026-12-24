@@ -22,7 +22,7 @@ export function PageTrust({ updated = "December 2026" }: { updated?: string }) {
               platform documentation and client work. Where something cannot be verified, we say so
               instead of rounding it up.
             </p>
-            <Link href="/content-status" className="link-arrow mt-3 text-[0.8rem]">
+            <Link href="/content-status" className="link-arrow mt-3 text-[0.8rem]" prefetch={false}>
               Content standards
               <Icon name="arrow-right" size={13} />
             </Link>
@@ -37,7 +37,7 @@ export function PageTrust({ updated = "December 2026" }: { updated?: string }) {
               Every page is re-checked when the platforms change, and corrections go through the
               same route as new content.
             </p>
-            <Link href="/contact" className="link-arrow mt-3 text-[0.8rem]">
+            <Link href="/contact" className="link-arrow mt-3 text-[0.8rem]" prefetch={false}>
               Report an error
               <Icon name="arrow-right" size={13} />
             </Link>

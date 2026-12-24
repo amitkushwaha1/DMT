@@ -142,29 +142,17 @@ export function proxy(request: NextRequest) {
   }
 
   const accept = request.headers.get("accept") ?? "";
-  const userAgent = request.headers.get("user-agent") ?? "";
-  const isPlainHtml = accept.includes("text/html") || accept === "*/*";
-  const isAgent =
-    /bot|crawler|spider|agent|gpt|claude|perplexity|anthropic|cohere|bytespider|ccbot|ai2|google-extended|chatgpt-user/i.test(
-      userAgent,
-    );
   const canRewrite =
     request.method === "GET" &&
+    !request.headers.has("rsc") &&
+    !request.headers.has("next-router-prefetch") &&
+    !request.nextUrl.searchParams.has("_rsc") &&
     !request.headers.get("x-lean-fetch") &&
     !MARKDOWN_SKIP.some((prefix) => pathname.startsWith(prefix)) &&
     !/\.[a-z0-9]{2,5}$/i.test(pathname);
 
-  if (canRewrite && isAgent && isPlainHtml) {
-    const url = request.nextUrl.clone();
-    url.pathname = pathname === "/" ? "/api/lean" : `/api/lean${pathname}`;
-    url.search = "";
-    return NextResponse.rewrite(url, { headers: { Vary: "User-Agent, Accept" } });
-  }
-
   const wantsMarkdown =
-    request.method === "GET" &&
-    /text\/markdown|\btext\/x-markdown\b/i.test(accept) &&
-    canRewrite;
+    canRewrite && /text\/markdown|\btext\/x-markdown\b/i.test(accept);
 
   if (wantsMarkdown) {
     const url = request.nextUrl.clone();

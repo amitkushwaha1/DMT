@@ -91,7 +91,7 @@ export default function PricingPage() {
           Service plans from {lowestPlan}
           <span className="font-normal text-muted">per month</span>
         </p>
-        <Link href="/contact" className="btn btn-primary">
+        <Link href="/contact" className="btn btn-primary" prefetch={false}>
           Request a proposal
           <Icon name="arrow-right" size={15} />
         </Link>
@@ -139,7 +139,7 @@ export default function PricingPage() {
                 </p>
               </div>
             </div>
-            <Link href="/contact" className="btn btn-primary shrink-0">
+            <Link href="/contact" className="btn btn-primary shrink-0" prefetch={false}>
               Request a proposal
               <Icon name="arrow-right" size={14} />
             </Link>
@@ -215,7 +215,7 @@ export default function PricingPage() {
               <p className="text-[0.82rem] leading-relaxed text-muted">
                 Need a purchase order, MSA or security questionnaire? We have templates for all
                 three.{" "}
-                <Link href="/contact" className="font-medium text-blue-600 underline underline-offset-4">
+                <Link href="/contact" className="font-medium text-blue-600 underline underline-offset-4" prefetch={false}>
                   Ask us
                 </Link>
                 .
@@ -234,7 +234,7 @@ export default function PricingPage() {
             <p className="lead mt-3">
               Want the full scope document? Ask and we will send the template before you commit.
             </p>
-            <Link href="/contact" className="link-arrow mt-5">
+            <Link href="/contact" className="link-arrow mt-5" prefetch={false}>
               Ask a question
               <Icon name="arrow-right" size={13} />
             </Link>

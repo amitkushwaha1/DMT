@@ -193,10 +193,10 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               <p className="mt-3 text-[0.92rem] font-semibold leading-snug text-navy-900">
                 We audit your search and AI visibility, then show you the gap.
               </p>
-              <Link href="/contact" className="btn btn-primary btn-sm mt-4 w-full">
+              <Link href="/contact" className="btn btn-primary btn-sm mt-4 w-full" prefetch={false}>
                 Request a free audit
               </Link>
-              <Link href="/ai-audit" className="mt-3 inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-blue-600">
+              <Link href="/ai-audit" className="mt-3 inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-blue-600" prefetch={false}>
                 Or run the AI audit
                 <Icon name="arrow-up-right" size={13} />
               </Link>
@@ -212,7 +212,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                     <Link
                       href={`/blog/${r.slug}`}
                       className="text-[0.84rem] font-medium leading-snug text-navy-900 hover:text-blue-600"
-                    >
+                     prefetch={false}>
                       {r.title}
                     </Link>
                     <p className="mt-1 text-[0.68rem] text-muted">{r.read} read</p>

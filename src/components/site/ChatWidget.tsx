@@ -489,7 +489,7 @@ export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
                         href={m.link.href}
                         onClick={() => setOpen(false)}
                         className="mt-2.5 inline-flex items-center gap-1 text-[0.78rem] font-semibold text-blue-600 hover:underline"
-                      >
+                       prefetch={false}>
                         {m.link.label}
                         <Icon name="arrow-right" size={11} />
                       </Link>

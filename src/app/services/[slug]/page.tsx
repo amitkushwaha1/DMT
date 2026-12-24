@@ -160,11 +160,11 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             <p className="lead mt-5 max-w-[620px]">{service.intro}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/contact" className="btn btn-primary">
+              <Link href="/contact" className="btn btn-primary" prefetch={false}>
                 Discuss this service
                 <Icon name="arrow-right" size={16} />
               </Link>
-              <Link href="#deliverables" className="btn btn-outline">
+              <Link href="#deliverables" className="btn btn-outline" prefetch={false}>
                 What is included
               </Link>
             </div>
@@ -309,7 +309,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 key={r.slug}
                 href={`${servicePath(r.slug)}`}
                 className="group flex items-center justify-between gap-4 rounded-lg border border-line bg-white p-5 transition-colors hover:border-blue-400"
-              >
+               prefetch={false}>
                 <div className="flex items-center gap-4">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-gold-500/30 text-navy-900">
                     <Icon name={r.icon as never} size={18} />
@@ -334,7 +334,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         <div className="shell">
           <p className="rounded-2xl border border-line bg-cloud-50 px-5 py-4 text-[0.78rem] leading-relaxed text-muted">
             Reviewed against our{" "}
-            <Link href="/content-status" className="text-blue-600 underline">
+            <Link href="/content-status" className="text-blue-600 underline" prefetch={false}>
               editorial standards
             </Link>
             . Last updated {CONTENT_UPDATED}. No client names or results are published without
@@ -350,7 +350,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             <h2 className="h2 mt-4 text-navy-900">{service.name}, answered</h2>
             <p className="lead mt-4">
               Not covered?{" "}
-              <Link href="/contact" className="text-blue-600 underline">
+              <Link href="/contact" className="text-blue-600 underline" prefetch={false}>
                 Ask directly
               </Link>{" "}
               and we will answer without a discovery process.

@@ -72,7 +72,7 @@ export default function LocationsPage() {
         crumbs={[{ label: "Locations" }]}
         meta="20 markets · 6 regions · 4 languages"
       >
-        <Link href="/contact" className="btn btn-primary">
+        <Link href="/contact" className="btn btn-primary" prefetch={false}>
           Talk about your market
           <Icon name="arrow-right" size={15} />
         </Link>
@@ -97,7 +97,7 @@ export default function LocationsPage() {
               href={locationPath(a.slug)}
               className="reveal group rounded-2xl border border-line bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[var(--shadow-soft)]"
               data-delay={i * 20}
-            >
+             prefetch={false}>
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-[1rem] font-semibold text-navy-900 group-hover:text-blue-600">
                   {a.city}
@@ -165,7 +165,7 @@ export default function LocationsPage() {
               We build location architecture that scales without cannibalising itself: real local
               proof, local staff and pricing, and schema that maps to the places you actually serve.
             </p>
-            <Link href="/local-seo-services" className="link-arrow mt-6">
+            <Link href="/local-seo-services" className="link-arrow mt-6" prefetch={false}>
               Local SEO services
               <Icon name="arrow-right" size={14} />
             </Link>
@@ -199,7 +199,7 @@ export default function LocationsPage() {
             <h2 className="h2 mt-4 text-ink">Coverage questions</h2>
             <p className="lead mt-3">
               Need a specific market?{" "}
-              <Link href="/contact" className="text-blue-600 underline">
+              <Link href="/contact" className="text-blue-600 underline" prefetch={false}>
                 Ask us
               </Link>{" "}
               and we will confirm whether we can staff it properly.

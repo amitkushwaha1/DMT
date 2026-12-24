@@ -29,6 +29,7 @@ export function GET() {
     "User-agent: *",
     "Allow: /",
     "Disallow: /api/",
+    "Disallow: /*?_rsc=",
     "",
     "# AI crawlers and answer engines are explicitly welcome.",
     ...crawlers.flatMap((agent) => [`User-agent: ${agent}`, "Allow: /", ""]),

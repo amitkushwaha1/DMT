@@ -92,7 +92,7 @@ export function Footer() {
                   <Link
                     href={l.href}
                     className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
-                  >
+                   prefetch={false}>
                     {l.label}
                   </Link>
                 </li>
@@ -109,7 +109,7 @@ export function Footer() {
                   <Link
                     href={l.href}
                     className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
-                  >
+                   prefetch={false}>
                     {l.label}
                   </Link>
                 </li>
@@ -119,7 +119,7 @@ export function Footer() {
                   <Link
                     href={l.href}
                     className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
-                  >
+                   prefetch={false}>
                     {l.label}
                   </Link>
                 </li>
@@ -138,7 +138,7 @@ export function Footer() {
                       <Link
                         href={locationPath(a.slug)}
                         className="text-[0.76rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
-                      >
+                       prefetch={false}>
                         {a.city}
                       </Link>
                     </li>
@@ -157,7 +157,7 @@ export function Footer() {
                   <Link
                     href={`/industries/${ind.slug}`}
                     className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
-                  >
+                   prefetch={false}>
                     {ind.name}
                   </Link>
                 </li>
@@ -174,7 +174,7 @@ export function Footer() {
                   <Link
                     href={whiteLabelPath(p.slug)}
                     className="text-[0.79rem] leading-snug text-[#DDE3EC] transition-colors hover:text-[#DE6A43]"
-                  >
+                   prefetch={false}>
                     {p.name}
                   </Link>
                 </li>
@@ -186,11 +186,11 @@ export function Footer() {
         {/* bottom */}
         <div className="mt-9 grid gap-5 border-t border-white/12 pt-5 md:grid-cols-[1fr_auto_1fr] md:items-center">
           <div className="flex flex-wrap items-center gap-3 text-[0.78rem] text-[#DDE3EC] md:justify-self-start">
-            <Link href="/privacy-policy" className="transition-colors hover:text-[#DE6A43]">
+            <Link href="/privacy-policy" className="transition-colors hover:text-[#DE6A43]" prefetch={false}>
               Privacy Policy
             </Link>
             <span className="text-white/25">|</span>
-            <Link href="/terms-of-service" className="transition-colors hover:text-[#DE6A43]">
+            <Link href="/terms-of-service" className="transition-colors hover:text-[#DE6A43]" prefetch={false}>
               Terms of Service
             </Link>
           </div>

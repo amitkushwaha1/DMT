@@ -93,7 +93,7 @@ export function AiPlatformsSection() {
             </ol>
           </div>
 
-          <Link href="/geo-aeo-services" className="link-arrow mt-6">
+          <Link href="/geo-aeo-services" className="link-arrow mt-6" prefetch={false}>
             How GEO and AEO work
             <Icon name="arrow-right" size={14} />
           </Link>

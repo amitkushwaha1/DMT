@@ -63,7 +63,7 @@ export function MegaMenu({
                     href={link.href}
                     onClick={onNavigate}
                     className="group flex items-center gap-1.5 rounded-md px-1.5 py-[5px] text-[0.755rem] leading-snug text-[#111111] transition-colors hover:bg-cloud-50 hover:text-blue-600"
-                  >
+                   prefetch={false}>
                     <Icon
                       name="chevron-right"
                       size={10}
@@ -114,7 +114,7 @@ export function MegaMenu({
             href={data.promo.cta.href}
             onClick={onNavigate}
             className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[0.75rem] font-semibold text-blue-600 transition-colors hover:text-navy-900"
-          >
+           prefetch={false}>
             {data.promo.cta.label}
             <Icon name="arrow-right" size={12} />
           </Link>
@@ -137,14 +137,14 @@ export function MegaMenu({
               href="/pricing"
               onClick={onNavigate}
               className="text-[0.7rem] font-semibold text-blue-600 hover:underline"
-            >
+             prefetch={false}>
               View pricing
             </Link>
             <Link
               href="/contact"
               onClick={onNavigate}
               className="inline-flex items-center gap-1 text-[0.7rem] font-semibold text-navy-900 hover:text-blue-600"
-            >
+             prefetch={false}>
               Request a proposal
               <Icon name="arrow-right" size={11} />
             </Link>
@@ -181,7 +181,7 @@ export function PricingMenu({ onNavigate }: { onNavigate?: () => void }) {
             href={p.href}
             onClick={onNavigate}
             className="group flex flex-col rounded-xl border border-line bg-white p-3.5 transition-colors hover:border-blue-200 hover:bg-cloud-50"
-          >
+           prefetch={false}>
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-500 group-hover:text-white">
               <Icon name={p.icon} size={14} />
             </span>
@@ -209,14 +209,14 @@ export function PricingMenu({ onNavigate }: { onNavigate?: () => void }) {
             href="/pricing"
             onClick={onNavigate}
             className="text-[0.7rem] font-semibold text-blue-600 hover:underline"
-          >
+           prefetch={false}>
             Compare all plans
           </Link>
           <Link
             href="/contact"
             onClick={onNavigate}
             className="inline-flex items-center gap-1 text-[0.7rem] font-semibold text-navy-900 hover:text-blue-600"
-          >
+           prefetch={false}>
             Request a proposal
             <Icon name="arrow-right" size={11} />
           </Link>

@@ -115,7 +115,7 @@ export function SectionHeading({
       <h2 className="h2 mt-4 text-navy-900">{title}</h2>
       {lead && <p className="lead mt-4">{lead}</p>}
       {link && (
-        <Link href={link.href} className="link-arrow mt-6">
+        <Link href={link.href} className="link-arrow mt-6" prefetch={false}>
           {link.label} <Icon name="arrow-right" size={13} />
         </Link>
       )}

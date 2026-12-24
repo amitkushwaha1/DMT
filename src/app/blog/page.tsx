@@ -130,7 +130,7 @@ export default function BlogPage() {
         <Link
           href={`/blog/${featured.slug}`}
           className="reveal group grid overflow-hidden rounded-lg border border-line bg-white transition-all hover:border-blue-400 hover:shadow-[var(--shadow-lift)] lg:grid-cols-[1.15fr_0.85fr]"
-        >
+         prefetch={false}>
           <div className="p-7 md:p-10">
             <div className="flex flex-wrap items-center gap-3">
               <span className="chip">{featured.category}</span>
@@ -217,7 +217,7 @@ export default function BlogPage() {
                   href={href}
                   className="reveal group flex items-start gap-3 rounded-2xl border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[var(--shadow-soft)]"
                   data-delay={i * 30}
-                >
+                 prefetch={false}>
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-[#B8340C] group-hover:text-white">
                     <Icon name={topic.icon} size={17} />
                   </span>
@@ -258,7 +258,7 @@ export default function BlogPage() {
               href={`/blog/${p.slug}`}
               className="reveal group flex flex-col overflow-hidden rounded-lg border border-line bg-white transition-all hover:-translate-y-1 hover:border-blue-400 hover:shadow-[var(--shadow-soft)]"
               data-delay={i * 40}
-            >
+             prefetch={false}>
               <div className="relative h-28 overflow-hidden bg-[linear-gradient(135deg,#111111_0%,#B8340C_100%)]">
                 <div className="hairline-grid absolute inset-0 opacity-20" aria-hidden="true" />
                 <Icon
@@ -323,7 +323,7 @@ export default function BlogPage() {
             <p>
               If something here is wrong, tell us and we will correct it on the page with the date.
               Spotted an error?{" "}
-              <Link href="/contact" className="text-blue-600 underline">
+              <Link href="/contact" className="text-blue-600 underline" prefetch={false}>
                 Report it
               </Link>
               .

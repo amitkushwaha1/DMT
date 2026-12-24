@@ -103,13 +103,13 @@ export default function ContentStatusPage() {
 
       <section className="bg-white py-10">
         <div className="shell flex flex-wrap items-center gap-4">
-          <Link href="/contact" className="btn btn-primary btn-sm">
+          <Link href="/contact" className="btn btn-primary btn-sm" prefetch={false}>
             Contact us
           </Link>
-          <Link href="/content-status" className="link-arrow">
+          <Link href="/content-status" className="link-arrow" prefetch={false}>
             Editorial standards
           </Link>
-          <Link href="/pricing" className="link-arrow">
+          <Link href="/pricing" className="link-arrow" prefetch={false}>
             Pricing
           </Link>
         </div>

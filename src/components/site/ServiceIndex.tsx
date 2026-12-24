@@ -48,13 +48,13 @@ export function ServiceIndex() {
           <Link
             href={`${servicePath(active.slug)}`}
             className="mt-5 inline-flex items-center gap-2 font-mono text-[0.58rem] tracking-[0.14em] text-cloud-50 uppercase hover:text-gold-400"
-          >
+           prefetch={false}>
             Explore {active.navName}
             <Icon name="arrow-right" size={13} />
           </Link>
         </div>
 
-        <Link href="/services" className="link-arrow mt-7">
+        <Link href="/services" className="link-arrow mt-7" prefetch={false}>
           All services
           <Icon name="arrow-right" size={14} />
         </Link>
@@ -88,7 +88,7 @@ export function ServiceIndex() {
                         className={`group flex items-start justify-between gap-6 border-b border-line py-4 transition-colors ${
                           isActive ? "bg-cloud-100/70" : "hover:bg-cloud-100/50"
                         }`}
-                      >
+                       prefetch={false}>
                         <span className="flex min-w-0 items-baseline gap-4 pl-0 sm:gap-6">
                           <span
                             className={`font-mono text-[0.6rem] transition-colors ${

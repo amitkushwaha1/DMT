@@ -58,7 +58,7 @@ export default function GeoAeoPage() {
             </p>
             <p className="mt-4 text-[0.88rem] text-muted">
               Need a one-off baseline first?{" "}
-              <Link href="/ai-audit" className="text-blue-600 underline">
+              <Link href="/ai-audit" className="text-blue-600 underline" prefetch={false}>
                 See what our AI visibility audit covers
               </Link>
               .

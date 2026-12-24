@@ -68,7 +68,7 @@ export function AeoGeo() {
             ))}
           </ul>
 
-          <Link href="/contact" className="btn btn-primary mt-8">
+          <Link href="/contact" className="btn btn-primary mt-8" prefetch={false}>
             Request a proposal
             <Icon name="arrow-right" size={15} />
           </Link>

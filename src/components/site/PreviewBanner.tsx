@@ -11,7 +11,7 @@ export function PreviewBanner() {
         Final proof, case studies and office details are still being prepared; the site stays
         noindexed until they are approved.
       </span>{" "}
-      <Link href="/content-status" className="underline decoration-blue-400 underline-offset-2">
+      <Link href="/content-status" className="underline decoration-blue-400 underline-offset-2" prefetch={false}>
         See the content checklist
       </Link>
     </div>

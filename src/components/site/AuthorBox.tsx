@@ -39,7 +39,7 @@ export function AuthorBox({
               Reviewed against our editorial standards
             </span>
             <span>Last updated {updated}</span>
-            <Link href="/content-status" className="text-blue-600 hover:underline">
+            <Link href="/content-status" className="text-blue-600 hover:underline" prefetch={false}>
               How we research
             </Link>
           </div>

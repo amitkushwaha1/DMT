@@ -44,7 +44,7 @@ export function ServicePricingCards() {
               href={href}
               aria-label={`${page.name} — view pricing`}
               className="absolute inset-0 z-10 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-[#B8340C] focus-visible:ring-offset-2"
-            />
+            prefetch={false} />
 
             <div className="flex items-start justify-between gap-2">
               <span

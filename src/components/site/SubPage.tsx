@@ -84,7 +84,7 @@ export function SubPage({
           ) : undefined
         }
       >
-        <Link href={primary.href} className="btn btn-primary">
+        <Link href={primary.href} className="btn btn-primary" prefetch={false}>
           {primary.label}
           <Icon name="arrow-right" size={16} />
         </Link>
@@ -218,7 +218,7 @@ export function SubPage({
                 key={r.href}
                 href={r.href}
                 className="rounded-full border border-line bg-cloud-50 px-3.5 py-2 text-[0.78rem] font-medium text-navy-900 transition-colors hover:border-blue-300 hover:text-blue-600"
-              >
+               prefetch={false}>
                 {r.label}
               </Link>
             ))}
@@ -235,7 +235,7 @@ export function SubPage({
               <h2 className="h2 mt-4 text-navy-900">Questions, answered</h2>
               <p className="lead mt-4">
                 Not covered here?{" "}
-                <Link href="/contact" className="text-blue-600 underline">
+                <Link href="/contact" className="text-blue-600 underline" prefetch={false}>
                   Ask directly
                 </Link>{" "}
                 — no discovery process needed.

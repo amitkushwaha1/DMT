@@ -9,7 +9,7 @@ export function FloatingContact() {
           href="/contact"
           aria-label="Contact us"
           className="flex h-12 items-center gap-2 rounded-full border border-line bg-navy-900 px-4 text-[0.78rem] font-medium text-white shadow-[0_16px_40px_-24px_rgba(17, 17, 17,0.55)] transition-colors hover:bg-blue-600"
-        >
+         prefetch={false}>
           <Icon name="mail" size={16} />
           Contact
         </Link>
@@ -26,14 +26,14 @@ export function FloatingContact() {
         <Link
           href="/contact"
           className="flex items-center justify-center gap-2 py-3.5 font-mono text-[0.62rem] tracking-[0.12em] uppercase"
-        >
+         prefetch={false}>
           <Icon name="mail" size={15} className="text-gold-400" />
           Contact
         </Link>
         <Link
           href="/contact"
           className="flex items-center justify-center gap-2 border-l border-white/10 bg-blue-500 py-3.5 font-mono text-[0.62rem] tracking-[0.12em] uppercase"
-        >
+         prefetch={false}>
           Free audit
           <Icon name="arrow-right" size={14} />
         </Link>

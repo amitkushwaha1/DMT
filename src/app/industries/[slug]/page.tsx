@@ -59,7 +59,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
         crumbs={[{ label: "Industries", href: "/industries" }, { label: page.name }]}
         meta="Sector playbook · Measured on pipeline"
       >
-        <Link href="/contact" className="btn btn-primary">
+        <Link href="/contact" className="btn btn-primary" prefetch={false}>
           Talk about your category
           <Icon name="arrow-right" size={16} />
         </Link>
@@ -132,7 +132,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
             <h2 className="h2 mt-4 text-navy-900">{page.name} questions</h2>
             <p className="lead mt-4">
               Want a reference in your sector?{" "}
-              <Link href="/contact" className="text-blue-600 underline">
+              <Link href="/contact" className="text-blue-600 underline" prefetch={false}>
                 Ask us
               </Link>{" "}
               and we will send a scoping note.

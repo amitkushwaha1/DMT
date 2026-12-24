@@ -12,7 +12,7 @@ import { hirePath, locationPath, pricingPath, servicePath, whiteLabelPath } from
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
-  const now = new Date("2026-11-01");
+  const now = new Date();
 
   const pages: {
     path: string;

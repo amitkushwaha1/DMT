@@ -57,7 +57,7 @@ export default function BrandPage() {
         crumbs={[{ label: "Digimark Technologies" }]}
         meta={`Independent agency · ${site.addressLine}`}
       >
-        <Link href="/contact" className="btn btn-primary">
+        <Link href="/contact" className="btn btn-primary" prefetch={false}>
           Contact the agency
           <Icon name="arrow-right" size={16} />
         </Link>
@@ -135,7 +135,7 @@ export default function BrandPage() {
                 href={servicePath(service.slug)}
                 className="reveal group flex items-start gap-3 rounded-2xl border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[var(--shadow-soft)]"
                 data-delay={i * 25}
-              >
+               prefetch={false}>
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                   <Icon name={service.icon as never} size={15} />
                 </span>
@@ -152,15 +152,15 @@ export default function BrandPage() {
           </div>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/services" className="link-arrow">
+            <Link href="/services" className="link-arrow" prefetch={false}>
               All services
               <Icon name="arrow-right" size={14} />
             </Link>
-            <Link href="/about-us" className="link-arrow sm:ml-4">
+            <Link href="/about-us" className="link-arrow sm:ml-4" prefetch={false}>
               How we work
               <Icon name="arrow-right" size={14} />
             </Link>
-            <Link href="/contact" className="link-arrow sm:ml-4">
+            <Link href="/contact" className="link-arrow sm:ml-4" prefetch={false}>
               Contact details
               <Icon name="arrow-right" size={14} />
             </Link>

@@ -79,7 +79,7 @@ export default function IndustriesPage() {
         lead="We work across sectors, from local services to enterprise SaaS. These eight have published playbooks — if yours is not listed, we research the category first and build the plan from that evidence."
         crumbs={[{ label: "Industries" }]}
       >
-        <Link href="/contact" className="btn btn-primary">
+        <Link href="/contact" className="btn btn-primary" prefetch={false}>
           Talk about your category
           <Icon name="arrow-right" size={16} />
         </Link>
@@ -121,7 +121,7 @@ export default function IndustriesPage() {
                   <Link
                     href={`/industries/${ind.slug}`}
                     className="inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-navy-900 hover:text-blue-600"
-                  >
+                   prefetch={false}>
                     Playbook
                     <Icon name="arrow-right" size={14} />
                   </Link>

@@ -185,11 +185,11 @@ export default function AiAuditPage() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="#request" className="btn btn-gold">
+              <Link href="#request" className="btn btn-gold" prefetch={false}>
                 Request the audit
                 <Icon name="arrow-right" size={16} />
               </Link>
-              <Link href="/geo-aeo-services" className="btn btn-ghost-dark">
+              <Link href="/geo-aeo-services" className="btn btn-ghost-dark" prefetch={false}>
                 How the service works
               </Link>
             </div>
@@ -408,7 +408,7 @@ export default function AiAuditPage() {
                 <Link
                   href={a.href}
                   className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-blue-600 underline"
-                >
+                 prefetch={false}>
                   {a.linkLabel}
                   <Icon name="arrow-right" size={13} />
                 </Link>

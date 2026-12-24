@@ -312,7 +312,7 @@ export default function HomePage() {
               }
               lead="Fifteen connected services across search, AI answers, content, paid media and web. Pick one, or let us run the whole programme."
             />
-            <Link href="/services" className="link-arrow shrink-0">
+            <Link href="/services" className="link-arrow shrink-0" prefetch={false}>
               All services
               <Icon name="arrow-right" size={15} />
             </Link>
@@ -325,7 +325,7 @@ export default function HomePage() {
                 href={`${servicePath(s.slug)}`}
                 className="reveal group flex flex-col rounded-2xl border border-line bg-white p-5 transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-[var(--shadow-lift)]"
                 data-delay={i * 30}
-              >
+               prefetch={false}>
                 <span
                   className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors group-hover:text-white ${
                     [
@@ -369,7 +369,7 @@ export default function HomePage() {
                   All three depend on the same foundations — crawlable pages, accurate facts and
                   content worth citing — and each is measured against a different outcome.
                 </p>
-                <Link href="/geo-aeo-services" className="link-arrow mt-4 text-[0.82rem]">
+                <Link href="/geo-aeo-services" className="link-arrow mt-4 text-[0.82rem]" prefetch={false}>
                   How we run all three
                   <Icon name="arrow-right" size={13} />
                 </Link>
@@ -447,7 +447,7 @@ export default function HomePage() {
               A concise written review, a supporting data appendix and a written review. Decisions
               are documented, so progress is verifiable rather than assumed.
             </p>
-            <Link href="/pricing" className="link-arrow mt-6">
+            <Link href="/pricing" className="link-arrow mt-6" prefetch={false}>
               See what each tier includes
               <Icon name="arrow-right" size={14} />
             </Link>
@@ -504,11 +504,11 @@ export default function HomePage() {
               One team, US working hours and reporting built around the markets you actually sell in —
               from a single metro to all fifty states.
             </p>
-            <Link href="/contact" className="link-arrow mt-6">
+            <Link href="/contact" className="link-arrow mt-6" prefetch={false}>
               Talk about your market
               <Icon name="arrow-right" size={14} />
             </Link>
-            <Link href="/locations" className="link-arrow mt-6 sm:ml-6">
+            <Link href="/locations" className="link-arrow mt-6 sm:ml-6" prefetch={false}>
               See all 20 locations
               <Icon name="arrow-right" size={14} />
             </Link>
@@ -563,7 +563,7 @@ export default function HomePage() {
               title="Every sector, its own playbook"
               lead="Search behaves differently in every sector, so we research the category before we plan. These eight have published playbooks — and every other sector gets the same approach."
             />
-            <Link href="/industries" className="link-arrow shrink-0">
+            <Link href="/industries" className="link-arrow shrink-0" prefetch={false}>
               All industries
               <Icon name="arrow-right" size={15} />
             </Link>
@@ -576,7 +576,7 @@ export default function HomePage() {
                 href={`/industries/${ind.slug}`}
                 className="reveal group flex items-start gap-3 rounded-2xl border border-line bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[var(--shadow-soft)]"
                 data-delay={i * 30}
-              >
+               prefetch={false}>
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                   <Icon name={ind.icon as never} size={18} />
                 </span>

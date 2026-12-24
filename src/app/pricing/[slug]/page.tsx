@@ -143,18 +143,18 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
           <span className="font-normal text-muted">{page.plans[0]?.cadence}</span>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link href="#plans" className="btn btn-primary">
+          <Link href="#plans" className="btn btn-primary" prefetch={false}>
             View plans
             <Icon name="arrow-right" size={15} />
           </Link>
-          <Link href="/contact" className="btn btn-outline">
+          <Link href="/contact" className="btn btn-outline" prefetch={false}>
             Request pricing
           </Link>
         </div>
         {related && (
           <p className="mt-4 text-[0.82rem] text-muted">
             Need the full scope?{" "}
-            <Link href={related.href} className="font-semibold text-blue-600 underline">
+            <Link href={related.href} className="font-semibold text-blue-600 underline" prefetch={false}>
               Explore {related.label}
             </Link>
             .
@@ -244,7 +244,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                       ? "bg-blue-500 text-white hover:bg-blue-600"
                       : "border border-line bg-white text-navy-900 hover:border-blue-300 hover:text-blue-600"
                   }`}
-                >
+                 prefetch={false}>
                   {plan.cta}
                   <Icon name="arrow-right" size={13} />
                 </Link>
@@ -367,7 +367,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
                 {page.enterprise.body}
               </p>
             </div>
-            <Link href="/contact" className="btn btn-primary shrink-0">
+            <Link href="/contact" className="btn btn-primary shrink-0" prefetch={false}>
               {page.enterprise.cta}
               <Icon name="arrow-right" size={14} />
             </Link>
@@ -384,7 +384,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
               <h2 className="h2 mt-4 text-navy-900">Common questions</h2>
               <p className="lead mt-4">
                 Something not covered?{" "}
-                <Link href="/contact" className="text-blue-600 underline">
+                <Link href="/contact" className="text-blue-600 underline" prefetch={false}>
                   Request details
                 </Link>
                 .
