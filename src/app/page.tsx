@@ -193,7 +193,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="reveal relative" data-delay="100">
+          <div className="reveal relative lg:-mt-5 lg:self-start" data-delay="100">
             <CosmicOrb />
           </div>
         </div>
