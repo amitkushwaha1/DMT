@@ -64,7 +64,7 @@ const particles = Array.from({ length: 12 }).map((_, i) => {
 
 export function CosmicOrb() {
   return (
-    <div className="relative mx-auto w-full max-w-[560px]">
+    <div className="relative mx-auto w-full max-w-[560px] lg:max-w-[485px]">
       {/* deep-space stage */}
       <div
         className="absolute inset-0 overflow-hidden rounded-[26px] bg-[linear-gradient(168deg,#0b0908_0%,#1a0f0a_38%,#2a1209_68%,#111111_100%)] shadow-[0_46px_90px_-46px_rgba(4,8,24,0.8)] ring-1 ring-white/10"
