@@ -150,7 +150,7 @@ export default function PrivacyPolicyPage() {
           <div className="mt-6 rounded-lg border border-line bg-white p-4">
             <p className="text-[0.78rem] leading-relaxed text-muted">
               Need a DPA or security questionnaire? Email{" "}
-              <a className="text-blue-600 underline" href="/contact">
+              <a className="text-blue-600 underline" href="/contact/">
                 the contact form
               </a>
               .

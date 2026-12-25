@@ -284,7 +284,7 @@ export default function ServicesPage() {
             <h2 className="h2 mt-4 text-navy-900">Practical questions</h2>
             <p className="lead mt-4">
               Anything else? Email{" "}
-              <a className="text-blue-600 underline" href="/contact">
+              <a className="text-blue-600 underline" href="/contact/">
                 the contact form
               </a>{" "}
               — a strategist replies, not a bot.

@@ -15,7 +15,7 @@ const card = {
   },
   description:
     "Read-only MCP server for Digimark Technologies. Look up services, fixed pricing, service areas, industries, FAQs and contact details for a US digital marketing agency.",
-  iconUrl: `${site.url}/icon.svg`,
+  iconUrl: `${site.url}/icon.png`,
   documentationUrl: `${site.url}/content-status`,
   transport: {
     type: "streamable-http",

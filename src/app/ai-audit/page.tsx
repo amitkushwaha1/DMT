@@ -448,7 +448,7 @@ export default function AiAuditPage() {
 
             <p className="mt-5 text-[0.78rem] text-muted">
               Prefer email?{" "}
-              <a className="text-blue-600 underline" href="/contact">
+              <a className="text-blue-600 underline" href="/contact/">
                 the contact form
               </a>
             </p>

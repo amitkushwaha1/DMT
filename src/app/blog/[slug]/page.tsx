@@ -167,7 +167,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                 This article is based on work delivered for clients and reviewed by our editorial
                 team. Claims are checked against primary sources — platform documentation, client
                 analytics or our own research. Corrections and clarifications are welcome at{" "}
-                <a className="text-blue-600 underline" href="/contact">
+                <a className="text-blue-600 underline" href="/contact/">
                   the contact form
                 </a>
                 .

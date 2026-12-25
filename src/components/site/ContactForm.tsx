@@ -302,7 +302,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
             />
             <span>
               I agree to be contacted about this enquiry and have read the{" "}
-              <a href="/privacy-policy" className="text-blue-600 underline">
+              <a href="/privacy-policy/" className="text-blue-600 underline">
                 privacy policy
               </a>
               .
