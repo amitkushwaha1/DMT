@@ -57,7 +57,7 @@ export function CityView({
       faqs={[
         {
           q: `Do you work with businesses outside ${area.city}?`,
-          a: `Yes. We cover 20 markets directly and deliver remotely in others. Communication happens over email and shared documents in ${area.timezone} working hours.`,
+          a: `Yes. We cover North American markets directly and deliver remotely in others. Communication happens over email and shared documents in ${area.timezone} working hours.`,
         },
         {
           q: "Can you manage multiple locations in one metro?",

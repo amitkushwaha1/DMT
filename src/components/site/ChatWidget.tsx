@@ -155,7 +155,7 @@ const kb: { test: RegExp; answer: Answer }[] = [
   {
     test: /\b(local seo|map pack|google business|near me|location|areas?|cities)\b/i,
     answer: {
-      text: "We run local programmes across 20 North American markets:",
+      text: "We run local programmes across North American markets:",
       rows: [
         { label: "United States", value: "Austin, Boston, Chicago, Dallas…" },
         { label: "West coast", value: "LA, San Diego, San Francisco, Seattle" },

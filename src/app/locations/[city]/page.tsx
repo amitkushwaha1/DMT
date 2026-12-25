@@ -26,17 +26,20 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { city } = await params;
   const area = areaBySlug[city];
   if (!area) notFound();
-  const title = `Digital Marketing Agency in ${area.city} | SEO, PPC & Web Design`;
+  const title = `SEO Company in ${area.city} | SEO Services & Digital Marketing`;
   const path = locationPath(area.slug);
+  const ogImage = ["austin", "boston", "charlotte", "chicago", "columbus", "dallas", "denver", "houston", "indianapolis", "jacksonville", "los-angeles", "miami", "new-york", "philadelphia", "phoenix", "san-antonio", "san-diego", "san-francisco", "seattle", "toronto"].includes(area.slug)
+    ? `/images/cities/${area.slug}.jpg`
+    : "/images/og-cover.png";
   return {
     title: { absolute: title },
-    description: `SEO, PPC and web design for ${area.sectors} in ${area.city}, ${area.region}. Local search, AI citations and pipeline you can measure.`,
+    description: `SEO company in ${area.city}, ${area.region} for ${area.sectors}. Local SEO, SEO services, PPC, AI search visibility and web design for ${area.neighbourhoods.slice(0, 3).join(", ")}.`,
     alternates: { canonical: path },
     openGraph: {
       title,
-      description: `Local search, AI visibility and paid media for ${area.city} businesses — scoped to ${area.region} demand, not a generic template.`,
+      description: `Local SEO, AI visibility and paid media for ${area.city}, ${area.region} businesses — built around ${area.neighbourhoods.slice(0, 3).join(", ")}.`,
       url: path,
-      images: [{ url: `/images/cities/${area.slug}.jpg` }],
+      images: [{ url: ogImage }],
     },
   };
 }
@@ -234,7 +237,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
     },
     {
       q: `Do you work with businesses outside ${area.city}?`,
-      a: "Yes. We run programmes across 20 North American markets and further afield, with the same senior pod and the same reporting standard.",
+      a: `Yes. We run programmes across ${areaPages.length} North American locations and further afield, with the same senior pod and the same reporting standard.`,
     },
   ];
 
@@ -252,7 +255,10 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
           telephone: site.phoneIN.replace(/[^\d+]/g, ""),
           email: site.email,
         },
-        areaServed: { "@type": "City", name: `${area.city}, ${area.region}` },
+        areaServed: {
+          "@type": ["cook-county", "georgia", "macon-bibb-county"].includes(area.slug) ? "AdministrativeArea" : "City",
+          name: `${area.city}, ${area.region}`,
+        },
         url: `${site.url}${locationPath(area.slug)}`,
       },
       {
@@ -291,7 +297,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
             </div>
 
             <h1 className="font-hero mt-4 max-w-[620px] text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.03em] text-navy-900">
-              Digital marketing in{" "}
+              SEO company in{" "}
               <span className="text-blue-600">
                 {area.city}
               </span>{" "}

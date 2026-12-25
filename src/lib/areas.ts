@@ -1,3 +1,5 @@
+import { extraAreaPages } from "./areaExtensions";
+
 export type AreaPage = {
   slug: string;
   city: string;
@@ -10,7 +12,7 @@ export type AreaPage = {
   pains: { title: string; body: string }[];
 };
 
-export const areaPages: AreaPage[] = [
+const baseAreaPages: AreaPage[] = [
   {
     slug: "austin",
     city: "Austin",
@@ -512,6 +514,8 @@ export const areaPages: AreaPage[] = [
     ],
   },
 ];
+
+export const areaPages: AreaPage[] = [...baseAreaPages, ...extraAreaPages];
 
 export const areaBySlug = Object.fromEntries(areaPages.map((a) => [a.slug, a])) as Record<
   string,

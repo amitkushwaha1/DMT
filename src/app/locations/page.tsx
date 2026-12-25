@@ -17,12 +17,12 @@ import { share } from "@/lib/metadata";
 export const metadata: Metadata = {
   title: "Locations & service areas",
   description:
-    "Digimark works across 20 North American markets and six regions, with senior specialists delivering local, national and multilingual search programmes.",
+    `Digimark works across ${areaPages.length} North American locations and six regions, with senior specialists delivering local, national and multilingual search programmes.`,
   alternates: { canonical: "/locations" },
   ...share({
     title: "Locations & service areas",
     description:
-      "20 North American markets and six regions, delivered remote-first with local research, language and proof.",
+      `${areaPages.length} North American locations and six regions, delivered remote-first with local research, language and proof.`,
     path: "/locations",
   }),
 };
@@ -41,9 +41,9 @@ const coverageFaqs = [
     q: "Do you have offices in these countries?",
     a: "Our head office is at 30 N Gould St, Sheridan, Wyoming 82801, USA. Day-to-day delivery is remote-first, with communication over email and shared documents in your working hours, and the senior team overlaps with your time zone. You can reach us directly by email or phone.",
   },
-  {
-    q: "Why are city pages limited?",
-    a: "Each city page is built around that market's sectors, competitors and search behaviour, not a city name swapped into a template. We publish 20 markets with real local context rather than hundreds of thin doorway pages.",
+    {
+    q: "How are the location pages kept unique?",
+    a: `Each location page is built around that market's sectors, neighbourhoods, competitors and search behaviour, not a city name swapped into a template. We maintain ${areaPages.length} researched location pages with distinct local context.`,
   },
   {
     q: "Can you work in our timezone?",
@@ -70,7 +70,7 @@ export default function LocationsPage() {
         title="Digital marketing locations with local knowledge and global delivery."
         lead="One senior team, working across time zones. Local search is not a translated landing page: it is market-specific demand, regulation and language, handled by people who know the territory."
         crumbs={[{ label: "Locations" }]}
-        meta="20 markets · 6 regions · 4 languages"
+        meta={`${areaPages.length} locations | 6 regions | 4 languages`}
       >
         <Link href="/contact" className="btn btn-primary" prefetch={false}>
           Talk about your market
