@@ -19,12 +19,17 @@ const serviceLinks = [
   { label: "Design & Development", href: "/web-development-services" },
   { label: "Social Media Services", href: "/social-media-marketing-services" },
   { label: "Analytics & GA4", href: "/analytics-services" },
+  { label: "AI Marketing", href: "/ai-marketing" },
+  { label: "AI Receptionist", href: "/ai-receptionist" },
 ];
 
 const companyLinks = [
   { label: "About Us", href: "/about-us" },
   { label: "Company profile", href: "/digimark-technologies" },
   { label: "Locations", href: "/locations" },
+  { label: "Free Schema Generator", href: "/tools/schema-generator" },
+  { label: "Hire SEO Expert", href: "/hire-seo-expert" },
+  { label: "Hire PPC Expert", href: "/hire-ppc-expert" },
 ];
 
 const workLinks = [
