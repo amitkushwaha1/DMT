@@ -271,13 +271,32 @@ const nextConfig = {
     imageSizes: [64, 128, 256, 384],
   },
   async rewrites() {
-    return [
-      ...cityRewrites,
-      ...serviceRewrites,
-      ...whiteLabelRewrites,
-      ...pricingRewrites,
-      ...hireRewrites,
+    const wpOrigin = process.env.WP_BLOG_ORIGIN || "https://immense-greenyellow-dogfish-27.hostingersite.com";
+    const wpBlogRewrites = [
+      { source: "/blog", destination: wpOrigin + "/blog/" },
+      { source: "/blog/:path*/", destination: wpOrigin + "/blog/:path*/" },
+      { source: "/blog/:path*", destination: wpOrigin + "/blog/:path*/" },
+      { source: "/wp-admin", destination: wpOrigin + "/wp-admin/" },
+      { source: "/wp-admin/:path*/", destination: wpOrigin + "/wp-admin/:path*/" },
+      { source: "/wp-admin/:path*", destination: wpOrigin + "/wp-admin/:path*" },
+      { source: "/wp-login.php", destination: wpOrigin + "/wp-login.php" },
+      { source: "/wp-content/:path*", destination: wpOrigin + "/wp-content/:path*" },
+      { source: "/wp-includes/:path*", destination: wpOrigin + "/wp-includes/:path*" },
+      { source: "/wp-json", destination: wpOrigin + "/wp-json/" },
+      { source: "/wp-json/:path*/", destination: wpOrigin + "/wp-json/:path*/" },
+      { source: "/wp-json/:path*", destination: wpOrigin + "/wp-json/:path*" },
     ];
+    return {
+      beforeFiles: wpBlogRewrites,
+      afterFiles: [
+        ...cityRewrites,
+        ...serviceRewrites,
+        ...whiteLabelRewrites,
+        ...pricingRewrites,
+        ...hireRewrites,
+      ],
+      fallback: [],
+    };
   },
   async redirects() {
     const redirects = [
