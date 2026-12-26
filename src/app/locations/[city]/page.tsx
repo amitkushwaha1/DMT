@@ -9,6 +9,7 @@ import { Accordion } from "@/components/site/Accordion";
 import { PageTrust } from "@/components/site/PageTrust";
 import { CtaBand } from "@/components/site/CtaBand";
 import { areaBySlug, areaPages } from "@/lib/areas";
+import { getLocationKeywords } from "@/lib/locationKeywords";
 import { services } from "@/lib/services";
 import { industries } from "@/lib/content";
 import { locationPath, servicePath } from "@/lib/paths";
@@ -62,6 +63,12 @@ const monthly = [
   "The next 30 days, agreed before the month starts",
 ];
 
+function keywordSentence(items: string[]): string {
+  if (items.length === 0) return "";
+  if (items.length === 1) return items[0];
+  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+}
+
 export default async function CityPage({ params }: { params: Promise<Params> }) {
   const { city } = await params;
   const area = areaBySlug[city];
@@ -70,6 +77,15 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
   const index = areaPages.findIndex((a) => a.slug === area.slug);
   const nearby = [...areaPages.slice(index + 1), ...areaPages.slice(0, index)].slice(0, 4);
   const [n1, n2, n3] = area.neighbourhoods;
+
+  const groupKeywords = getLocationKeywords(area.slug);
+  const digitalMarketingKeywords = groupKeywords.filter((keyword) => /digital marketing/i.test(keyword));
+  const seoKeywords = groupKeywords.filter(
+    (keyword) => !/digital marketing/i.test(keyword) && /seo|optimization/i.test(keyword),
+  );
+  const otherKeywords = groupKeywords.filter(
+    (keyword) => !digitalMarketingKeywords.includes(keyword) && !seoKeywords.includes(keyword),
+  );
 
   const pillars = [
     {
@@ -779,6 +795,62 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
           </div>
         </div>
       </section>
+
+      {/* ---------------- LOCATION SEARCH COVERAGE ---------------- */}
+      {groupKeywords.length > 0 && (
+        <section className="border-t border-line bg-white py-16 md:py-20">
+          <div className="shell">
+            <div className="reveal max-w-3xl">
+              <Eyebrow>Local search coverage</Eyebrow>
+              <h2 className="h2 mt-4 text-navy-900">
+                SEO and digital marketing searches we support in {area.city}
+              </h2>
+              <p className="lead mt-4">
+                Buyers in {area.city} use several ways to describe the same requirement. Our{" "}
+                {area.city} team covers the search phrases below with one joined-up SEO and digital
+                marketing programme.
+              </p>
+            </div>
+            <div className="mt-8 grid gap-4 lg:grid-cols-2">
+              {seoKeywords.length > 0 && (
+                <div className="reveal rounded-2xl border border-line bg-cloud-50 p-5 md:p-6">
+                  <h3 className="text-[1.02rem] font-semibold text-navy-900">
+                    SEO and local search in {area.city}
+                  </h3>
+                  <p className="mt-2 text-[0.86rem] leading-relaxed text-muted">
+                    Our {area.city} SEO work covers searches such as{" "}
+                    {keywordSentence(seoKeywords)}.
+                  </p>
+                </div>
+              )}
+              {digitalMarketingKeywords.length > 0 && (
+                <div
+                  className="reveal rounded-2xl border border-line bg-cloud-50 p-5 md:p-6"
+                  data-delay="40"
+                >
+                  <h3 className="text-[1.02rem] font-semibold text-navy-900">
+                    Digital marketing services in {area.city}
+                  </h3>
+                  <p className="mt-2 text-[0.86rem] leading-relaxed text-muted">
+                    Broader digital marketing searches include{" "}
+                    {keywordSentence(digitalMarketingKeywords)}.
+                  </p>
+                </div>
+              )}
+              {otherKeywords.length > 0 && (
+                <div className="reveal rounded-2xl border border-line bg-cloud-50 p-5 md:p-6 lg:col-span-2">
+                  <h3 className="text-[1.02rem] font-semibold text-navy-900">
+                    Additional local search variations
+                  </h3>
+                  <p className="mt-2 text-[0.86rem] leading-relaxed text-muted">
+                    Related search variations include {keywordSentence(otherKeywords)}.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ---------------- FAQ + NEARBY ---------------- */}
       <section className="border-t border-line bg-cloud-100 py-16 md:py-20">
