@@ -127,25 +127,6 @@ export function proxy(request: NextRequest) {
   }
 
   const { pathname } = request.nextUrl;
-
-  // WordPress blog and its required runtime paths are handled by the
-  // Next.js beforeFiles rewrites in next.config.mjs.
-  const isWordPressPath =
-    pathname === "/blog" ||
-    pathname.startsWith("/blog/") ||
-    pathname === "/wp-admin" ||
-    pathname.startsWith("/wp-admin/") ||
-    pathname === "/wp-content" ||
-    pathname.startsWith("/wp-content/") ||
-    pathname === "/wp-includes" ||
-    pathname.startsWith("/wp-includes/") ||
-    pathname === "/wp-json" ||
-    pathname.startsWith("/wp-json/") ||
-    pathname === "/wp-login.php";
-  if (isWordPressPath) {
-    return passThrough();
-  }
-
   const segments = pathname.split("/").filter(Boolean);
   const first = segments[0] ?? "";
   const unknownFirst =
