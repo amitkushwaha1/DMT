@@ -1,14 +1,21 @@
-import { Eyebrow } from "@/components/site/Eyebrow";
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { PageHero } from "@/components/site/PageHero";
+import { Eyebrow } from "@/components/site/Eyebrow";
 import { CtaBand } from "@/components/site/CtaBand";
 import { GetStartedForm } from "@/components/site/GetStartedForm";
-import { Icon, type IconName } from "@/components/Icon";
-import { posts } from "@/lib/content";
-import { absoluteUrl, itemListSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/site/JsonLd";
+import { BlogLibrary } from "@/components/blog/BlogLibrary";
+import { Icon } from "@/components/Icon";
+import { posts } from "@/lib/content";
+import {
+  formatPostDate,
+  formatPostMonth,
+  sortByNewest,
+  type PostSummary,
+} from "@/lib/blog";
+import { absoluteUrl, itemListSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { share } from "@/lib/metadata";
 
@@ -19,78 +26,61 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
   ...share({
     title: "Digital marketing insights | Digimark Technologies",
-    description: "Original thinking on AI search, SEO, AEO and GEO, technical content, paid media and conversion - written by the team doing the work.",
+    description:
+      "Original thinking on AI search, SEO, AEO and GEO, technical content, paid media and conversion - written by the team doing the work.",
     path: "/blog",
   }),
 };
 
-const dateFmt = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
-
-const topics: { name: string; icon: IconName; blurb: string }[] = [
+const principles: { title: string; body: ReactNode }[] = [
   {
-    name: "AI search",
-    icon: "sparkles",
-    blurb: "How answer engines retrieve, compare and cite sources.",
+    title: "Written by the people doing the work",
+    body: "Every article is written by the team that runs the work and published under the Digimark Editorial byline. No stock author photos and no borrowed credentials.",
   },
   {
-    name: "LLM optimisation",
-    icon: "pulse",
-    blurb: "The structure and facts that make a brand machine-readable.",
+    title: "Checked against primary sources",
+    body: "Technical claims are verified against platform documentation, client analytics or our own research before publishing. If a piece needs a named specialist, we say who reviewed it.",
   },
   {
-    name: "AEO",
-    icon: "chat",
-    blurb: "Answer-first pages built for snippets, assistants and people.",
+    title: "No invented proof",
+    body: "We do not publish invented case studies or unnamed client wins. Delivery patterns are described only where they can be supported by our own records.",
   },
   {
-    name: "Local SEO",
-    icon: "pin",
-    blurb: "Profiles, proximity and the signals behind the map pack.",
-  },
-  {
-    name: "Technical SEO",
-    icon: "code",
-    blurb: "Crawling, rendering and the issues that quietly cap growth.",
-  },
-  {
-    name: "Content",
-    icon: "pen",
-    blurb: "Briefs, editing and pages that deserve to be cited.",
-  },
-  {
-    name: "Paid media",
-    icon: "target",
-    blurb: "Landing pages, measurement and where budgets actually leak.",
-  },
-  {
-    name: "Strategy",
-    icon: "compass",
-    blurb: "Joining search, paid and revenue into one plan.",
-  },
-  {
-    name: "Social media",
-    icon: "share",
-    blurb: "Proof, distribution and credibility beyond the feed.",
-  },
-  {
-    name: "Web & CRO",
-    icon: "gauge",
-    blurb: "Speed, usability and the details that change conversion.",
-  },
-  {
-    name: "Case notes",
-    icon: "briefcase",
-    blurb: "What we changed, why we changed it and what we learned.",
+    title: "Corrections stay on the page",
+    body: (
+      <>
+        If something here is wrong, tell us and we will correct it with the date.{" "}
+        <Link
+          href="/contact/"
+          className="font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+          prefetch={false}
+        >
+          Report an error
+        </Link>
+        .
+      </>
+    ),
   },
 ];
 
 export default function BlogPage() {
+  const ordered = sortByNewest(posts);
   const featured = posts.find((p) => p.featured) ?? posts[0];
-  const rest = posts.filter((p) => p.slug !== featured.slug);
+  const newest = ordered[0];
+  const quotes = featured.body.filter(
+    (block): block is { type: "blockquote"; text: string } => block.type === "blockquote",
+  );
+  const featureQuote = quotes[0]?.text;
+
+  const summaries: PostSummary[] = ordered.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    category: post.category,
+    date: post.date,
+    read: post.read,
+    author: post.author,
+  }));
 
   const blogLd = {
     "@context": "https://schema.org",
@@ -113,234 +103,221 @@ export default function BlogPage() {
     path: "/blog",
     items: posts.map((post) => ({ name: post.title, path: `/blog/${post.slug}` })),
   });
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Insights", item: absoluteUrl("/blog") },
+    ],
+  };
 
-  const countFor = (name: string) => posts.filter((p) => p.category === name).length;
-  const firstFor = (name: string) => posts.find((p) => p.category === name);
+  const featuredInitials = featured.author
+    .split(" ")
+    .map((name) => name[0])
+    .join("");
 
   return (
     <>
-      <PageHero
-        eyebrow="Insights"
-        title="Digital marketing insights drawn from live client work."
-        lead="Practical notes on AI visibility, search, content, paid media and conversion. No recycled listicles, no borrowed screenshots — just what we tested and what we would do differently."
-        crumbs={[{ label: "Insights" }]}
-      />
+      <section className="relative overflow-hidden border-b border-line bg-cloud-100">
+        <div className="hairline-grid-light absolute inset-0" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -right-32 -top-40 h-[480px] w-[480px] rounded-full bg-gold-500/[0.08] blur-[110px]"
+          aria-hidden="true"
+        />
+        <div className="shell relative py-12 md:py-16 lg:py-20">
+          <div className="grid gap-8 lg:grid-cols-[1.16fr_0.84fr] lg:items-end lg:gap-16">
+            <div>
+              <Eyebrow>Insights</Eyebrow>
+              <h1 className="display mt-5 max-w-[780px] text-navy-900">
+                Digital marketing insights drawn from live client work.
+              </h1>
+            </div>
+            <div className="lg:pb-1">
+              <p className="lead">
+                Practical notes on AI visibility, search, content, paid media and conversion. No
+                recycled listicles, no borrowed screenshots — just what we tested and what we would
+                do differently.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-5 text-[0.78rem] text-muted">
+                <span className="font-semibold text-navy-900">{posts.length} essays</span>
+                <span aria-hidden="true">·</span>
+                <span>{new Set(posts.map((post) => post.category)).size} topics</span>
+                <span aria-hidden="true">·</span>
+                <span>Updated {formatPostMonth(newest.date)}</span>
+              </div>
+              <Link
+                href="#latest"
+                className="mt-5 inline-flex items-center gap-2 text-[0.82rem] font-semibold text-navy-900 transition-colors hover:text-blue-600"
+              >
+                Browse the library
+                <Icon name="arrow-right" size={14} className="rotate-90" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <section className="shell py-14 md:py-18">
+      <section className="shell pt-10 md:pt-14">
+        <div className="reveal flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+          <Eyebrow>Editor&apos;s pick</Eyebrow>
+          <span className="text-[0.78rem] text-muted">One essay worth starting with</span>
+        </div>
+
         <Link
-          href={`/blog/${featured.slug}`}
-          className="reveal group grid overflow-hidden rounded-lg border border-line bg-white transition-all hover:border-blue-400 hover:shadow-[var(--shadow-lift)] lg:grid-cols-[1.15fr_0.85fr]"
-         prefetch={false}>
-          <div className="p-7 md:p-10">
+          href={`/blog/${featured.slug}/`}
+          prefetch={false}
+          className="group relative mt-5 grid overflow-hidden rounded-[30px] border border-white/10 bg-navy-900 text-white shadow-[var(--shadow-lift)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 lg:grid-cols-[1.02fr_0.98fr]"
+        >
+          <div className="relative z-10 flex flex-col p-7 md:p-10 lg:p-12">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="chip">{featured.category}</span>
-              <span className="font-mono text-[0.64rem] text-muted">
-                {dateFmt.format(new Date(featured.date))} · {featured.read}
+              <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[0.7rem] font-medium text-white/90">
+                {featured.category}
+              </span>
+              <span className="text-[0.76rem] text-white/55">
+                {formatPostDate(featured.date)} · {featured.read}
               </span>
             </div>
-            <h2 className="h2 mt-5 max-w-[560px] text-navy-900 group-hover:text-blue-600">
-              {featured.title}
-            </h2>
-            <p className="mt-3 max-w-[540px] text-[0.92rem] leading-relaxed text-muted">
+
+            <h2 className="mt-6 max-w-[560px] text-white">{featured.title}</h2>
+
+            <p className="mt-4 max-w-[540px] text-[0.95rem] leading-relaxed text-white/70">
               {featured.excerpt}
             </p>
-            <div className="mt-8 flex items-center justify-between gap-4">
-              <span className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-900 font-mono text-[0.6rem] font-semibold text-white">
-                  {featured.author
-                    .split(" ")
-                    .map((n) => n[0])
-                    .join("")}
+
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 lg:mt-10">
+              <span className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(145deg,#E24706_0%,#9C2B08_100%)] text-[0.68rem] font-semibold text-white">
+                  {featuredInitials}
                 </span>
-                <span className="text-[0.8rem] text-muted">{featured.author}</span>
+                <span>
+                  <span className="block text-[0.82rem] font-semibold text-white">
+                    {featured.author}
+                  </span>
+                  <span className="block text-[0.72rem] text-white/55">
+                    Digimark Technologies
+                  </span>
+                </span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[0.8rem] font-semibold text-navy-900">
-                Read article
+
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[0.8rem] font-semibold text-navy-900 transition-colors duration-300 group-hover:bg-blue-500 group-hover:text-white">
+                Read the essay
                 <Icon
                   name="arrow-right"
                   size={14}
-                  className="transition-transform group-hover:translate-x-1"
+                  className="transition-transform duration-300 group-hover:translate-x-0.5"
                 />
               </span>
             </div>
           </div>
 
-          <div className="relative min-h-[240px] overflow-hidden bg-navy-900 p-8">
+          <div className="relative min-h-[300px] overflow-hidden lg:min-h-[430px]">
             <Image
               src="/images/tech.jpg"
-              alt="Abstract infrastructure representing AI answer engines"
+              alt=""
               fill
-              sizes="(min-width: 1024px) 520px, 100vw"
-              className="object-cover opacity-45"
+              sizes="(min-width: 1024px) 580px, 100vw"
+              className="object-cover opacity-65 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/60 to-navy-900/20" />
-            <div className="relative flex h-full flex-col justify-between">
-              <span className="font-mono text-[0.58rem] tracking-[0.16em] text-steel-300 uppercase">
-                Featured
-              </span>
-              <div>
-                <p className="font-mono text-[0.62rem] tracking-[0.1em] text-cloud-100 uppercase">
-                  {featured.category}
-                </p>
-                <p className="mt-3 text-[1.4rem] font-semibold leading-tight tracking-[-0.02em] text-white">
-                  “A ranking is a placement.
-                  <br />
-                  A citation is a reputation.”
-                </p>
-              </div>
-            </div>
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/35 to-transparent"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 hidden bg-gradient-to-r from-navy-900 via-transparent to-transparent lg:block"
+              aria-hidden="true"
+            />
+            <span className="absolute right-6 top-6 font-mono text-[0.66rem] text-white/60">
+              Featured
+            </span>
+
+            {featureQuote && (
+              <figure className="absolute bottom-5 left-5 right-5 rounded-[18px] border border-white/15 bg-black/35 p-5 backdrop-blur-md">
+                <Icon name="quote" size={18} className="text-blue-300" />
+                <blockquote className="mt-2 text-[0.92rem] font-medium leading-relaxed text-white/90">
+                  {featureQuote}
+                </blockquote>
+              </figure>
+            )}
           </div>
         </Link>
       </section>
 
-      <section className="border-y border-line bg-cloud-100 py-14 md:py-18">
+      <section
+        id="latest"
+        className="mt-14 scroll-mt-28 border-y border-line bg-white/70 py-14 md:mt-18 md:py-20"
+      >
         <div className="shell">
           <div className="reveal flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
-              <Eyebrow>Browse by topic</Eyebrow>
-              <h2 className="h2 mt-4 text-navy-900">Pick the question you are trying to answer</h2>
+              <Eyebrow>The library</Eyebrow>
+              <h2 className="h2 mt-4 text-navy-900">Read the analysis, not the press release</h2>
             </div>
             <p className="max-w-[380px] text-[0.88rem] leading-relaxed text-muted">
-              Every topic below is part of one programme: being found in search, chosen in an answer
-              and converted on the page.
+              Long enough to be useful, short enough to finish. Each piece ends with the decision it
+              should help you make.
             </p>
           </div>
 
-          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {topics.map((topic, i) => {
-              const count = countFor(topic.name);
-              const first = firstFor(topic.name);
-              const href = first ? `/blog/${first.slug}` : "/blog";
-              return (
-                <Link
-                  key={topic.name}
-                  href={href}
-                  className="reveal group flex items-start gap-3 rounded-2xl border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[var(--shadow-soft)]"
-                  data-delay={i * 30}
-                 prefetch={false}>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-[#B8340C] group-hover:text-white">
-                    <Icon name={topic.icon} size={17} />
-                  </span>
-                  <span>
-                    <span className="flex items-baseline gap-2">
-                      <span className="text-[0.9rem] font-semibold tracking-tight text-navy-900 group-hover:text-blue-600">
-                        {topic.name}
-                      </span>
-                      <span className="font-mono text-[0.62rem] text-muted">{count}</span>
-                    </span>
-                    <span className="mt-1 block text-[0.78rem] leading-relaxed text-muted">
-                      {topic.blurb}
-                    </span>
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
+          <BlogLibrary posts={summaries} />
         </div>
       </section>
 
-      <section id="latest" className="shell scroll-mt-28 py-14 md:py-18">
-        <div className="reveal flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <Eyebrow>Latest articles</Eyebrow>
-            <h2 className="h2 mt-4 text-navy-900">Read the analysis, not the press release</h2>
-          </div>
-          <p className="max-w-[380px] text-[0.88rem] leading-relaxed text-muted">
-            Long enough to be useful, short enough to finish. Each piece ends with the decision it
-            should help you make.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {rest.map((p, i) => (
-            <Link
-              key={p.slug}
-              href={`/blog/${p.slug}`}
-              className="reveal group flex flex-col overflow-hidden rounded-lg border border-line bg-white transition-all hover:-translate-y-1 hover:border-blue-400 hover:shadow-[var(--shadow-soft)]"
-              data-delay={i * 40}
-             prefetch={false}>
-              <div className="relative h-28 overflow-hidden bg-[linear-gradient(135deg,#111111_0%,#B8340C_100%)]">
-                <div className="hairline-grid absolute inset-0 opacity-20" aria-hidden="true" />
-                <Icon
-                  name={topics.find((t) => t.name === p.category)?.icon ?? "pen"}
-                  size={40}
-                  className="absolute right-4 top-4 text-white/20"
-                />
-                <span className="absolute bottom-3 left-4 font-mono text-[0.6rem] tracking-[0.12em] text-white/80 uppercase">
-                  {p.category}
-                </span>
-                <span className="absolute bottom-3 right-4 font-mono text-[0.6rem] text-white/60">
-                  {p.read}
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="flex-1 text-[1.05rem] font-semibold leading-snug tracking-tight text-navy-900 group-hover:text-blue-600">
-                  {p.title}
-                </h3>
-                <p className="mt-2.5 text-[0.84rem] leading-relaxed text-muted">{p.excerpt}</p>
-                <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
-                  <span className="text-[0.72rem] text-muted">
-                    {dateFmt.format(new Date(p.date))}
-                  </span>
-                  <Icon
-                    name="arrow-up-right"
-                    size={15}
-                    className="text-muted transition-transform group-hover:-translate-y-0.5 group-hover:text-blue-600"
-                  />
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-y border-line bg-cloud-100 py-14 md:py-18">
-        <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <section className="relative overflow-hidden bg-navy-900 py-16 text-white md:py-24">
+        <div className="hairline-grid absolute inset-0 opacity-70" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -right-24 top-0 h-[420px] w-[420px] rounded-full bg-blue-500/25 blur-[120px]"
+          aria-hidden="true"
+        />
+        <div className="shell relative grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="reveal">
-            <Eyebrow>Editorial standards</Eyebrow>
-            <h2 className="h2 mt-4 text-navy-900">Who writes this, and how it is checked</h2>
-            <p className="mt-4 max-w-[360px] text-[0.88rem] leading-relaxed text-muted">
+            <Eyebrow light>Editorial standards</Eyebrow>
+            <h2 className="h2 mt-4 text-white">Who writes this, and how it is checked</h2>
+            <p className="mt-4 max-w-[360px] text-[0.92rem] leading-relaxed text-white/65">
               We would rather publish one useful page a month than ten that repeat the same advice.
             </p>
+            <Link
+              href="/content-status/"
+              prefetch={false}
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-[0.8rem] font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/[0.12]"
+            >
+              How we research
+              <Icon name="arrow-right" size={14} />
+            </Link>
           </div>
-          <div className="prose-dg reveal max-w-none" data-delay="60">
-            <p>
-              Every article is written by the team that runs the work and published under the
-              Digimark Editorial byline. There are no stock author photos and no borrowed
-              credentials — if a piece needs a named specialist, we say who reviewed it.
-            </p>
-            <p>
-              Technical claims are checked against platform documentation before publishing, and
-              pages are revised when Google or the assistants change how they crawl, cite or rank.
-              Where the evidence is thin, the article says so instead of filling the gap with a
-              confident guess.
-            </p>
-            <p>
-              We do not publish invented case studies or unnamed client wins. Delivery patterns are
-              described only where they can be supported by our own records or by a client who has
-              agreed to be quoted.
-            </p>
-            <p>
-              If something here is wrong, tell us and we will correct it on the page with the date.
-              Spotted an error?{" "}
-              <Link href="/contact" className="text-blue-600 underline" prefetch={false}>
-                Report it
-              </Link>
-              .
-            </p>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {principles.map((principle, index) => (
+              <div
+                key={principle.title}
+                className="reveal rounded-[20px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm"
+                data-delay={index * 50}
+              >
+                <span className="font-mono text-[0.68rem] font-semibold text-blue-300">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-white">{principle.title}</h3>
+                <p className="mt-2 text-[0.86rem] leading-relaxed text-white/65">
+                  {principle.body}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <CtaBand
-        title="Reading is useful. Diagnosis is better"
-        body="If something here sounds like your situation, send us the details. We will tell you what we would look at first — free."
-        primary={{ label: "Ask a strategist", href: "/contact" }}
-        secondary={{ label: "See our services", href: "/services" }}
-      />
+      <div className="pt-16 md:pt-24">
+        <CtaBand
+          title="Reading is useful. Diagnosis is better"
+          body="If something here sounds like your situation, send us the details. We will tell you what we would look at first — free."
+          primary={{ label: "Ask a strategist", href: "/contact" }}
+          secondary={{ label: "See our services", href: "/services" }}
+        />
+      </div>
       <GetStartedForm />
       <JsonLd data={blogLd} />
       <JsonLd data={listLd} />
+      <JsonLd data={breadcrumbLd} />
     </>
   );
 }
