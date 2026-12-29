@@ -8,13 +8,14 @@ import { productBySlug } from "@/lib/products";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "GEO & AEO services",
+  title: "GEO & AEO Services",
   description:
-    "Generative and answer engine optimisation across ChatGPT, Gemini, Perplexity and Google AI. Entity clarity, quotable content and citation building.",
+    "GEO & AEO services from Digimark Technologies: improve AI visibility in ChatGPT, Gemini, Perplexity and Google AI with entity work and answer-ready content.",
   alternates: { canonical: "/geo-aeo-services" },
   ...share({
-    title: "GEO & AEO services",
-    description: "Generative and answer engine optimisation across ChatGPT, Gemini, Perplexity and Google AI. Entity clarity, quotable content and citation building.",
+    title: "GEO & AEO Services",
+    description:
+      "GEO & AEO services from Digimark Technologies: improve AI visibility in ChatGPT, Gemini, Perplexity and Google AI with entity work and answer-ready content.",
     path: "/geo-aeo-services",
   }),
 };

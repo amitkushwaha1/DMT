@@ -31,6 +31,7 @@ export type SubPageProps = {
   heroArt?: { seed: string; type: HeroScene; label?: string; context?: { title?: string; query?: string; items?: string[]; points?: { title: string; detail?: string }[]; stats?: { value: string; label: string }[] }; whiteLabel?: boolean };
   cta?: { title?: string; body?: string; primary?: { label: string; href: string } };
   path?: string;
+  serviceName?: string;
   children?: React.ReactNode;
 };
 
@@ -53,12 +54,13 @@ export function SubPage({
   heroArt,
   cta,
   path,
+  serviceName,
   children,
 }: SubPageProps) {
   const faqLd = faqs && faqs.length ? faqPageSchema(faqs) : null;
   const serviceLd = path
     ? serviceSchema({
-        name: typeof title === "string" ? title : eyebrow,
+        name: serviceName ?? (typeof title === "string" ? title : eyebrow),
         description: lead,
         path,
       })

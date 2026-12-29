@@ -27,18 +27,19 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { city } = await params;
   const area = areaBySlug[city];
   if (!area) notFound();
-  const title = `SEO Company in ${area.city} | SEO Services & Digital Marketing`;
+  const title = `SEO Company in ${area.city} | SEO & Digital Marketing`;
   const path = locationPath(area.slug);
   const ogImage = ["austin", "boston", "charlotte", "chicago", "columbus", "dallas", "denver", "houston", "indianapolis", "jacksonville", "los-angeles", "miami", "new-york", "philadelphia", "phoenix", "san-antonio", "san-diego", "san-francisco", "seattle", "toronto"].includes(area.slug)
     ? `/images/cities/${area.slug}.jpg`
     : "/images/og-cover.png";
+  const shortDistrict = area.neighbourhoods.slice(0, 2).join(" & ");
   return {
     title: { absolute: title },
-    description: `SEO company in ${area.city}, ${area.region} for ${area.sectors}. Local SEO, SEO services, PPC, AI search visibility and web design for ${area.neighbourhoods.slice(0, 3).join(", ")}.`,
+    description: `SEO company in ${area.city}, ${area.region}: local SEO, PPC, AI search visibility and web design for ${shortDistrict}.`,
     alternates: { canonical: path },
     openGraph: {
       title,
-      description: `Local SEO, AI visibility and paid media for ${area.city}, ${area.region} businesses — built around ${area.neighbourhoods.slice(0, 3).join(", ")}.`,
+      description: `Local SEO, AI visibility and paid media for ${area.city}, ${area.region} — built around ${shortDistrict}.`,
       url: path,
       images: [{ url: ogImage }],
     },
@@ -257,15 +258,18 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
     },
   ];
 
+  const canonicalPath = locationPath(area.slug);
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Service",
+        "@id": `${site.url}${canonicalPath}#service`,
         name: `Digital marketing in ${area.city}`,
         serviceType: "Digital marketing",
         provider: {
           "@type": "ProfessionalService",
+          "@id": `${site.url}/#organization`,
           name: site.name,
           url: site.url,
           telephone: site.phoneIN.replace(/[^\d+]/g, ""),
@@ -275,7 +279,20 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
           "@type": ["cook-county", "georgia", "macon-bibb-county"].includes(area.slug) ? "AdministrativeArea" : "City",
           name: `${area.city}, ${area.region}`,
         },
-        url: `${site.url}${locationPath(area.slug)}`,
+        url: `${site.url}${canonicalPath}`,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Locations", item: `${site.url}/locations/` },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: `${area.city}, ${area.region}`,
+            item: `${site.url}${canonicalPath}`,
+          },
+        ],
       },
       {
         "@type": "FAQPage",

@@ -29,10 +29,11 @@ export const megaSections: Record<string, MegaSection> = {
         name: "Digital Marketing",
         icon: "target",
         links: [
-          { label: "Digital Marketing", href: servicePath("digital-marketing") },
+          { label: "Digital Marketing Agency", href: servicePath("digital-marketing") },
           { label: "Social Media Marketing", href: servicePath("social-media-marketing") },
           { label: "Content Marketing", href: servicePath("content-marketing") },
           { label: "Email Marketing", href: servicePath("email-marketing") },
+          { label: "Mobile Marketing Services", href: servicePath("mobile-marketing") },
         ],
       },
       {
@@ -47,20 +48,21 @@ export const megaSections: Record<string, MegaSection> = {
         ],
       },
       {
-        name: "AI Search Optimization",
+        name: "AI Marketing & Search",
         icon: "sparkles",
-      accent: "blue",
+        accent: "blue",
         links: [
-          { label: "AI SEO", href: servicePath("ai-search-optimisation") },
-          { label: "AEO Services", href: servicePath("ai-search-optimisation") },
-          { label: "GEO Services", href: servicePath("ai-search-optimisation") },
+          { label: "AI Marketing Agency", href: "/ai-marketing" },
+          { label: "AI Search & GEO", href: servicePath("ai-search-optimisation") },
+          { label: "AI Receptionist", href: "/ai-receptionist" },
+          { label: "AI Visibility Audit", href: "/ai-audit" },
         ],
       },
       {
         name: "Web & Development",
         icon: "code",
         links: [
-          { label: "Website Development", href: servicePath("web-design-development") },
+          { label: "Web Development", href: servicePath("web-design-development") },
           { label: "Ecommerce Development", href: servicePath("web-design-development") },
           { label: "UI/UX Design", href: servicePath("web-design-development") },
         ],
@@ -69,7 +71,7 @@ export const megaSections: Record<string, MegaSection> = {
         name: "Performance Marketing",
         icon: "chart",
         links: [
-          { label: "Google Ads", href: servicePath("ppc-services") },
+          { label: "PPC Advertising", href: servicePath("ppc-services") },
           { label: "Conversion Rate Optimization", href: servicePath("conversion-optimisation") },
         ],
       },

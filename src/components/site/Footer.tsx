@@ -10,16 +10,17 @@ import { whiteLabelPages } from "@/lib/whiteLabel";
 import { whiteLabelPath, locationPath } from "@/lib/paths";
 
 const serviceLinks = [
-  { label: "Digital Marketing", href: "/digital-marketing-services" },
+  { label: "Digital Marketing Agency", href: "/digital-marketing-services" },
+  { label: "AI Marketing Agency", href: "/ai-marketing" },
   { label: "SEO Services", href: "/search-engine-optimization-services" },
-  { label: "AI Search & GEO", href: "/geo-aeo-services" },
-  { label: "Guest Post Service", href: "/white-label-guest-post-services" },
+  { label: "PPC Advertising", href: "/ppc-services" },
+  { label: "Social Media Marketing", href: "/social-media-marketing-services" },
+  { label: "Web Development", href: "/web-development-services" },
+  { label: "Mobile Marketing Services", href: "/mobile-marketing-services" },
+  { label: "AI Search & GEO Services", href: "/geo-aeo-services" },
   { label: "Local SEO Services", href: "/local-seo-services" },
-  { label: "PPC Services", href: "/ppc-services" },
-  { label: "Design & Development", href: "/web-development-services" },
-  { label: "Social Media Services", href: "/social-media-marketing-services" },
+  { label: "Guest Post Service", href: "/white-label-guest-post-services" },
   { label: "Analytics & GA4", href: "/analytics-services" },
-  { label: "AI Marketing", href: "/ai-marketing" },
   { label: "AI Receptionist", href: "/ai-receptionist" },
 ];
 

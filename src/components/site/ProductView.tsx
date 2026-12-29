@@ -11,10 +11,17 @@ const heroScenes: Record<string, HeroScene> = {
 };
 
 const heroHeadings: Record<string, string> = {
-  "ai-marketing": "AI marketing that responds while the lead is still interested.",
+  "ai-marketing": "AI marketing agency: marketing that responds while the lead is still interested.",
   "ai-receptionist": "AI receptionist: every missed call is lost revenue.",
   "signal-ai-system": "Signal AI system — the operating system behind every programme.",
   "geo-aeo-services": "GEO & AEO services that make you the source the answer engine trusts.",
+};
+
+const serviceNames: Record<string, string> = {
+  "ai-marketing": "AI marketing agency services",
+  "ai-receptionist": "AI receptionist & missed-call recovery",
+  "signal-ai-system": "Signal AI search operating system",
+  "geo-aeo-services": "GEO & AEO services",
 };
 
 export function ProductView({
@@ -30,6 +37,7 @@ export function ProductView({
       title={heroHeadings[product.slug] ?? product.title}
       lead={product.lead}
       path={`/${product.slug}`}
+      serviceName={serviceNames[product.slug] ?? product.eyebrow}
       crumbs={[{ label: product.eyebrow }]}
       meta={product.meta}
       primary={{ label: "Request product details", href: "/contact" }}

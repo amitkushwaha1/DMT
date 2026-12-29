@@ -20,7 +20,7 @@ export const site = {
   shortName: "Digimark",
   tagline: "Search-first growth for the AI era",
   description:
-    "Digimark Technologies is a full-service digital marketing agency in the USA, based in Sheridan, Wyoming, delivering SEO, AI search visibility (GEO & AEO), PPC, web design and content for brands that need qualified pipeline.",
+    "Digimark Technologies is a US digital marketing and AI marketing agency delivering SEO, GEO/AEO, PPC, social media, web development and AI automation.",
   url: deploymentUrl,
 
   // Contact details supplied by the business.

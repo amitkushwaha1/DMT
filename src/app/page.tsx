@@ -16,7 +16,7 @@ import { Icon } from "@/components/Icon";
 import { homeFaqs, industries, process } from "@/lib/content";
 import { usOfficeFaq } from "@/lib/faq";
 
-import { services } from "@/lib/services";
+import { services, servicesBySlug } from "@/lib/services";
 import { servicePath } from "@/lib/paths";
 import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -25,18 +25,57 @@ import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Digimark Technologies | Digital Marketing Agency USA",
+    absolute: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
   },
-  description:
-    "Digimark Technologies is a full-service digital marketing agency in Sheridan, Wyoming, delivering SEO, AI search optimisation, PPC, social media and web development.",
+  description: site.description,
   alternates: { canonical: "/" },
   ...share({
-    title: "Digimark Technologies | Digital Marketing Agency USA",
-    description:
-      "Full-service digital marketing agency: SEO, AI search visibility (GEO & AEO), PPC, social media and web development under one senior team.",
+    title: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
+    description: site.description,
     path: "/",
   }),
 };
+
+/**
+ * Homepage service grid: the seven priority landing pages first (digital
+ * marketing, AI marketing, SEO, PPC, social, web development, mobile
+ * marketing), then the supporting services.
+ */
+const homeServiceCards: { name: string; short: string; icon: string; href: string }[] =
+  [
+    "digital-marketing",
+    "seo-services",
+    "ppc-services",
+    "social-media-marketing",
+    "web-design-development",
+    "mobile-marketing",
+    "ai-search-optimisation",
+    "local-seo",
+    "content-marketing",
+    "ecommerce-seo",
+    "analytics-and-ga4",
+  ].flatMap((slug) => {
+    const service = servicesBySlug[slug];
+    if (!service) return [];
+    const cards = [
+      {
+        name: service.navName,
+        short: service.short,
+        icon: service.icon,
+        href: servicePath(service.slug),
+      },
+    ];
+    if (slug === "digital-marketing") {
+      cards.push({
+        name: "AI Marketing Agency",
+        short:
+          "AI lead response, qualification, routing and follow-up built around your CRM.",
+        icon: "chat",
+        href: "/ai-marketing/",
+      });
+    }
+    return cards;
+  }).slice(0, 12);
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -101,12 +140,12 @@ const reasons = [
 
 export default function HomePage() {
   const homeLd = webPageSchema({
-    name: "Digimark Technologies — digital marketing agency",
+    name: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
     description: site.description,
     path: "/",
   });
   const servicesLd = itemListSchema({
-    name: "Digital marketing services",
+    name: "Digital marketing and AI marketing services",
     path: "/services",
     items: services.map((service) => ({ name: service.name, path: servicePath(service.slug) })),
   });
@@ -114,8 +153,9 @@ export default function HomePage() {
   const serviceLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Digital marketing services",
-    serviceType: "Digital marketing",
+    "@id": `${site.url}/#services`,
+    name: "Digital marketing and AI marketing services",
+    serviceType: "Digital marketing and AI marketing",
     description: site.description,
     url: `${site.url}/services/`,
     provider: {
@@ -319,10 +359,10 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {services.slice(0, 12).map((s, i) => (
+            {homeServiceCards.map((s, i) => (
               <Link
-                key={s.slug}
-                href={`${servicePath(s.slug)}`}
+                key={s.href}
+                href={s.href}
                 className="reveal group flex flex-col rounded-2xl border border-line bg-white p-5 transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-[var(--shadow-lift)]"
                 data-delay={i * 30}
                prefetch={false}>
@@ -338,7 +378,7 @@ export default function HomePage() {
                   <Icon name={s.icon as never} size={19} />
                 </span>
                 <h3 className="mt-4 text-[0.98rem] font-semibold leading-snug tracking-tight text-navy-900 group-hover:text-blue-600">
-                  {s.navName}
+                  {s.name}
                 </h3>
                 <p className="mt-2 flex-1 text-[0.8rem] leading-relaxed text-muted">{s.short}</p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-blue-600">

@@ -1,6 +1,8 @@
 import { Eyebrow } from "@/components/site/Eyebrow";
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { share } from "@/lib/metadata";
 
@@ -119,6 +121,15 @@ const sections = [
 ];
 
 export default function PrivacyPolicyPage() {
+  const pageLd = webPageSchema({
+    type: "WebPage",
+    name: "Privacy policy & terms",
+    description:
+      "How Digimark Technologies collects, uses and protects personal data, and the terms that apply to use of this website.",
+    path: "/privacy-policy",
+  });
+  const crumbLd = breadcrumbSchema([{ name: "Privacy policy", path: "/privacy-policy" }]);
+
   return (
     <>
       <section className="relative overflow-hidden border-b border-line bg-cloud-100">
@@ -183,6 +194,8 @@ export default function PrivacyPolicyPage() {
           </div>
         </div>
       </section>
+      <JsonLd data={pageLd} />
+      <JsonLd data={crumbLd} />
     </>
   );
 }

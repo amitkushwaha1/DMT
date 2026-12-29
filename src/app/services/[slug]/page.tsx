@@ -43,21 +43,22 @@ const heroHeadings: Record<string, string> = {
     "AI search & GEO for the customer who may never see a search results page.",
   "local-seo": "Local SEO that wins the three-pack in every neighbourhood you serve.",
   "ppc-services":
-    "Paid media & PPC that buys attention where it is cheap and measures it where it counts.",
+    "PPC advertising that buys attention where it is cheap and measures it where it counts.",
   "social-media-marketing":
     "Social media marketing that makes you remembered before someone starts typing.",
   "content-marketing": "Content marketing that earns trust before it earns rankings.",
   "link-building":
     "Digital PR and link building that earn authority from publishers people actually read.",
   "web-design-development":
-    "Web design and engineering that loads fast, ranks well and makes the next step obvious.",
+    "Web development services that load fast, rank well and make the next step obvious.",
   "ecommerce-seo": "Ecommerce SEO that makes the catalogue the result shoppers click — and trust.",
   "enterprise-seo": "Enterprise SEO governance for brands with more pages than people.",
   "conversion-optimisation": "Conversion optimisation: traffic is rented, conversion is owned.",
   "analytics-and-ga4": "Analytics and GA4 reporting that keeps every decision honest.",
   "email-marketing": "Email marketing: the cheapest channel you already own.",
-  "mobile-marketing": "Mobile marketing that meets customers on the device they never put down.",
-  "digital-marketing": "A digital marketing department that shares one plan.",
+  "mobile-marketing":
+    "Mobile marketing services that meet customers on the device they never put down.",
+  "digital-marketing": "Digital marketing agency services built around one shared plan.",
 };
 
 type Params = { slug: string };

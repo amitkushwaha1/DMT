@@ -9,24 +9,29 @@ export const serviceSeo: Record<string, { title: string; description: string }> 
       "SEO services from Digimark Technologies: technical audits, keyword and intent mapping, content and editorial links that grow qualified organic pipeline.",
   },
   "digital-marketing": {
-    title: "Digital Marketing Services",
+    title: "Digital Marketing Agency",
     description:
-      "Full-service digital marketing from Digimark Technologies: SEO, PPC, social media, content and web development delivered as one integrated growth programme.",
+      "Digimark Technologies is a full-service digital marketing agency: SEO, PPC, social media, content, AI marketing and web development under one senior team.",
   },
   "social-media-marketing": {
-    title: "Social Media Marketing",
+    title: "Social Media Marketing Services",
     description:
-      "Social media marketing from Digimark Technologies: organic social strategy, content production, community management and creator partnerships.",
+      "Social media marketing services from Digimark Technologies: organic strategy, content production, community management and creator partnerships.",
   },
   "web-design-development": {
-    title: "Website Development",
+    title: "Web Development Services",
     description:
-      "Website design and development from Digimark Technologies: fast, accessible, SEO-ready Next.js websites built to turn visitors into enquiries.",
+      "Web development services from Digimark Technologies: fast, accessible, SEO-ready websites designed and built to turn visitors into enquiries.",
   },
   "ppc-services": {
-    title: "PPC & Google Ads Management",
+    title: "PPC Advertising Services",
     description:
-      "PPC and Google Ads management from Digimark Technologies: Google, Meta and LinkedIn campaigns built and measured on qualified pipeline.",
+      "PPC advertising and Google Ads management from Digimark Technologies: Google, Meta and LinkedIn campaigns built and measured on qualified pipeline.",
+  },
+  "mobile-marketing": {
+    title: "Mobile Marketing Services",
+    description:
+      "Mobile marketing services from Digimark Technologies: app store visibility, push notifications and SMS programmes that earn attention and drive retention.",
   },
   "ai-search-optimisation": {
     title: "AI Search Visibility (GEO & AEO)",

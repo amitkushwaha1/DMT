@@ -5,13 +5,14 @@ import { productBySlug } from "@/lib/products";
 import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "AI marketing automation",
+  title: "AI Marketing Agency & Automation",
   description:
-    "Instant lead response, qualification, routing and follow-up built around your CRM. Marketing that replies in minutes, not days.",
+    "AI marketing agency services from Digimark Technologies: instant lead response, lead qualification, routing and follow-up built around your CRM.",
   alternates: { canonical: "/ai-marketing" },
   ...share({
-    title: "AI marketing automation",
-    description: "Instant lead response, qualification, routing and follow-up built around your CRM. Marketing that replies in minutes, not days.",
+    title: "AI Marketing Agency & Automation",
+    description:
+      "AI marketing agency services from Digimark Technologies: instant lead response, lead qualification, routing and follow-up built around your CRM.",
     path: "/ai-marketing",
   }),
 };

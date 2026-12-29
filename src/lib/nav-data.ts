@@ -8,21 +8,21 @@
 export type NavItem = { slug: string; label: string };
 
 export const navServices: NavItem[] = [
-  { slug: "seo-services", label: "SEO services" },
-  { slug: "ai-search-optimisation", label: "AI search & GEO" },
+  { slug: "seo-services", label: "SEO Services" },
+  { slug: "ai-search-optimisation", label: "AI Search & GEO" },
+  { slug: "ppc-services", label: "PPC Advertising" },
+  { slug: "social-media-marketing", label: "Social Media Marketing" },
+  { slug: "web-design-development", label: "Web Development" },
+  { slug: "mobile-marketing", label: "Mobile Marketing Services" },
+  { slug: "digital-marketing", label: "Digital Marketing Agency" },
   { slug: "local-seo", label: "Local SEO" },
-  { slug: "ppc-services", label: "Paid media & PPC" },
-  { slug: "social-media-marketing", label: "Social media" },
-  { slug: "content-marketing", label: "Content & editorial" },
-  { slug: "link-building", label: "Digital PR & links" },
-  { slug: "web-design-development", label: "Web design & engineering" },
+  { slug: "content-marketing", label: "Content & Editorial" },
+  { slug: "link-building", label: "Digital PR & Links" },
   { slug: "ecommerce-seo", label: "Ecommerce SEO" },
   { slug: "enterprise-seo", label: "Enterprise SEO" },
-  { slug: "conversion-optimisation", label: "Conversion optimisation" },
+  { slug: "conversion-optimisation", label: "Conversion Optimisation" },
   { slug: "analytics-and-ga4", label: "Analytics & GA4" },
-  { slug: "email-marketing", label: "Email marketing" },
-  { slug: "mobile-marketing", label: "Mobile marketing" },
-  { slug: "digital-marketing", label: "Digital marketing" },
+  { slug: "email-marketing", label: "Email Marketing" },
 ];
 
 export const navWhiteLabel: NavItem[] = [

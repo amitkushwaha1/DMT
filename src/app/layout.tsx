@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — SEO, AI search & performance marketing`,
+    default: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — search-first growth for the AI era`,
+    title: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
     description: site.description,
     images: [
       {
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — search-first growth for the AI era`,
+    title: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
     description: site.description,
     images: ["/images/og-cover.png"],
   },
@@ -61,7 +61,6 @@ export const metadata: Metadata = {
   verification: {
     google: "VWscuvI5wkJvy9PtvAyfghezbU4t3Tr_HOdp1tFVHq8",
   },
-  alternates: { canonical: "/" },
 };
 
 const orgSchema = {
@@ -119,9 +118,13 @@ const orgSchema = {
     "Search engine optimisation",
     "Generative engine optimisation",
     "Answer engine optimisation",
+    "AI marketing automation",
     "Performance marketing",
+    "PPC advertising",
+    "Social media marketing",
     "Content strategy",
     "Web development",
+    "Mobile marketing",
   ],
 };
 
@@ -132,6 +135,7 @@ const websiteSchema = {
   url: site.url,
   name: site.name,
   alternateName: ["Digimark", "Digimark Technologies Agency"],
+  description: site.description,
   inLanguage: "en-US",
   publisher: { "@id": `${site.url}/#organization` },
 };
