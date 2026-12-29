@@ -46,12 +46,9 @@ export function serviceSchema({
     description,
     serviceType: serviceType ?? name,
     url: absoluteUrl(path),
-    provider: {
-      "@type": "ProfessionalService",
-      "@id": `${site.url}/#organization`,
-      name: site.name,
-      url: site.url,
-    },
+    // Reference the single sitewide Organization node instead of repeating
+    // a partial ProfessionalService object with the same @id.
+    provider: { "@id": `${site.url}/#organization` },
     areaServed,
   };
 }
@@ -147,20 +144,26 @@ export function webPageSchema({
   name,
   description,
   path,
+  mainEntity,
 }: {
   type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
   name: string;
   description: string;
   path: string;
+  mainEntity?: { "@id": string };
 }) {
+  const url = absoluteUrl(path);
   return {
     "@context": "https://schema.org",
     "@type": type,
+    "@id": `${url}#webpage`,
     name,
     description,
-    url: absoluteUrl(path),
+    url,
     isPartOf: { "@id": `${site.url}/#website` },
     about: { "@id": `${site.url}/#organization` },
+    publisher: { "@id": `${site.url}/#organization` },
+    ...(mainEntity ? { mainEntity } : {}),
     inLanguage: "en-US",
   };
 }

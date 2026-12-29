@@ -4,12 +4,19 @@ import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
 import { Icon } from "@/components/Icon";
 import { PREVIEW_MODE } from "@/lib/preview";
+import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "Content status",
+  title: "Content status & editorial standards",
   description:
-    "What is published, what was removed, and which business details are still required before this site can be indexed.",
+    "What Digimark Technologies publishes, which claims were removed, and the business details we still verify before adding.",
   alternates: { canonical: "/content-status" },
+  ...share({
+    title: "Content status & editorial standards",
+    description:
+      "What Digimark Technologies publishes, which claims were removed, and the business details we still verify before adding.",
+    path: "/content-status",
+  }),
 };
 
 const removed = [
@@ -48,9 +55,9 @@ export default function ContentStatusPage() {
             <span className="text-blue-500">proof.</span>
           </>
         }
-        lead="This build contains only content we can publish without inventing business facts. The list below is the shortest path to removing preview mode."
+        lead="We publish only content and business claims we can stand behind. The list below shows what was removed and what still needs verification before it is added."
         crumbs={[{ label: "Content status" }]}
-        meta={PREVIEW_MODE ? "Preview mode: ON · noindex" : "Preview mode: OFF"}
+        meta={PREVIEW_MODE ? "Preview mode: ON · noindex" : "Live and indexable · claims verified before publishing"}
       />
 
       <section className="bg-white py-14 md:py-18">
@@ -73,8 +80,8 @@ export default function ContentStatusPage() {
           </div>
 
           <div>
-            <Eyebrow>Required</Eyebrow>
-            <h2 className="h2 mt-4 text-ink">Before indexing is enabled</h2>
+            <Eyebrow>Still to verify</Eyebrow>
+            <h2 className="h2 mt-4 text-ink">Before we add these claims</h2>
             <ul className="mt-5 divide-y divide-line overflow-hidden rounded-2xl border border-line">
               {required.map((r) => (
                 <li key={r.item} className="p-4">
@@ -90,13 +97,10 @@ export default function ContentStatusPage() {
       <section className="border-y border-line bg-cloud-100 py-12">
         <div className="shell rounded-2xl border border-gold-400/40 bg-gold-100/70 p-6">
           <p className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-blue-700">
-            Indexing is disabled
+            Indexing is enabled
           </p>
           <p className="mt-2 max-w-3xl text-[0.86rem] leading-relaxed text-navy-900">
-            The preview banner and <code className="font-mono">noindex</code> stay in place until the
-            owner supplies and verifies the information above. To publish, set{" "}
-            <code className="font-mono">PREVIEW_MODE = false</code> in{" "}
-            <code className="font-mono">src/lib/preview.ts</code> and rebuild.
+            The site is live and indexable. Items above stay off the site until they are verified — we do not add placeholder claims, unverified profiles or invented proof to fill the gap.
           </p>
         </div>
       </section>

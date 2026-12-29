@@ -28,7 +28,7 @@ export function PageHero({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
           ...crumbs.map((c, i) => ({
             "@type": "ListItem",
             position: i + 2,

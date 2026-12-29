@@ -118,12 +118,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     serviceType: service.name,
     description: service.short,
     url: absoluteUrl(servicePath(service.slug)),
-    provider: {
-      "@type": "ProfessionalService",
-      "@id": `${site.url}/#organization`,
-      name: site.name,
-      url: site.url,
-    },
+    provider: { "@id": `${site.url}/#organization` },
     areaServed: ["India", "United States", "United Kingdom", "United Arab Emirates"],
     audience: { "@type": "BusinessAudience" },
   };

@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     "Official site of Digimark Technologies, a full-service digital marketing agency in Sheridan, Wyoming. Verify our company details and contact information.",
   alternates: { canonical: "/digimark-technologies" },
   ...share({
-    title: "Digimark Technologies | Official Site",
+    title: "Digimark Technologies | Official Site & Company Profile",
     description:
-      "Official Digimark Technologies: US digital marketing agency in Sheridan, Wyoming. Not affiliated with similarly named companies.",
+      "Official site of Digimark Technologies, a full-service digital marketing agency in Sheridan, Wyoming. Verify our company details and contact information.",
     path: "/digimark-technologies",
   }),
 };
@@ -227,6 +227,7 @@ export default function BrandPage() {
           description:
             "Official company page for Digimark Technologies, a US digital marketing agency based in Sheridan, Wyoming.",
           path: "/digimark-technologies",
+          mainEntity: { "@id": `${site.url}/#organization` },
         })}
       />
       {faqLd && <JsonLd data={faqLd} />}

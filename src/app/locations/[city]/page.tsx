@@ -267,14 +267,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
         "@id": `${site.url}${canonicalPath}#service`,
         name: `Digital marketing in ${area.city}`,
         serviceType: "Digital marketing",
-        provider: {
-          "@type": "ProfessionalService",
-          "@id": `${site.url}/#organization`,
-          name: site.name,
-          url: site.url,
-          telephone: site.phoneIN.replace(/[^\d+]/g, ""),
-          email: site.email,
-        },
+        provider: { "@id": `${site.url}/#organization` },
         areaServed: {
           "@type": ["cook-county", "georgia", "macon-bibb-county"].includes(area.slug) ? "AdministrativeArea" : "City",
           name: `${area.city}, ${area.region}`,

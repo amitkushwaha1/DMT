@@ -143,6 +143,7 @@ export default function HomePage() {
     name: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
     description: site.description,
     path: "/",
+    mainEntity: { "@id": `${site.url}/#organization` },
   });
   const servicesLd = itemListSchema({
     name: "Digital marketing and AI marketing services",
@@ -158,12 +159,7 @@ export default function HomePage() {
     serviceType: "Digital marketing and AI marketing",
     description: site.description,
     url: `${site.url}/services/`,
-    provider: {
-      "@type": "ProfessionalService",
-      "@id": `${site.url}/#organization`,
-      name: site.name,
-      url: site.url,
-    },
+    provider: { "@id": `${site.url}/#organization` },
     areaServed: ["United States", "India", "United Kingdom", "United Arab Emirates", "Canada"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",

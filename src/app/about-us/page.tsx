@@ -5,7 +5,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/Icon";
-import { pods, values } from "@/lib/site";
+import { pods, site, values } from "@/lib/site";
 import { webPageSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/site/JsonLd";
 import { share } from "@/lib/metadata";
@@ -182,6 +182,7 @@ export default function AboutPage() {
           description:
             "How Digimark Technologies runs search, AI visibility and performance marketing, and the standards the team is held to.",
           path: "/about-us",
+          mainEntity: { "@id": `${site.url}/#organization` },
         })}
       />
     </>

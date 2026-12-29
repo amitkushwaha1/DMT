@@ -86,12 +86,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
     name: page.metaTitle,
     description: page.metaDescription,
     serviceType: page.metaTitle,
-    provider: {
-      "@type": "ProfessionalService",
-      "@id": `${site.url}/#organization`,
-      name: site.name,
-      url: site.url,
-    },
+    provider: { "@id": `${site.url}/#organization` },
     url: pageUrl,
     ...(offers.length ? { offers } : {}),
   };
