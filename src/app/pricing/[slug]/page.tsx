@@ -371,7 +371,7 @@ export default async function PlanPricingPage({ params }: { params: Promise<Para
       </section>
 
       {/* faqs */}
-      {page.faqs && page.faqs.length > 0 && (
+      {faqs.length > 0 && (
         <section className="border-t border-line bg-cloud-100 py-14 md:py-20">
           <div className="shell grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
             <div className="reveal">

@@ -14,6 +14,7 @@ import { site } from "@/lib/site";
 import { absoluteUrl } from "@/lib/schema";
 import { posts } from "@/lib/content";
 import { formatPostDate, slugifyHeading, sortByNewest } from "@/lib/blog";
+import { postSources } from "@/lib/blogSources";
 import { share } from "@/lib/metadata";
 
 type Params = { slug: string };
@@ -30,6 +31,7 @@ export function generateStaticParams(): Params[] {
 }
 
 const metaTitleOverrides: Record<string, string> = {
+  "geo-vs-seo": "GEO vs SEO: what changes when answers replace results",
   "ppc-landing-page-teardown": "Five landing page problems that double your cost per lead",
   "core-web-vitals-content-sites": "Core Web Vitals for content sites: where the time goes",
 };
@@ -73,6 +75,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   ].slice(0, 3);
 
   const body = post.body as Block[];
+  const sources = postSources[post.slug] ?? [];
   const headings = body
     .filter((block): block is { type: "h2"; text: string } => block.type === "h2")
     .map((block) => ({ id: slugifyHeading(block.text), text: block.text }));
@@ -96,6 +99,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
     datePublished: post.date,
     dateModified: post.date,
     inLanguage: "en-US",
+    ...(sources.length ? { citation: sources.map((source) => source.url) } : {}),
     author: { "@type": "Organization", name: post.author, url: absoluteUrl("/about-us") },
     reviewedBy: { "@type": "Person", name: "Sana Qureshi" },
     publisher: {
@@ -253,6 +257,51 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                 );
               })}
             </div>
+
+            {sources.length > 0 && (
+              <aside
+                aria-label="Primary sources and further reading"
+                className="mt-8 max-w-[740px] rounded-[22px] border border-line bg-white p-6 md:p-7"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <Icon name="book" size={18} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[0.68rem] font-semibold tracking-[0.14em] text-blue-600">
+                      Primary sources & further reading
+                    </p>
+                    <ul className="mt-4 space-y-3">
+                      {sources.map((source) => (
+                        <li key={source.url}>
+                          <a
+                            href={source.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-start gap-2 text-[0.86rem] font-medium leading-snug text-navy-900 underline decoration-line underline-offset-4 transition-colors hover:text-blue-600"
+                          >
+                            <Icon
+                              name="link"
+                              size={13}
+                              className="mt-0.5 shrink-0 text-blue-600"
+                            />
+                            <span>{source.label}</span>
+                            <Icon
+                              name="arrow-up-right"
+                              size={12}
+                              className="mt-0.5 shrink-0 text-muted"
+                            />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-3 text-[0.76rem] leading-relaxed text-muted">
+                      Links go to the original platform documentation, standards body or regulator.
+                    </p>
+                  </div>
+                </div>
+              </aside>
+            )}
 
             <div className="mt-10 max-w-[740px] rounded-[22px] border border-line bg-white p-6 md:p-7">
               <div className="flex items-start gap-4">

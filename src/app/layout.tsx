@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
+    default: "Digimark Technologies | Digital & AI Marketing Agency",
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: site.url,
     siteName: site.name,
-    title: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
+    title: "Digimark Technologies | Digital & AI Marketing Agency",
     description: site.description,
     images: [
       {
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
+    title: "Digimark Technologies | Digital & AI Marketing Agency",
     description: site.description,
     images: ["/images/og-cover.png"],
   },

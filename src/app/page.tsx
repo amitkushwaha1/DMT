@@ -25,12 +25,12 @@ import { share } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
+    absolute: "Digimark Technologies | Digital & AI Marketing Agency",
   },
   description: site.description,
   alternates: { canonical: "/" },
   ...share({
-    title: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
+    title: "Digimark Technologies | Digital & AI Marketing Agency",
     description: site.description,
     path: "/",
   }),
@@ -140,7 +140,7 @@ const reasons = [
 
 export default function HomePage() {
   const homeLd = webPageSchema({
-    name: "Digimark Technologies | Digital Marketing & AI Marketing Agency",
+    name: "Digimark Technologies | Digital & AI Marketing Agency",
     description: site.description,
     path: "/",
     mainEntity: { "@id": `${site.url}/#organization` },
